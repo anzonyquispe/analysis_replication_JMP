@@ -1,0 +1,26 @@
+
+\usepackage{booktabs}
+
+\begin{table}
+\begin{center}
+\begin{tabular}{l c c c}
+\toprule
+ & Model 1 & Model 2 & Model 3 \\
+\midrule
+log reward                   & $-0.0430^{***}$ & $-0.0399^{***}$ & $-0.0399^{***}$ \\
+                             & $(0.0044)$      & $(0.0052)$      & $(0.0052)$      \\
+\midrule
+Cross-fitted $R^2$ Outcome   & 0.9003          & 0.8948          & 0.8948          \\
+Cross-fitted $R^2$ Treatment & 0.8892          & 0.8845          & 0.8845          \\
+CVC $p$-value Outcome        & --              & --              & --              \\
+CVC $p$-value Treatment      & --              & --              & --              \\
+Weights Outcome              & --              & --              & --              \\
+Weights Treatment            & --              & --              & --              \\
+ML                           & NNLS1           & Single-best     & CVC             \\
+\bottomrule
+\multicolumn{4}{l}{\scriptsize{$^{***}p<0.001$; $^{**}p<0.01$; $^{*}p<0.05$}}
+\end{tabular}
+\caption{Statistical models}
+\label{table:coefficients}
+\end{center}
+\end{table}

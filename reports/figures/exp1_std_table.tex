@@ -1,0 +1,16 @@
+\begin{table}[H]
+\centering
+\caption{Experiment 1: Standard DML2 Results (n=1000, p=200)}
+\label{tab:exp1_std}
+\begin{tabular}{lcccccc}
+\toprule
+Method & K & $|\text{Bias}|$ & Std.\ Dev. & MSE & Coverage & Runtime (s) \\
+\midrule
+Oracle IV & NA & 0.0015 & 0.0648 & 0.0042 & 0.95 & NA \\
+DML2 (Standard) & 1 & 0.0557 & 0.0604 & 0.0067 & 0.824 & 0.1312 \\
+DML2 (Standard) & 5 & 0.0019 & 0.0697 & 0.0048 & 0.952 & 0.6492 \\
+DML2 (Standard) & 10 & 0.0024 & 0.0698 & 0.0049 & 0.952 & 1.2874 \\
+DML2 (Standard) & n & 0.001 & 0.0695 & 0.0048 & 0.948 & 4.7485 \\
+\bottomrule
+\end{tabular}
+\end{table}

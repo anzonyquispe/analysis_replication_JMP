@@ -1,0 +1,16 @@
+\begin{table}[!t]
+\centering
+\caption{DML2 Simulation Results (PLM-IV, p=5, n=1000, LASSO)}
+\label{tab:sim5_results}
+\begin{tabular}{lcccccc}
+\toprule
+Method & K & Bias & Median_Bias & Std_Dev & MSE & Coverage \\
+\midrule
+DML2 (K=1) & 1 & 0.1027 & 0.0899 & 0.1249 & 0.0164 & 0.92 \\
+DML2 (K=5) & 5 & 0.1179 & 0.0967 & 0.1534 & 0.0243 & 0.938 \\
+DML2 (K=10) & 10 & 0.1161 & 0.0952 & 0.1497 & 0.0231 & 0.94 \\
+DML2 (K=n) & 1000 & 0.1133 & 0.0945 & 0.1466 & 0.0219 & 0.942 \\
+Oracle IV & NA & 0.1025 & 0.0841 & 0.13 & 0.017 & 0.94 \\
+\bottomrule
+\end{tabular}
+\end{table}

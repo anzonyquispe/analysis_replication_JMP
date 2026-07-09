@@ -1,0 +1,4461 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+%
+\documentclass[
+]{article}
+\usepackage{amsmath,amssymb}
+\usepackage{lmodern}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math}
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{xcolor}
+\usepackage{longtable,booktabs,array}
+\usepackage{multirow}
+\usepackage{calc} % for calculating minipage widths
+% Correct order of tables after \paragraph or \subparagraph
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd\longtable{\par}{\if@noskipsec\mbox{}\fi\par}{}{}
+\makeatother
+% Allow footnotes in longtable head/foot
+\IfFileExists{footnotehyper.sty}{\usepackage{footnotehyper}}{\usepackage{footnote}}
+\makesavenoteenv{longtable}
+\usepackage{graphicx}
+\makeatletter
+\def\maxwidth{\ifdim\Gin@nat@width>\linewidth\linewidth\else\Gin@nat@width\fi}
+\def\maxheight{\ifdim\Gin@nat@height>\textheight\textheight\else\Gin@nat@height\fi}
+\makeatother
+% Scale images if necessary, so that they will not overflow the page
+% margins by default, and it is still possible to overwrite the defaults
+% using explicit options in \includegraphics[width, height, ...]{}
+\setkeys{Gin}{width=\maxwidth,height=\maxheight,keepaspectratio}
+% Set default figure placement to htbp
+\makeatletter
+\def\fps@figure{htbp}
+\makeatother
+\usepackage[normalem]{ulem}
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+\ifLuaTeX
+  \usepackage{selnolig}  % disable illegal ligatures
+\fi
+\IfFileExists{bookmark.sty}{\usepackage{bookmark}}{\usepackage{hyperref}}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same} % disable monospaced font for URLs
+\hypersetup{
+  hidelinks,
+  pdfcreator={LaTeX via pandoc}}
+
+\author{}
+\date{}
+
+\begin{document}
+
+\includegraphics[width=1.05556in,height=0.20833in]{vertopal_f34174d198bc4047972793745ec01229/media/image1.png}
+
+\begin{quote}
+, Vol. 90, No. 4 (July, 2022), 1501--1535
+
+LOCALL Y ROBUST SEMIPARAMETRIC ESTIMATION
+
+VICTOR CHERNOZHUKOV\\
+Department of Economics, MIT
+
+JUAN CARLOS ESCANCIANO\\
+Department of Economics, Universidad Carlos III de Madrid
+
+HIDEHIKO ICHIMURA\\
+Department of Economics, University of Arizona and Department of
+Economics, University of Tokyo
+
+WHITNEY K. NEWEY\\
+Department of Economics, MIT and NBER
+
+JAMES M. ROBINS\\
+Epidemiology, School of Public Health, Harvard University
+
+Many economic and causal parameters depend on nonparametric or high
+dimen-sional first steps. We give a general construction of locally
+robust/orthogonal moment functions for GMM, where first steps have no
+effect, locally, on average moment func-tions. Using these orthogonal
+moments reduces model selection and regularization bias, as is important
+in many applications, especially for machine learning first steps. Also,
+associated standard errors are robust to misspecification when there is
+the same number of moment functions as parameters of interest.
+
+We use these orthogonal moments and cross-fitting to construct debiased
+machine learning estimators of functions of high dimensional conditional
+quantiles and of dy-namic discrete choice parameters with high
+dimensional state variables. We show that additional first steps needed
+for the orthogonal moment functions have no effect, glob-ally, on
+average orthogonal moment functions. We give a general approach to
+estimat-ing those additional first steps. We characterize double
+robustness and give a variety of new doubly robust moment functions. We
+give general and simple regularity conditions for asymptotic theory.
+
+KEYWORDS: Local robustness, orthogonal moments, double robustness,
+semipara-metric estimation, bias, GMM.
+\end{quote}
+
+1. INTRODUCTION
+
+MANY ECONOMIC AND CAUSAL PARAMETERS DEPEND on nonparametric or high
+dimen-sional first steps, denoted as γ, such as conditional
+expectations. Examples include dy-namic discrete choice, games, average
+exact consumer surplus, and treatment effects. This
+
+Victor Chernozhukov:\\
+Juan Carlos Escanci\\
+Hidehiko Ichimura:\\
+Whitney K. Newe\\
+James M. Robins:\\
+Escanciano ackno founded by Ministerio de Ciencia e Innovación, grant
+PGC 2018-096732-B-100, MCI/AEI/FEDER/UE, and Comunidad de Madrid, grants
+EPUC3M11 (VPRICIT) and H2019/HUM-589. Helpful comments were provided by
+three referees, M. Cattaneo, X. Chen, B. Deaner, J. Hahn, M. Jansson, S.
+Klosin, Z. Liao, O. Linton, R. Moon, A. Pakes, A. de Paula, P .
+Phillips, V . Semenova, Y. Zhao, and participants in seminars at
+Cambridge, Chicago, Columbia, Cornell, Harvard-MIT, Penn State, UCL,
+USC, UCSD, Yale, and Xiamen. B. Deaner provided superb research
+assistance.
+
+© 2022
+
+1502 CHERNOZHUKOV ET AL.
+
+paper shows how to construct moment functions for GMM estimators that
+are locally robust, referred to henceforth as orthogonal. Orthogonal
+moment functions are those where γ has no local effect on average moment
+functions, that is, the average moment functions are insensitive to
+small perturbations in γ around the probability limit (plim)γ0 of an
+estimator ˆto identifying moment functions the first step influence
+function (FSIF) that gives the ef-γ. We show that such moment functions
+can be constructed by adding
+
+fect of γ on average identifying moment functions under general
+misspecification. Such orthogonal moments reduce bias from estimation of
+γ and lead to standard errors for parameters of interest that are robust
+to misspecification when there is the same number of moment functions as
+parameters. In constructing sample moments, we also cross-fit, a form of
+sample splitting where the moment function for each observation is
+evaluated atγ that only use other observations, which further reduces
+bias. A GMM estimator based on orthogonal moment functions with
+cross-fitting is referred to here as debiased GMM.ˆ
+
+Debiased GMM has several advantages over plug-in GMM where only the
+identifying moment functions are used. First, standard confidence
+intervals for debiased GMM are valid under local alternatives when ˆand
+Spindler (2015), but for plug-in GMM are typically biased and invalid,
+similar toγ uses model selection, as in Chernozhukov, Hansen,
+
+Leeb and Potscher (2005). Second, for a regularized first step ˆcally
+much less biased than plug-in GMM. Thus, debiased GMM is preferred over
+plug-inγ, debiased GMM is typi-
+
+GMM in the many applications where ˆThird, orthogonal moment functions
+will be doubly robust when they are linear or affineγ involves model
+selection and/or regularization.
+
+in γ, meaning that average moments do not depend on γ in those cases. We
+give this dou-ble robustness characterization and use it to derive new
+classes of doubly robust moment functions. Fourth, in important
+settings, debiased GMM has faster remainder rates than plug-in GMM, for
+example, Newey and Robins (2017). In addition, regularity conditions for
+debiased GMM are general and simple relative to those for plug-in GMM.
+We show asymptotic normality for debiased GMM for any ˆtency conditions
+hold and either one (under double robustness) or two (more generally)γ
+where certain mean-square consis-
+
+mean-square rates hold and that these conditions are generally not
+sufficient for plug-in GMM. Debiased GMM is computationally more
+complicated than plug-in GMM in re-quiring estimation of a first step α
+in addition to γ, although estimation of α is required anyway for
+standard errors for plug-in GMM, as in Newey (1994a).
+
+Machine learning is useful for estimating economic and causal models
+where there are high dimensional covariates or state variables, for
+example, as in Belloni, Chen, Cher-nozhukov, and Hansen (2012), Robins
+et al. (2013), Belloni, Chernozhukov, and Hansen (2014), Farrell (2015),
+Belloni, Chernozhukov, Fernandez-Val, and Hansen (2017), and Athey,
+Imbens, and Wager (2018). Machine learning methods that are useful for
+these purposes include Lasso, Dantzig, boosting, neural nets, random
+forests, and others. Or-thogonal moment functions reduce model selection
+and/or regularization biases which are common for machine learning first
+steps. Cross-fitting for debiased GMM also re-duces bias and avoids the
+need for Donsker conditions, which are not known to hold for many
+machine learning first steps. The large sample theory given here imposes
+only mean-square convergence properties which will hold for a variety of
+machine learning first steps. The advantages of debiased GMM make it
+preferred to plug-in GMM for many machine learning first steps.
+
+The orthogonal moment functions we give open the way to debiased GMM
+estimation of many objects of interest. We illustrate by constructing
+debiased GMM estimators for functionals of quantile regressions and for
+parameters of dynamic discrete choice models. The quantile regression
+estimator allows for high dimensional regressors. The dynamic
+
+\begin{quote}
+LOCALL Y ROBUST SEMIPARAMETRIC ESTIMATION 1503
+\end{quote}
+
+discrete choice estimator is based on machine learners of conditional
+choice probabilities allowing for high dimensional state variables. The
+estimator incorporates a novel Lasso estimator where the left-hand-side
+variable is a function of a machine learner. The esti-mator and the
+results we give provide a prototype for using machine learning for
+dynamic structural models. The relationship of the orthogonal moments in
+this paper to previous literature is discussed in Section 4.
+
+Debiased GMM is more robust to the additional first step α than
+previously recognized in the literature. We show that the average of
+orthogonal moment functions does not de-pend on α when γ is equal to the
+plim γ0 of ˆrequired to converge faster than n−1/4, where n is the
+sample size. We also give automaticγ. Consequently, estimators of α are
+not
+
+estimators of α that use orthogonality in their construction and
+generalize Chernozhukov, Newey, and Robins (2018) and Chernozhukov,
+Newey, and Singh (2018) to general mo-ment functions and a larger set of
+first steps.
+
+Doubly robust moment functions have been constructed by Robins,
+Rotnitzky, and Zhao (1994), Robins and Rotnitzky (2001), Graham (2011),
+and Firpo and Rothe (2019). This paper innovates by characterizing
+double robustness and deriving large classes of new doubly robust moment
+functions, including affine functionals of least squares re-gressions
+and other first steps obtained from orthogonality of residuals and
+instrumental variables.
+
+Targeted maximum likelihood (van der Laan and Rubin (2006)) based on
+machine learners has been considered by van der Laan and Rose (2011).
+Here we focus on de-biased GMM.
+
+Recent work on debiased machine learning by Chernozhukov et al. (2018),
+Cher-nozhukov, Newey, and Robins (2018), and Chernozhukov, Newey, and
+Singh (2018) is partly based on and is also generalized by this paper.
+The construction of orthogonal mo-ments given here was described in
+Chernozhukov et al. (2018), which cited this paper for that construction
+and contains no results from this paper. The asymptotic theory in this
+paper uses the orthogonal moment construction here to improve on the
+asymptotic the-ory of Chernozhukov et al. (2018), as described in
+Section 6. The doubly robust moment conditions considered in
+Chernozhukov, Newey, and Robins (2018) and Chernozhukov, Newey, and
+Singh (2018) were derived in the first version of this paper,
+Chernozhukov, Escanciano, Ichimura, and Newey (2016), and the asymptotic
+theory in those other papers uses theory given in this paper. The
+automatic machine learner given here for the addi-tional unknown
+functions α generalizes that in Chernozhukov, Newey, and Singh (2018).
+In addition, Newey and Robins (2017) and Hirshberg and Wager (2019) were
+concerned with linear functions of a regression that are formulated
+here. Furthermore, Bonhomme and Weidner (2018) have shown the importance
+of orthogonal moment functions in speci-fication analysis, Foster and
+Syrgkanis (2019) in deriving rates of convergence for machine learners,
+Semenova (2018) for machine learning for partially identified models,
+and Singh and Sun (2019) for machine learning of complier effects\\
+There are other biases arising from nonlinearity of moment conditions in
+the first ful bootstrap and jackknife methods that reduce nonlinearity
+bias. Newey and Robins γ. Cattaneo and Jansson (2018) and Cattaneo,
+Jansson, and Ma (2018) gave use-step ˆ
+
+(2017) showed that one can also remove this bias by cross-fitting in
+some settings. We use cross-fitting in this paper.
+
+Section 2 describes orthogonal moment functions and debiased GMM.
+Section 3 gives the quantile and dynamic discrete choice examples.
+Section 4 shows and discusses orthog-onality. Section 5 gives novel
+classes of doubly robust moment functions and characterizes double
+robustness. Section 6 provides general and simple asymptotic theory for
+debiased GMM. Proofs and precise bias results for plug-in estimators are
+given in the appendixes.
+
+1504 CHERNOZHUKOV ET AL.
+
+2. DEBIASED GMM
+
+This section describes the orthogonal moment functions, cross-fitting,
+and automatic estimators of α we use for debiased GMM. We begin with an
+example.
+
+EXAMPLE 1: An illustrative example has data observation W = (YXZ) and
+param-eter of interest θ0 = E{[}Zγ0(X){]} = E{[}α0(X)γ0(X){]} for γ0(X)
+= E{[}Y\textbar X{]} and α0(X) = E{[}Z\textbar X{]}. This example is of
+interest in its own right as the component of the expected con-ditional
+covariance E{[}Cov(ZY\textbar X){]} = E{[}ZY{]} −θ0 that depends on
+unknown functions. This covariance is useful for the analysis of
+covariance and for estimation of a partially linear model (Robinson
+(1988)). We specify the identifying moment function as zγ(x) −θand the
+plim of ˆselection and/or regularization of ˆtor˜onal moment function
+can be constructed by adding the FSIF, which for the identifyingθ =n
+i=1Zi ˆγ(Xi)/n as previously mentioned, for n data observations Wi. An
+orthog-γ to be E{[}Y\textbar X{]}, so that ˆγ will typically lead to
+large biases in a plug-in estima-γ is a nonparametric regression
+estimator. Model
+
+moment function zγ(x) −θ was shown to be α(x){[}y −γ(x){]} in
+Proposition 4 of Newey (1994a). The orthogonal moment function is the
+sum of the identifying moment function and the FSIF, given by
+
+\begin{quote}
+ψ(wγαθ) := zγ(x) −θ + α(x) y −γ(x)
+\end{quote}
+
+In this example, it follows by iterated expectations and subtracting and
+adding θ0 that
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 18\tabcolsep) * \real{0.1000}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 18\tabcolsep) * \real{0.1000}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 18\tabcolsep) * \real{0.1000}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 18\tabcolsep) * \real{0.1000}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 18\tabcolsep) * \real{0.1000}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 18\tabcolsep) * \real{0.1000}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 18\tabcolsep) * \real{0.1000}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 18\tabcolsep) * \real{0.1000}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 18\tabcolsep) * \real{0.1000}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 18\tabcolsep) * \real{0.1000}}@{}}
+\toprule()
+\multirow{2}{*}{\begin{minipage}[b]{\linewidth}\raggedright
+E
+\end{minipage}} &
+\multirow{2}{*}{\begin{minipage}[b]{\linewidth}\raggedright
+ψ(W γαθ)
+\end{minipage}} & \begin{minipage}[b]{\linewidth}\raggedright
+= E
+\end{minipage} &
+\multicolumn{2}{>{\raggedright\arraybackslash}p{(\columnwidth - 18\tabcolsep) * \real{0.2000} + 2\tabcolsep}}{%
+\begin{minipage}[b]{\linewidth}\raggedright
+α0(X)γ(X)
+\end{minipage}} & \begin{minipage}[b]{\linewidth}\raggedright
+−θ + E
+\end{minipage} &
+\multicolumn{2}{>{\raggedright\arraybackslash}p{(\columnwidth - 18\tabcolsep) * \real{0.2000} + 2\tabcolsep}}{%
+\begin{minipage}[b]{\linewidth}\raggedright
+α(X)
+\end{minipage}} & \begin{minipage}[b]{\linewidth}\raggedright
+\begin{quote}
+γ0(X) −γ(X)
+\end{quote}
+\end{minipage} &
+\multirow{2}{*}{\begin{minipage}[b]{\linewidth}\raggedright
+(2.1)
+\end{minipage}} \\
+& &
+\multicolumn{2}{>{\raggedright\arraybackslash}p{(\columnwidth - 18\tabcolsep) * \real{0.2000} + 2\tabcolsep}}{%
+\begin{minipage}[b]{\linewidth}\raggedright
+= θ0 −θ −E
+\end{minipage}} &
+\multicolumn{3}{>{\raggedright\arraybackslash}p{(\columnwidth - 18\tabcolsep) * \real{0.3000} + 4\tabcolsep}}{%
+\begin{minipage}[b]{\linewidth}\raggedright
+α(X) −α0(X)
+\end{minipage}} &
+\multicolumn{2}{>{\raggedright\arraybackslash}p{(\columnwidth - 18\tabcolsep) * \real{0.2000} + 2\tabcolsep}}{%
+\begin{minipage}[b]{\linewidth}\raggedright
+\begin{quote}
+γ(X) −γ0(X)
+\end{quote}
+\end{minipage}} \\
+\midrule()
+\endhead
+\bottomrule()
+\end{longtable}
+
+Here departures of (γα) from (γ0α0) have only a second-order effect on
+the average orthogonal moment function, leading to small bias from first
+step estimation.
+
+2.1. \emph{Constructing Orthogonal Moment Functions}
+
+To describe debiased GMM in general, let θ denote a finite dimensional
+parameter vector of interest, γ be the unknown first step function from
+the Introduction, and W a data observation with unknown cumulative
+distribution function (CDF) F0. We assume that there is a vector g(wγθ)
+of known functions of a possible realization w of W , γ, and θ such that
+
+E g(W γ0θ0) = 0\\
+where E{[}·{]} is the expectation under F0 and γ0 is the probability
+limit (plim) under F0 of a first step estimator ˆγ. Here we assume that
+θ0 is identified by these moments, that is, thatθ0 is the unique
+solution to E{[}g(W γ0θ){]} = 0 over θ in some set.
+
+ter of interest θ0. Let W1Wn be a sample of i.i.d. data observations.
+Estimated sample The identifying moment functions g(wγθ) and ˆγ can be
+used to estimate the parame-
+
+moment functions can be formed by plugging the first step estimator
+ˆaveraging over data observations to obtainn in'' GMM estimator by
+minimizing a quadratic form in these estimated sample moments,
+i=1g(Wiˆγθ)/n. One could form a ``plug-γ into g(Wiγθ) and
+
+but such an estimator will be highly biased by first step model
+selection and/or regular-ization as discussed in the Introduction. This
+bias can be reduced by using orthogonal moment functions.
+
+\begin{quote}
+LOCALL Y ROBUST SEMIPARAMETRIC ESTIMATION 1505
+\end{quote}
+
+The orthogonal moment functions we give are based on influence
+functions. To describe them, we need a few additional concepts and
+notation. Let F denote a possible CDF for a data observation W and
+suppose that the plim of ˆtion of a data observation W . Here γ(F) is
+the plim of ˆsimilar to Newey (1994a), where F is unrestricted except
+for regularity conditions suchγ is γ(F) when F is the true distribu-γ
+under general misspecification,
+
+as existence of γ(F) or the expectation of certain functions of the
+data. For example, ifγ(x) is a nonparametric estimator of
+E{[}Y\textbar X = x{]}, then γ(F)(x) = EF{[}Y\textbar X = x{]} is the
+conditional expectation function when F is the true distribution of W ,
+which is well de-fined under the regularity condition that
+EF{[}\textbar Y\textbar{]} is finite. We assume that γ(F0) = γ0,
+consistent with γ0 being the plim of ˆNext, let F0 again denote the true
+distribution of W , H be some alternative distributionγ when F0 is the
+CDF of W .
+
+that is unrestricted except for regularity conditions, and Fτ = (1 −τ)F0
++ τH for τ ∈{[}01{]}. We assume that H is chosen so that γ(Fτ) exists
+for τ small enough and possibly other regularity conditions are
+satisfied. We make the key assumption that there exists a function
+φ(wγαθ) such that
+
+\begin{quote}
+d\\
+dτE g W γ(Fτ)θ= φ(wγ0α0θ)H(dw) (2.2)
+
+Eφ(W γ0α0θ) = 0 Eφ(W γ0α0θ)2 \textless{} ∞
+\end{quote}
+
+for all H and all θ. Here α is an unknown function, additional to γ, on
+which onlyφ(wγαθ) depends, α0 is the α such that equation (2.2) is
+satisfied, and d/dτ is the derivative from the right (i.e., for
+nonnegative values of τ) at τ = 0. This equation is a well-known Gateaux
+derivative characterization of the influence function φ(wγ0α0θ) of the
+functional μ(F) = E{[}g(W γ(F)θ){]}, as in Von Mises (1947), Hampel
+(1974), and Huber (1981). The restriction that γ(Fτ) exists allows
+φ(wγ0α0θ) to be the influence function when γ(F) is only well defined
+for certain types of distributions, such as whenγ(F) is a conditional
+expectation or pdf. Also, φ(wγ0α0θ) is unique because we are not
+restricting H except for regularity conditions. Here γ0 and α0 can
+depend on θ, equa-tion (2.2) is assumed to hold for each θ ∈, and F0 and
+H do not depend on θ. We refer to φ(wγαθ) as the \emph{first step
+influence function} (FSIF) because it character-izes the local effect of
+the first step plim γ(F) on the average moment function μ(F) as Fτ
+varies away from F0 in any direction H. The FSIF can be calculated from
+the deriva-tive in equation (2.2) by evaluating it where H is a point
+mass, for example, as shown in Ichimura and Newey (2021), or as a
+solution to equation (3.9) of Newey (1994a). Equa-tion (2.1) (and
+equation (3.9) of Newey (1994a)) is a strong condition with existence of
+φ(wγαθ) generally equivalent to E{[}g(W γ(F)θ){]} having a finite
+semiparamet-ric variance bound. This φ(wγαθ) coincides with the
+``adjustment term'' of Newey (1994a) that accounts for the nonparametric
+estimator ˆplug-in GMM when model selection and regularization biases
+are small. Equation (2.2) isγ in the asymptotic variance of
+
+essentially equivalent to equation (3.9) of Newey (1994a), with the
+requirement that equa-tion (2.2) be satisfied for all H in a regular,
+rich enough class replacing the requirement that equation (3.9) of Newey
+(1994a) be satisfied for all regular parametric submodels, as further
+explained in Ichimura and Newey (2021).
+
+\begin{quote}
+Orthogonal moment functions can be constructed by adding the FSIF to the
+identifying moment functions to obtain
+
+ψ(W γαθ) = g(W γθ) + φ(W γαθ) (2.3)
+\end{quote}
+
+1506 CHERNOZHUKOV ET AL.
+
+This vector of moment functions has two key orthogonality properties.
+The first property is that, for the setof possible directions of
+departure of γ(F) from γ0, which we assume to be linear,
+
+\begin{quote}
+d\\
+dt Eψ(W γ0 + tδα0θ) = 0 for all δ ∈and θ ∈ (2.4)
+\end{quote}
+
+where t is a scalar and the derivative is evaluated at t = 0. Here δ
+represents a possible direction of deviation of γ(F) from γ0 and t the
+size of a deviation. This property means that varying γ away from γ0 has
+no effect, locally, on E{[}ψ(W γα0θ){]}. The second prop-erty is that
+for the set \emph{A} of α0 such that equation (2.2) is satisfied for
+some F0,
+
+\begin{quote}
+Eφ(W γ0αθ) = 0 for all θ ∈and α ∈\emph{A} (2.5)
+\end{quote}
+
+Consequently, varying α will have no effect, globally, on E{[}ψ(W
+γ0αθ){]} = E{[}g(W γ0θ){]} + E{[}φ(W γ0αθ){]} = E{[}g(W γ0θ){]}. These
+properties are shown in Section 4.
+
+EXAMPLE 1---continued: Equation (2.1) gives E{[}ψ(W γ0 + tδα0θ){]} = θ0
+−θ and iterated expectations gives E{[}φ(W γ0αθ){]} = E{[}α(X)\{Y
+−γ0(X)\}{]} = 0, so that both of equations (2.4) and (2.5) are
+satisfied.
+
+Constructing orthogonal moment functions is greatly facilitated by the
+wide variety of known φ(W γαθ). For first step least squares projections
+(including conditional ex-pectations), density weighted conditional
+means, and their derivatives φ(W γαθ) are given in Newey (1994a). Hahn
+(1998) and Hirano, Imbens, and Ridder (2003) used those results to
+obtain φ(W γαθ) for treatment effect estimators. Bajari, Hong, Krainer,
+and Nekipelov (2010) derived φ(W γαθ) for some first steps used in
+structural estimation. Hahn and Ridder (2013, 2019) derived φ(W γαθ) for
+generated regressors that de-pend on first step conditional
+expectations. Chen and Liao (2015) derived φ(W γαθ) for a first step
+that approximately minimizes the sample average of a function of a data
+observation and γ. Ai and Chen (2007, p. 40) and Ichimura and Newey
+(2021) gaveφ(W γαθ) for first step estimators of functions satisfying
+conditional moment and or-thogonality conditions, respectively. Semenova
+(2018) derived φ(W γαθ) for support functions used in partial
+identification. This wide variety of known φ(W γαθ) can be used to
+construct orthogonal moment functions in many settings.
+
+2.2. \emph{Cross-Fitting}
+
+We combine orthogonal moment functions with cross-fitting, a form of
+sample splitting, to construct debiased sample moments; for example, see
+Bickel (1982), Schick (1986), Klaassen (1987), and Chernozhukov et al.
+(2018). Partition the observation indices (i = 1n) into L groups Iℓ(ℓ=
+1L). Consider ˆare constructed using all observations \emph{not} in Iℓ.
+Debiased sample moment functions areγℓ, ˆαℓ, and an initial
+estimator˜θℓthat
+
+L
+
+\begin{quote}
+ψ(θ) = ˆg(θ) + ˆφ g(θ) =1 g(Wiˆγℓθ)
+
+ℓ=1 i∈Iℓ (2.6) L\\
+φ =1 φ(Wiˆγℓˆαℓ˜θℓ)
+\end{quote}
+
+ℓ=1 i∈Iℓ
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 32\tabcolsep) * \real{0.0588}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 32\tabcolsep) * \real{0.0588}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 32\tabcolsep) * \real{0.0588}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 32\tabcolsep) * \real{0.0588}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 32\tabcolsep) * \real{0.0588}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 32\tabcolsep) * \real{0.0588}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 32\tabcolsep) * \real{0.0588}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 32\tabcolsep) * \real{0.0588}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 32\tabcolsep) * \real{0.0588}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 32\tabcolsep) * \real{0.0588}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 32\tabcolsep) * \real{0.0588}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 32\tabcolsep) * \real{0.0588}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 32\tabcolsep) * \real{0.0588}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 32\tabcolsep) * \real{0.0588}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 32\tabcolsep) * \real{0.0588}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 32\tabcolsep) * \real{0.0588}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 32\tabcolsep) * \real{0.0588}}@{}}
+\toprule()
+\multicolumn{16}{@{}>{\raggedright\arraybackslash}p{(\columnwidth - 32\tabcolsep) * \real{0.9412} + 30\tabcolsep}}{%
+\begin{minipage}[b]{\linewidth}\raggedright
+LOCALL Y ROBUST SEMIPARAMETRIC ESTIMATION
+\end{minipage}} & \begin{minipage}[b]{\linewidth}\raggedright
+1507
+\end{minipage} \\
+\midrule()
+\endhead
+\multicolumn{17}{@{}>{\raggedright\arraybackslash}p{(\columnwidth - 32\tabcolsep) * \real{1.0000} + 32\tabcolsep}@{}}{%
+\begin{minipage}[t]{\linewidth}\raggedright
+Large sample properties are given in Section 6 for fixed L. The choice
+of L = 5 works well based on a variety of empirical examples and in
+simulations, for medium sized data sets of a few thousand observations;
+see Chernozhukov et al. (2018). The choice L = 10 works well for small
+data sets with the larger L providing more observations for construction
+ofγℓand ˆαℓ.
+
+\begin{quote}
+The cross-fitting used here, whereˆ
+\end{quote}
+
+ψ(θ) is an average over observations not used to form ˆstruct the first
+step. Eliminating such ``own observation'' bias helps remainders
+convergeγℓand ˆαℓ, eliminates bias due to averaging over observations
+that are used to con-
+
+faster to zero, for example, as in Newey and Robins (2017), and can be
+important in practice, for example, as in the jackknife instrumental
+variables estimators of Angrist and Krueger (1995) and Blomquist and
+Dahlberg (1999). It also eliminates the need for Donsker conditions for
+ˆsteps that are not known to satisfy such conditions, as discussed in
+Chernozhukov et al.γℓand ˆαℓ, which is important for many machine
+learning first
+
+(2018).
+
+\begin{quote}
+A debiased GMM estimator is
+\end{quote}
+\end{minipage}} \\
+\multicolumn{9}{@{}>{\raggedright\arraybackslash}p{(\columnwidth - 32\tabcolsep) * \real{0.5294} + 16\tabcolsep}}{%
+θ = argminθ∈} &
+\multicolumn{7}{>{\raggedright\arraybackslash}p{(\columnwidth - 32\tabcolsep) * \real{0.4118} + 12\tabcolsep}}{%
+\begin{minipage}[t]{\linewidth}\raggedright
+\begin{quote}
+ψ(θ)′ ˆϒˆψ(θ)
+\end{quote}
+\end{minipage}} & (2.7) \\
+\multicolumn{17}{@{}>{\raggedright\arraybackslash}p{(\columnwidth - 32\tabcolsep) * \real{1.0000} + 32\tabcolsep}@{}}{%
+whereˆϒ is a positive semi-definite weighting matrix andis the set of
+parameter values.
+
+A choice ofˆϒ that minimizes the asymptotic variance ofˆθ will beˆϒ =
+ˆ−1, for} \\
+\multirow{2}{*}{ˆ} & \multirow{2}{*}{=1} & L & \multirow{2}{*}{i∈Iℓ} &
+\multicolumn{4}{>{\raggedright\arraybackslash}p{(\columnwidth - 32\tabcolsep) * \real{0.2353} + 6\tabcolsep}}{%
+\multirow{2}{*}{\begin{minipage}[t]{\linewidth}\raggedright
+\begin{quote}
+ψiℓˆψ′iℓ
+\end{quote}
+\end{minipage}}} &
+\multicolumn{9}{>{\raggedright\arraybackslash}p{(\columnwidth - 32\tabcolsep) * \real{0.5294} + 16\tabcolsep}@{}}{%
+\multirow{2}{*}{\begin{minipage}[t]{\linewidth}\raggedright
+\begin{quote}
+ψiℓ= g(Wiˆγℓ˜θℓ) + φ(Wiˆγℓˆαℓ˜θℓ)
+\end{quote}
+\end{minipage}}} \\
+& & ℓ=1 \\
+\multicolumn{17}{@{}>{\raggedright\arraybackslash}p{(\columnwidth - 32\tabcolsep) * \real{1.0000} + 32\tabcolsep}@{}}{%
+There is no need to account for the presence of ˆnality of ψ(wγαθ). An
+estimatorˆV of the asymptotic variance of√n(ˆγℓand ˆαℓinˆψiℓbecause of
+the orthogo-
+
+θ −θ0) is} \\
+\multicolumn{3}{@{}>{\raggedright\arraybackslash}p{(\columnwidth - 32\tabcolsep) * \real{0.1765} + 4\tabcolsep}}{%
+V =ˆ} &
+\multicolumn{3}{>{\raggedright\arraybackslash}p{(\columnwidth - 32\tabcolsep) * \real{0.1765} + 4\tabcolsep}}{%
+\begin{minipage}[t]{\linewidth}\raggedright
+\begin{quote}
+G′ ˆϒˆG
+\end{quote}
+\end{minipage}} &
+\multicolumn{2}{>{\raggedright\arraybackslash}p{(\columnwidth - 32\tabcolsep) * \real{0.1176} + 2\tabcolsep}}{%
+−1 ˆG′ ˆϒˆ} & ϒˆG & G′ ˆϒˆG & −1 &
+\multicolumn{5}{>{\raggedright\arraybackslash}p{(\columnwidth - 32\tabcolsep) * \real{0.2941} + 8\tabcolsep}}{%
+\begin{minipage}[t]{\linewidth}\raggedright
+\begin{quote}
+G =∂ˆg(ˆ
+\end{quote}
+
+∂θ
+
+θ)
+\end{minipage}} & (2.8) \\
+\multicolumn{17}{@{}>{\raggedright\arraybackslash}p{(\columnwidth - 32\tabcolsep) * \real{1.0000} + 32\tabcolsep}@{}}{%
+\begin{minipage}[t]{\linewidth}\raggedright
+\begin{quote}
+The initial estimator˜θℓcan be based on only the identifying moment
+conditions and
+\end{quote}
+
+constructed as
+\end{minipage}} \\
+\multicolumn{8}{@{}>{\raggedright\arraybackslash}p{(\columnwidth - 32\tabcolsep) * \real{0.4706} + 14\tabcolsep}}{%
+\multirow{2}{*}{θℓ= argminθ∈ˆgℓ(θ)′ ˆϒℓˆgℓ(θ)}} &
+\multicolumn{2}{>{\raggedright\arraybackslash}p{(\columnwidth - 32\tabcolsep) * \real{0.1176} + 2\tabcolsep}}{%
+\multirow{2}{*}{gℓ(θ) =}} &
+\multicolumn{3}{>{\raggedright\arraybackslash}p{(\columnwidth - 32\tabcolsep) * \real{0.1765} + 4\tabcolsep}}{%
+1} & & &
+\multicolumn{2}{>{\raggedright\arraybackslash}p{(\columnwidth - 32\tabcolsep) * \real{0.1176} + 2\tabcolsep}@{}}{%
+\multirow{2}{*}{\begin{minipage}[t]{\linewidth}\raggedright
+\begin{quote}
+g(Wi˜γℓℓ′θ)
+\end{quote}
+\end{minipage}}} \\
+& & & & & & & & & &
+\multicolumn{3}{>{\raggedright\arraybackslash}p{(\columnwidth - 32\tabcolsep) * \real{0.1765} + 4\tabcolsep}}{%
+n −nℓ} & ℓ′̸=ℓ & i∈Iℓ′ \\
+\multicolumn{17}{@{}>{\raggedright\arraybackslash}p{(\columnwidth - 32\tabcolsep) * \real{1.0000} + 32\tabcolsep}@{}}{%
+\begin{minipage}[t]{\linewidth}\raggedright
+whereˆϒℓuses only observations not in Iℓ, nℓis the number of
+observations in Iℓ, and ˜γℓℓ′
+
+uses observations not in Iℓand not in Iℓ′. One could iterate on the
+initial estimator˜θℓ
+
+in the debiased momentsˆψ(θ) and/orˆ by calculatingˆθ and/orˆ a second
+time with
+
+θℓbeing a debiased GMM estimator obtained from a prior iteration.
+Because of the or-˜
+
+thogonality condition (2.5), the use of˜θℓin constructingˆφ will not
+affect the asymptotic
+
+distribution ofˆθ.
+
+\begin{quote}
+EXAMPLE 1---continued: Here ψ(wγθ) = zγ(x)−θ+α(x){[}y −γ(x){]}.
+Formingˆψ(θ)
+\end{quote}
+
+as we have described and solvingˆψ(ˆθ) = 0 forˆθ gives the debiased GMM
+estimator
+\end{minipage}} \\
+\multicolumn{4}{@{}>{\raggedright\arraybackslash}p{(\columnwidth - 32\tabcolsep) * \real{0.2353} + 6\tabcolsep}}{%
+\multirow{2}{*}{θ =1}} & L &
+\multicolumn{2}{>{\raggedright\arraybackslash}p{(\columnwidth - 32\tabcolsep) * \real{0.1176} + 2\tabcolsep}}{%
+\multirow{2}{*}{i∈Iℓ}} &
+\multicolumn{5}{>{\raggedright\arraybackslash}p{(\columnwidth - 32\tabcolsep) * \real{0.2941} + 8\tabcolsep}}{%
+\multirow{2}{*}{Zi ˆγℓ(Xi) + ˆαℓ(Xi)}} &
+\multicolumn{5}{>{\raggedright\arraybackslash}p{(\columnwidth - 32\tabcolsep) * \real{0.2941} + 8\tabcolsep}@{}}{%
+\multirow{2}{*}{\begin{minipage}[t]{\linewidth}\raggedright
+\begin{quote}
+Yi −ˆγℓ(Xi)
+\end{quote}
+\end{minipage}}} \\
+& & & & ℓ=1 \\
+\bottomrule()
+\end{longtable}
+
+1508 CHERNOZHUKOV ET AL.
+
+The efficiency of debiased GMM is entirely determined by the choice of
+moment func-tions, first step, and weighting matrix. The matrixˆ−1is an
+optimal choice of weighting matrix as usual for GMM. The presence ofˆφ
+in the orthogonal moment functionsˆψ(θ) does not affect identification
+of θ. The FSIF has mean zero for all possible distributions of W so
+thatˆ\\
+φ will converge in probability to zero. The sole purpose of includingˆφ
+is to remove the local effect of ˆγℓon average moment functions.
+
+2.3. \emph{Automatic Estimation of} α0
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 12\tabcolsep) * \real{0.1429}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 12\tabcolsep) * \real{0.1429}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 12\tabcolsep) * \real{0.1429}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 12\tabcolsep) * \real{0.1429}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 12\tabcolsep) * \real{0.1429}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 12\tabcolsep) * \real{0.1429}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 12\tabcolsep) * \real{0.1429}}@{}}
+\toprule()
+\multicolumn{7}{@{}>{\raggedright\arraybackslash}p{(\columnwidth - 12\tabcolsep) * \real{1.0000} + 12\tabcolsep}@{}}{%
+\begin{minipage}[b]{\linewidth}\raggedright
+of α0 is known, one can plug in nonparametric estimators of unknown
+components of α0 The debiased moments require a first step estimator
+ˆαℓwith plim α0. When the form
+
+to form ˆtion (2.4) to construct estimators of α0 without knowing the
+form of α0. This approachαℓ. We can also use the orthogonality of
+ψ(wγα0θ) with respect to γ in equa-
+
+is ``automatic'' in only requiring the orthogonal moment function ψ(W
+γαθ) and data
+
+for construction of ˆEquation (2.4) can be thought of as a population
+moment condition for α0 for each δ.αℓ.
+
+We can form a corresponding sample moment function by replacing the
+expectation by a
+
+sample average and γ0 and θ0 by cross-fit estimators to obtain
+\end{minipage}} \\
+\midrule()
+\endhead
+\multirow{2}{*}{ψγ(δα) =d dt} & 1 & & &
+\begin{minipage}[t]{\linewidth}\raggedright
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}@{}}
+\toprule()
+\begin{minipage}[b]{\linewidth}\raggedright
+ψ(W
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+γ tδα
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\begin{quote}
+θ)
+\end{quote}
+\end{minipage} \\
+\midrule()
+\endhead
+\bottomrule()
+\end{longtable}
+\end{minipage} & \begin{minipage}[t]{\linewidth}\raggedright
+\begin{quote}
+δ
+\end{quote}
+\end{minipage} & \multirow{2}{*}{(2.9)} \\
+& n −nℓ & ℓ′̸=ℓ & i∈Iℓ′ & \begin{minipage}[t]{\linewidth}\raggedright
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}@{}}
+\toprule()
+\begin{minipage}[b]{\linewidth}\raggedright
+i˜
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+ℓℓ′ +˜
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+ℓℓ′\textbar t=0
+\end{minipage} \\
+\midrule()
+\endhead
+\bottomrule()
+\end{longtable}
+\end{minipage} & ∈ \\
+\multicolumn{7}{@{}>{\raggedright\arraybackslash}p{(\columnwidth - 12\tabcolsep) * \real{1.0000} + 12\tabcolsep}@{}}{%
+where ˜γℓℓ′ and˜θℓℓ′ do not depend on observations in Iℓor Iℓ′ and we
+assume thatψ(Wi˜metric approximation) and estimate the sieve parameters
+using these sample momentsγℓℓ′ + tδα˜θℓℓ′) is differentiable in t. We
+can then replace α by a sieve (i.e., para-
+
+for a variety of choices of δ. We can also regularize to allow for a
+high dimensional speci-fication for α. The sample moments in equation
+(2.9) depend only on observations not in Iℓso that the resulting ˆαℓwill
+also, as required for the cross-fitting in debiased GMM.} \\
+\bottomrule()
+\end{longtable}
+
+\begin{quote}
+EXAMPLE 1---continued: Here α0 is a function of X that has finite second
+moment and
+\end{quote}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 20\tabcolsep) * \real{0.0909}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 20\tabcolsep) * \real{0.0909}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 20\tabcolsep) * \real{0.0909}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 20\tabcolsep) * \real{0.0909}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 20\tabcolsep) * \real{0.0909}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 20\tabcolsep) * \real{0.0909}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 20\tabcolsep) * \real{0.0909}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 20\tabcolsep) * \real{0.0909}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 20\tabcolsep) * \real{0.0909}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 20\tabcolsep) * \real{0.0909}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 20\tabcolsep) * \real{0.0909}}@{}}
+\toprule()
+\multicolumn{3}{@{}>{\raggedright\arraybackslash}p{(\columnwidth - 20\tabcolsep) * \real{0.2727} + 4\tabcolsep}}{%
+\multirow{2}{*}{\begin{minipage}[b]{\linewidth}\raggedright
+ψγ(δα) =d dt
+\end{minipage}}} &
+\multicolumn{2}{>{\raggedright\arraybackslash}p{(\columnwidth - 20\tabcolsep) * \real{0.1818} + 2\tabcolsep}}{%
+\begin{minipage}[b]{\linewidth}\raggedright
+1
+\end{minipage}} & \begin{minipage}[b]{\linewidth}\raggedright
+\end{minipage} &
+\multirow{2}{*}{\begin{minipage}[b]{\linewidth}\raggedright
+i∈Iℓ′
+\end{minipage}} &
+\multirow{2}{*}{\begin{minipage}[b]{\linewidth}\raggedright
+Zi
+\end{minipage}} &
+\multicolumn{3}{>{\raggedright\arraybackslash}p{(\columnwidth - 20\tabcolsep) * \real{0.2727} + 4\tabcolsep}@{}}{%
+\multirow{2}{*}{\begin{minipage}[b]{\linewidth}\raggedright
+\begin{quote}
+γℓℓ′(Xi) + tδ(Xi)
+\end{quote}
+\end{minipage}}} \\
+& & &
+\multicolumn{2}{>{\raggedright\arraybackslash}p{(\columnwidth - 20\tabcolsep) * \real{0.1818} + 2\tabcolsep}}{%
+\begin{minipage}[b]{\linewidth}\raggedright
+n −nℓ
+\end{minipage}} & \begin{minipage}[b]{\linewidth}\raggedright
+ℓ′̸=ℓ
+\end{minipage} \\
+\midrule()
+\endhead
+\multicolumn{2}{@{}>{\raggedright\arraybackslash}p{(\columnwidth - 20\tabcolsep) * \real{0.1818} + 2\tabcolsep}}{%
+=} &
+\multicolumn{7}{>{\raggedright\arraybackslash}p{(\columnwidth - 20\tabcolsep) * \real{0.6364} + 12\tabcolsep}}{%
+\begin{minipage}[t]{\linewidth}\raggedright
++ α(Xi) Yi −ˆγℓℓ′(Xi) −tδ(Xi)
+
+\begin{quote}
+1
+
+n −nℓi/∈Iℓ Zi −α(Xi)δ(Xi)
+\end{quote}
+\end{minipage}} & −˜θℓℓ′ & \begin{minipage}[t]{\linewidth}\raggedright
+\begin{quote}
+t=0
+\end{quote}
+\end{minipage} \\
+\multicolumn{11}{@{}>{\raggedright\arraybackslash}p{(\columnwidth - 20\tabcolsep) * \real{1.0000} + 20\tabcolsep}@{}}{%
+This is a sample moment corresponding to the population moment condition
+E{[}\{Z −α0(X)\}δ(X){]} = 0, which holds by α0(X) = E{[}Z\textbar X{]}.
+If α(X) was replaced by a linear combination ρ′b(x) of a dictionary b(x)
+= (b1(x)bp(x))′of functions and δ(X) cho-sen to be one element bj(X) of
+the dictionary, then the sample moment function is} \\
+\multirow{2}{*}{ψγˆ} &
+\multicolumn{2}{>{\raggedright\arraybackslash}p{(\columnwidth - 20\tabcolsep) * \real{0.1818} + 2\tabcolsep}}{%
+\multirow{2}{*}{bjρ′b}} & &
+\multicolumn{2}{>{\raggedright\arraybackslash}p{(\columnwidth - 20\tabcolsep) * \real{0.1818} + 2\tabcolsep}}{%
+1} & \multirow{2}{*}{i/∈Iℓ} &
+\multicolumn{2}{>{\raggedright\arraybackslash}p{(\columnwidth - 20\tabcolsep) * \real{0.1818} + 2\tabcolsep}}{%
+\multirow{2}{*}{Zi −ρ′b(Xi)}} &
+\multicolumn{2}{>{\raggedright\arraybackslash}p{(\columnwidth - 20\tabcolsep) * \real{0.1818} + 2\tabcolsep}@{}}{%
+\multirow{2}{*}{bj(Xi)}} \\
+& & & = &
+\multicolumn{2}{>{\raggedright\arraybackslash}p{(\columnwidth - 20\tabcolsep) * \real{0.1818} + 2\tabcolsep}}{%
+n −nℓ} \\
+\multicolumn{11}{@{}>{\raggedright\arraybackslash}p{(\columnwidth - 20\tabcolsep) * \real{1.0000} + 20\tabcolsep}@{}}{%
+The collection of sample moment conditionsˆconditions for minimizing the
+least squares objective function for the regression of Zi onψγ(bjρ′b) =
+0 (j = 1p) are first-order} \\
+\bottomrule()
+\end{longtable}
+
+\begin{quote}
+LOCALL Y ROBUST SEMIPARAMETRIC ESTIMATION 1509
+\end{quote}
+
+b(Xi). Adding an L1 penalty to this objective function and minimizing
+leads to the Lasso
+
+least squares estimator
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 30\tabcolsep) * \real{0.0625}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 30\tabcolsep) * \real{0.0625}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 30\tabcolsep) * \real{0.0625}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 30\tabcolsep) * \real{0.0625}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 30\tabcolsep) * \real{0.0625}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 30\tabcolsep) * \real{0.0625}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 30\tabcolsep) * \real{0.0625}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 30\tabcolsep) * \real{0.0625}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 30\tabcolsep) * \real{0.0625}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 30\tabcolsep) * \real{0.0625}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 30\tabcolsep) * \real{0.0625}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 30\tabcolsep) * \real{0.0625}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 30\tabcolsep) * \real{0.0625}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 30\tabcolsep) * \real{0.0625}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 30\tabcolsep) * \real{0.0625}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 30\tabcolsep) * \real{0.0625}}@{}}
+\toprule()
+\multicolumn{3}{@{}>{\raggedright\arraybackslash}p{(\columnwidth - 30\tabcolsep) * \real{0.1875} + 4\tabcolsep}}{%
+\multirow{2}{*}{\begin{minipage}[b]{\linewidth}\raggedright
+αℓ(x) = ˆρ′b(x)
+\end{minipage}}} &
+\multicolumn{5}{>{\raggedright\arraybackslash}p{(\columnwidth - 30\tabcolsep) * \real{0.3125} + 8\tabcolsep}}{%
+\multirow{2}{*}{\begin{minipage}[b]{\linewidth}\raggedright
+\begin{quote}
+ρ = argmin
+\end{quote}
+\end{minipage}}} &
+\multicolumn{3}{>{\raggedright\arraybackslash}p{(\columnwidth - 30\tabcolsep) * \real{0.1875} + 4\tabcolsep}}{%
+\multirow{2}{*}{\begin{minipage}[b]{\linewidth}\raggedright
+i/∈Iℓ
+\end{minipage}}} &
+\multicolumn{2}{>{\raggedright\arraybackslash}p{(\columnwidth - 30\tabcolsep) * \real{0.1250} + 2\tabcolsep}}{%
+\multirow{2}{*}{\begin{minipage}[b]{\linewidth}\raggedright
+Zi −ρ′b(Xi)
+\end{minipage}}} &
+\multirow{2}{*}{\begin{minipage}[b]{\linewidth}\raggedright
+2/n + 2r
+\end{minipage}} & \begin{minipage}[b]{\linewidth}\raggedright
+p
+\end{minipage} &
+\multirow{2}{*}{\begin{minipage}[b]{\linewidth}\raggedright
+\begin{quote}
+\textbar ρj\textbar{}
+\end{quote}
+\end{minipage}} \\
+& & & & & & & & & & & & & & \begin{minipage}[b]{\linewidth}\raggedright
+j=1
+\end{minipage} \\
+\midrule()
+\endhead
+\multicolumn{16}{@{}>{\raggedright\arraybackslash}p{(\columnwidth - 30\tabcolsep) * \real{1.0000} + 30\tabcolsep}@{}}{%
+settings that will be useful for many additional examples. This
+generalization builds on The construction of ˆαℓin Example 1 can be
+generalized to a wide class of regression
+
+Example 1 to estimate more complicated objects, such as a functional of
+quantile regres-sion in Example 2 below. We generalize γ from being a
+possible conditional expectation to being an element of a linear set. In
+Example 1, where the conditional expectation is an unknown function of
+X, theis all functions of X with finite second moment. Instead,could,
+for example, be restricted to be linear combinations of a sequence
+(b1(X)b2(X)), corresponding to a high dimensional regression. A
+corresponding generalization of γ(F) being a condiitional expectation is
+to γ(F) satisfying an orthogo-nality condition. For a scalar residual
+λ(wγ(x)), we consider γ(F) ∈satisfying} \\
+\multicolumn{2}{@{}>{\raggedright\arraybackslash}p{(\columnwidth - 30\tabcolsep) * \real{0.1250} + 2\tabcolsep}}{%
+EF} &
+\multicolumn{3}{>{\raggedright\arraybackslash}p{(\columnwidth - 30\tabcolsep) * \real{0.1875} + 4\tabcolsep}}{%
+δ(X)λ} &
+\multicolumn{5}{>{\raggedright\arraybackslash}p{(\columnwidth - 30\tabcolsep) * \real{0.3125} + 8\tabcolsep}}{%
+W γ(F)(X)} &
+\multicolumn{2}{>{\raggedright\arraybackslash}p{(\columnwidth - 30\tabcolsep) * \real{0.1250} + 2\tabcolsep}}{%
+= 0} &
+\multicolumn{2}{>{\raggedright\arraybackslash}p{(\columnwidth - 30\tabcolsep) * \real{0.1250} + 2\tabcolsep}}{%
+\begin{minipage}[t]{\linewidth}\raggedright
+\begin{quote}
+for all δ ∈
+\end{quote}
+\end{minipage}} &
+\multicolumn{2}{>{\raggedright\arraybackslash}p{(\columnwidth - 30\tabcolsep) * \real{0.1250} + 2\tabcolsep}@{}}{%
+(2.10)} \\
+\multicolumn{16}{@{}>{\raggedright\arraybackslash}p{(\columnwidth - 30\tabcolsep) * \real{1.0000} + 30\tabcolsep}@{}}{%
+\begin{minipage}[t]{\linewidth}\raggedright
+The γ(F)(X) = EF{[}Y\textbar X{]} of Example 1 satisfies this equation
+for λ(wγ(x)) = y −γ(x) andequal to all functions of X with finite second
+moment. A high dimensional quantile
+
+regression in Example 2 will satisfy this equation for λ(wγ(x)) = ζ −1(y
+\textless{} γ(x)) for 0 \textless{} ζ \textless{} 1 andequal to linear
+combinations of (b1(X)b2(X)). The FSIF for γ(F)
+
+in equation (2.10) is
+
+φ(wγαθ) = α(xθ)λwγ(x)
+
+as in Ai and Chen (2007, p. 40) for conditional moments whenis
+unrestricted, and
+
+Ichimura and Newey (2021) in general, where the formula for α(xθ) is
+given.
+
+\begin{quote}
+Example 1 can be further generalized to consider a general vector of
+identifying mo-
+\end{quote}
+
+ment functions other than zγ(x) −θ. Here there will be one α(xθ) for
+each component of g(wγθ). Let (b1(X)b2(X)) ``span'', meaning any δ ∈can
+be well approx-imated in mean-square by a finite linear combination of
+bj(X). We will describe an es-
+
+timator for the kth component αk(xθ) of α(xθ) corresponding to the kth
+component
+
+gk(wγθ) of g(wγθ). Letˆλiγ = −dλ(Wiˆγℓℓ′(Xi)+t)/dt\textbar t=0 for i
+∈Iℓ′ and let ej denote the jth column of a p-dimensional identity
+matrix. Then for b(X) = (b1(X)bp(X))′,
+\end{minipage}} \\
+ψkγˆ &
+\multicolumn{2}{>{\raggedright\arraybackslash}p{(\columnwidth - 30\tabcolsep) * \real{0.1250} + 2\tabcolsep}}{%
+bjρ′b} &
+\multicolumn{13}{>{\raggedright\arraybackslash}p{(\columnwidth - 30\tabcolsep) * \real{0.8125} + 24\tabcolsep}@{}}{%
+\begin{minipage}[t]{\linewidth}\raggedright
+\begin{quote}
+= ˆMjkℓ−e′jˆQℓρ
+\end{quote}
+\end{minipage}} \\
+\multicolumn{4}{@{}>{\raggedright\arraybackslash}p{(\columnwidth - 30\tabcolsep) * \real{0.2500} + 6\tabcolsep}}{%
+\multirow{2}{*}{Mjkℓ=ˆ}} &
+\multicolumn{3}{>{\raggedright\arraybackslash}p{(\columnwidth - 30\tabcolsep) * \real{0.1875} + 4\tabcolsep}}{%
+1} & \multirow{2}{*}{ℓ′̸=ℓ} &
+\multicolumn{2}{>{\raggedright\arraybackslash}p{(\columnwidth - 30\tabcolsep) * \real{0.1250} + 2\tabcolsep}}{%
+\multirow{2}{*}{i∈Iℓ′}} &
+\multicolumn{6}{>{\raggedright\arraybackslash}p{(\columnwidth - 30\tabcolsep) * \real{0.3750} + 10\tabcolsep}@{}}{%
+\multirow{2}{*}{\begin{minipage}[t]{\linewidth}\raggedright
+\begin{quote}
+d\\
+dt gk(Wiˆγℓℓ′ + tbj˜θℓℓ′)
+\end{quote}\strut
+\end{minipage}}} \\
+& & & &
+\multicolumn{3}{>{\raggedright\arraybackslash}p{(\columnwidth - 30\tabcolsep) * \real{0.1875} + 4\tabcolsep}}{%
+n −nℓ} \\
+\multicolumn{4}{@{}>{\raggedright\arraybackslash}p{(\columnwidth - 30\tabcolsep) * \real{0.2500} + 6\tabcolsep}}{%
+\multirow{2}{*}{Qℓ=ˆ}} &
+\multicolumn{3}{>{\raggedright\arraybackslash}p{(\columnwidth - 30\tabcolsep) * \real{0.1875} + 4\tabcolsep}}{%
+1} & \multirow{2}{*}{ℓ′̸=ℓ} &
+\multicolumn{2}{>{\raggedright\arraybackslash}p{(\columnwidth - 30\tabcolsep) * \real{0.1250} + 2\tabcolsep}}{%
+\multirow{2}{*}{i∈Iℓ′}} &
+\multicolumn{6}{>{\raggedright\arraybackslash}p{(\columnwidth - 30\tabcolsep) * \real{0.3750} + 10\tabcolsep}@{}}{%
+\multirow{2}{*}{\begin{minipage}[t]{\linewidth}\raggedright
+\begin{quote}
+λγib(Xi)b(Xi)′ˆ
+\end{quote}
+\end{minipage}}} \\
+& & & &
+\multicolumn{3}{>{\raggedright\arraybackslash}p{(\columnwidth - 30\tabcolsep) * \real{0.1875} + 4\tabcolsep}}{%
+n −nℓ} \\
+\multicolumn{16}{@{}>{\raggedright\arraybackslash}p{(\columnwidth - 30\tabcolsep) * \real{1.0000} + 30\tabcolsep}@{}}{%
+corresponding to the kth orthogonal moment function ψk(wγα) = gk(wγθ)
++αk(xθ)λ(wγ(x)) and the jth component bj of b(X). Letˆ
+
+that Mkℓ= (ˆM1kℓˆMpkℓ)′so} \\
+\multicolumn{3}{@{}>{\raggedright\arraybackslash}p{(\columnwidth - 30\tabcolsep) * \real{0.1875} + 4\tabcolsep}}{%
+ψkγˆ} &
+\multicolumn{3}{>{\raggedright\arraybackslash}p{(\columnwidth - 30\tabcolsep) * \real{0.1875} + 4\tabcolsep}}{%
+bjρ′b} &
+\multicolumn{3}{>{\raggedright\arraybackslash}p{(\columnwidth - 30\tabcolsep) * \real{0.1875} + 4\tabcolsep}}{%
+=∂∂ρj} &
+\multicolumn{7}{>{\raggedright\arraybackslash}p{(\columnwidth - 30\tabcolsep) * \real{0.4375} + 12\tabcolsep}@{}}{%
+\begin{minipage}[t]{\linewidth}\raggedright
+\begin{quote}
+M′ˆkℓρ −ρ′ ˆQℓρ/2
+\end{quote}
+\end{minipage}} \\
+\bottomrule()
+\end{longtable}
+
+1510 CHERNOZHUKOV ET AL.
+
+The collection of sample moment conditions −2ˆψkγ(bjρ′b) = 0 (j = 1p)
+are first-order conditions for minimizing −2ˆM′kℓρ + ρ′ ˆQℓρ. Here we
+assume that we can normal-ize so that vρ(X) := −dE{[}λ(W γ0(X) +
+t)\textbar X{]}/dt\textbar t=0 \textgreater{} 0 and henceˆdefinite
+asymptotically. Adding an L1 penalty to this objective function and
+minimizing Qℓis positive semi-
+
+leads to the Lasso minimum distance estimator
+
+p
+
+\begin{quote}
+αkℓ(x) = ˆρ′kℓb(x) ρkℓ= argmin −2ˆM′kℓρ + ρ′ ˆQℓρ + 2r
+\textbar ρj\textbar{} (2.11)
+\end{quote}
+
+j=1
+
+As usual for Lasso, we assume that each element bj(x) of the dictionary
+has been standardized\\
+argminrρrˆkℓis from equation (2.11) for a given r and the minimization
+is over a grid of r values. This estimator ˆ ℓ=1\{−2 ˆ to M′
+
+\begin{quote}
+αkℓ(x) of αk0(xθ0) generalizes that of Chernozhukov, Newey, and have
+kℓˆρr kℓ+ ˆ standard ρ′r kℓˆQℓˆρr kℓ\} that minimizes a cross-validation
+criterion where deviation 1. One choice of r would be r =
+\end{quote}
+
+Singh (2018) to allow for a residual λ(wγ(x)) other than y −γ(x) and a
+general mo-ment function. The nested sample splitting used for ˆlearner
+be computed for L2subsamples. Use of ˆof each ˆgeneral first step that
+need only have a mean-square convergence rate.γℓℓ′(Xi) may aid in this
+computation. The nested cross-fitting allows for a veryγℓ(x) as a
+starting value for computationγℓℓ′(Xi) requires that the first step
+
+Orthogonality was used to estimate unknown components of doubly robust
+moment functions for the average treatment effect by Vermeulen and
+Vansteelandt (2015), Tan (2020), and Avagyan and Vansteelandt (2021) in
+order to obtain standard errors that are robust to misspecification. We
+use orthogonality here to estimate the unknown α0 in the FSIF for a
+general identifying moment function and first step. The resulting
+standard errors are robust to misspecification because the FSIF takes
+full account of the plim of ˆunder general misspecification. γ
+
+other than the generalized linear regression γ(F) in equation (2.10).
+That is beyond the It would be interesting to use the moment functions
+(2.9) to construct ˆα for first steps
+
+scope of this paper and is reserved to future work, including
+identification of α0 and asymptotic theory for ˆThis approach to
+estimating the FSIF uses its form φ(wγαθ) to construct an estima-α.
+
+tor of α0. This approach is parsimonious in estimating only unknown
+parts of φ(wγαθ) rather than the whole function. It is also possible to
+estimate the entire FSIF using just the first step and the identifying
+moments. Such estimators are available for first step series and kernel
+estimation. For first step series estimation, an estimator of φ(wγαθ)
+can be constructed by treating the first step estimator as if it were
+parametric and applying a standard formula for parametric two-step
+estimators, for example, as in Newey (1994a), Ackerberg, Chen, and Hahn
+(2012), and Chen and Liao (2015). For parametric maxi-mum likelihood,
+the resulting orthogonal moment functions are the basis of Neyman's
+(1959) C-alpha test. For first step kernel estimation, one can use the
+numerical influence function estimator of Newey (1994b) to estimate
+φ(wγαθ), as suggested in a previous version of this paper and shown to
+work in a low dimensional nonparametric setting in Bravo, Escanciano,
+and van Keilegom (2020). The idea is to differentiate with respect to
+the effect of the ith observation on sample moments. Kernel estimators
+do not seem well suited to high dimensional settings so we do not
+consider them here.
+
+It is also possible to estimate the FSIF using a numerical derivative
+version of equa-tion (2.2). This approach has been given in Carone,
+Luedtke, and van der Laan (2019) and Bravo, Escanciano, and van Keilegom
+(2020) for construction of orthogonal moment
+
+\begin{quote}
+LOCALL Y ROBUST SEMIPARAMETRIC ESTIMATION 1511
+\end{quote}
+
+functions. We focus here on the more parsimonious approach of estimating
+α0 when there is a known form φ(wγαθ) for the FSIF.
+
+3. FURTHER EXAMPLES OF DEBIASED GMM
+
+In this section, we give two fully worked out examples of debiased GMM
+estimators, functionals of quantile regressions, and structural
+parameters of a dynamic discrete choice model.
+
+3.1. \emph{Example 2: Functional of a Quantile Regression}
+
+The object of interest in this example is an expected linear function of
+a quantile re-gression
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 42\tabcolsep) * \real{0.0455}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 42\tabcolsep) * \real{0.0455}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 42\tabcolsep) * \real{0.0455}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 42\tabcolsep) * \real{0.0455}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 42\tabcolsep) * \real{0.0455}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 42\tabcolsep) * \real{0.0455}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 42\tabcolsep) * \real{0.0455}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 42\tabcolsep) * \real{0.0455}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 42\tabcolsep) * \real{0.0455}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 42\tabcolsep) * \real{0.0455}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 42\tabcolsep) * \real{0.0455}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 42\tabcolsep) * \real{0.0455}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 42\tabcolsep) * \real{0.0455}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 42\tabcolsep) * \real{0.0455}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 42\tabcolsep) * \real{0.0455}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 42\tabcolsep) * \real{0.0455}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 42\tabcolsep) * \real{0.0455}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 42\tabcolsep) * \real{0.0455}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 42\tabcolsep) * \real{0.0455}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 42\tabcolsep) * \real{0.0455}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 42\tabcolsep) * \real{0.0455}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 42\tabcolsep) * \real{0.0455}}@{}}
+\toprule()
+\multicolumn{5}{@{}>{\raggedright\arraybackslash}p{(\columnwidth - 42\tabcolsep) * \real{0.2273} + 8\tabcolsep}}{%
+\begin{minipage}[b]{\linewidth}\raggedright
+θ0 = E
+\end{minipage}} &
+\multicolumn{6}{>{\raggedright\arraybackslash}p{(\columnwidth - 42\tabcolsep) * \real{0.2727} + 10\tabcolsep}}{%
+\begin{minipage}[b]{\linewidth}\raggedright
+\begin{quote}
+m(W γ0)
+\end{quote}
+\end{minipage}} &
+\multicolumn{4}{>{\raggedright\arraybackslash}p{(\columnwidth - 42\tabcolsep) * \real{0.1818} + 6\tabcolsep}}{%
+\begin{minipage}[b]{\linewidth}\raggedright
+\begin{quote}
+γ(F) = argminγ∈EF
+\end{quote}
+\end{minipage}} & \begin{minipage}[b]{\linewidth}\raggedright
+v
+\end{minipage} &
+\multicolumn{3}{>{\raggedright\arraybackslash}p{(\columnwidth - 42\tabcolsep) * \real{0.1364} + 4\tabcolsep}}{%
+\begin{minipage}[b]{\linewidth}\raggedright
+Y −γ(X)
+\end{minipage}} &
+\multicolumn{3}{>{\raggedright\arraybackslash}p{(\columnwidth - 42\tabcolsep) * \real{0.1364} + 4\tabcolsep}@{}}{%
+\begin{minipage}[b]{\linewidth}\raggedright
+(3.1)
+\end{minipage}} \\
+\midrule()
+\endhead
+\multicolumn{4}{@{}>{\raggedright\arraybackslash}p{(\columnwidth - 42\tabcolsep) * \real{0.1818} + 6\tabcolsep}}{%
+v(u) =} &
+\multicolumn{6}{>{\raggedright\arraybackslash}p{(\columnwidth - 42\tabcolsep) * \real{0.2727} + 10\tabcolsep}}{%
+ζ −1(u \textless{} 0)} & u &
+\multicolumn{11}{>{\raggedright\arraybackslash}p{(\columnwidth - 42\tabcolsep) * \real{0.5000} + 20\tabcolsep}@{}}{%
+\begin{minipage}[t]{\linewidth}\raggedright
+\begin{quote}
+0 \textless{} ζ \textless{} 1
+\end{quote}
+\end{minipage}} \\
+\multicolumn{22}{@{}>{\raggedright\arraybackslash}p{(\columnwidth - 42\tabcolsep) * \real{1.0000} + 42\tabcolsep}@{}}{%
+where m(wγ) is a linear functional of γ, Y is a dependent variable of
+interest,is a linear set of functions of x (such as all functions of X
+with finite second moment), and we assume the minimum γ(F) exists. An
+example of m(wγ) is a weighted aver-age derivative of γ where m(wγ) =
+ω(x){[}∂γ(x)/∂x1{]}dx for a weight ω(x). Here the identifying moment
+function is g(wγθ) = m(wγ) −θ. The first-order condition for this γ(F)
+is equation (2.10) with λ(wγ(x)) = ζ −1(y \textless{} γ(x)), so the FSIF
+has the form In this example, the automatic estimator ˆαℓof equation
+(2.11) does not exist becauseφ(wγα) = α(x)λ(yγ(x)), as in Section 2.3.
+
+λ(wγ(x) + t) is not continuous in γ and hence not differentiable. We
+address this com-plication by using kernel weighting in the construction
+of aˆQℓto use in equation (2.11).
+
+γℓℓ′(x) be com-Let ˆputed from observations not in Iℓor Iℓ′. Also let
+K(u) be a bounded, univariate kernel,γℓ(x) be a learner of γ0, computed
+from observations not in Iℓ, and ˆ
+
+with functions of x. We specify that K(u) du = 1 and K(u)udu = 0, h a
+bandwidth, and b(x) be a p × 1 vector of} \\
+\multicolumn{6}{@{}>{\raggedright\arraybackslash}p{(\columnwidth - 42\tabcolsep) * \real{0.2727} + 10\tabcolsep}}{%
+\multirow{2}{*}{Qℓ=ˆ}} &
+\multicolumn{2}{>{\raggedright\arraybackslash}p{(\columnwidth - 42\tabcolsep) * \real{0.0909} + 2\tabcolsep}}{%
+1} & &
+\multicolumn{2}{>{\raggedright\arraybackslash}p{(\columnwidth - 42\tabcolsep) * \real{0.0909} + 2\tabcolsep}}{%
+\multirow{2}{*}{i∈Iℓ′}} &
+\multirow{2}{*}{\begin{minipage}[t]{\linewidth}\raggedright
+\begin{quote}
+1\\
+hK
+\end{quote}\strut
+\end{minipage}} &
+\multicolumn{2}{>{\raggedright\arraybackslash}p{(\columnwidth - 42\tabcolsep) * \real{0.0909} + 2\tabcolsep}}{%
+\multirow{2}{*}{Yi −ˆγℓℓ′(Xi)
+
+h}} &
+\multicolumn{8}{>{\raggedright\arraybackslash}p{(\columnwidth - 42\tabcolsep) * \real{0.3636} + 14\tabcolsep}@{}}{%
+\multirow{2}{*}{b(Xi)b(Xi)′}} \\
+& & & & & &
+\multicolumn{2}{>{\raggedright\arraybackslash}p{(\columnwidth - 42\tabcolsep) * \real{0.0909} + 2\tabcolsep}}{%
+n −nℓ} & ℓ′̸=ℓ \\
+\multicolumn{22}{@{}>{\raggedright\arraybackslash}p{(\columnwidth - 42\tabcolsep) * \real{1.0000} + 42\tabcolsep}@{}}{%
+\begin{minipage}[t]{\linewidth}\raggedright
+The role of the kernel term in thisˆQℓis to smooth over the
+discontinuity in λ(wγ(x)) =
+
+ζ −1(y \textless{} γ(x)) at γ(x) = y. ThisˆQℓestimates E{[}f
+(0\textbar X)b(X)b(X)′{]} where f (0\textbar X) is the
+
+conditional pdf of Y −γ0(X) evaluated 0.
+
+\begin{quote}
+A debiased GMM estimator of θ0 can be formed from any learner ˆγℓof γ0
+as
+\end{quote}
+\end{minipage}} \\
+\multicolumn{2}{@{}>{\raggedright\arraybackslash}p{(\columnwidth - 42\tabcolsep) * \real{0.0909} + 2\tabcolsep}}{%
+\multirow{2}{*}{θ =1}} & L &
+\multicolumn{3}{>{\raggedright\arraybackslash}p{(\columnwidth - 42\tabcolsep) * \real{0.1364} + 4\tabcolsep}}{%
+\multirow{2}{*}{i∈Iℓ}} &
+\multicolumn{7}{>{\raggedright\arraybackslash}p{(\columnwidth - 42\tabcolsep) * \real{0.3182} + 12\tabcolsep}}{%
+\multirow{2}{*}{m(Wiˆγℓ) + ˆαℓ(Xi)λ}} &
+\multirow{2}{*}{\begin{minipage}[t]{\linewidth}\raggedright
+\begin{quote}
+Wiˆγℓ(Xi)
+\end{quote}
+\end{minipage}} &
+\multicolumn{5}{>{\raggedright\arraybackslash}p{(\columnwidth - 42\tabcolsep) * \real{0.2273} + 8\tabcolsep}}{%
+\multirow{2}{*}{V =1}} & L & \multirow{2}{*}{i∈Iℓ} &
+\multirow{2}{*}{\begin{minipage}[t]{\linewidth}\raggedright
+\begin{quote}
+ψ2ˆiℓ
+\end{quote}
+\end{minipage}} \\
+& & ℓ=1 & & & & & & & & & & & & & & & & & ℓ=1 \\
+\multicolumn{5}{@{}>{\raggedright\arraybackslash}p{(\columnwidth - 42\tabcolsep) * \real{0.2273} + 8\tabcolsep}}{%
+\multirow{2}{*}{αℓ(x) = b(x)′ˆρℓ}} &
+\multicolumn{7}{>{\raggedright\arraybackslash}p{(\columnwidth - 42\tabcolsep) * \real{0.3182} + 12\tabcolsep}}{%
+\multirow{2}{*}{ρℓ= argmin}} &
+\multicolumn{5}{>{\raggedright\arraybackslash}p{(\columnwidth - 42\tabcolsep) * \real{0.2273} + 8\tabcolsep}}{%
+\multirow{2}{*}{−2ˆM′ℓρ + ρ′ ˆQℓρ + 2r}} & p &
+\multirow{2}{*}{\begin{minipage}[t]{\linewidth}\raggedright
+\begin{quote}
+\textbar ρj\textbar{}
+\end{quote}
+\end{minipage}} &
+\multicolumn{3}{>{\raggedright\arraybackslash}p{(\columnwidth - 42\tabcolsep) * \real{0.1364} + 4\tabcolsep}@{}}{%
+\multirow{2}{*}{(3.2)}} \\
+& & & & & & & & & & & & & & & & & j=1 \\
+M &
+\multicolumn{3}{>{\raggedright\arraybackslash}p{(\columnwidth - 42\tabcolsep) * \real{0.1364} + 4\tabcolsep}}{%
+1} &
+\multicolumn{3}{>{\raggedright\arraybackslash}p{(\columnwidth - 42\tabcolsep) * \real{0.1364} + 4\tabcolsep}}{%
+\multirow{2}{*}{i/∈Iℓ}} &
+\multicolumn{4}{>{\raggedright\arraybackslash}p{(\columnwidth - 42\tabcolsep) * \real{0.1818} + 6\tabcolsep}}{%
+\multirow{2}{*}{\begin{minipage}[t]{\linewidth}\raggedright
+\begin{quote}
+m(Wibj)
+\end{quote}
+\end{minipage}}} &
+\multicolumn{11}{>{\raggedright\arraybackslash}p{(\columnwidth - 42\tabcolsep) * \real{0.5000} + 20\tabcolsep}@{}}{%
+\multirow{2}{*}{\begin{minipage}[t]{\linewidth}\raggedright
+\begin{quote}
+Mℓ= (ˆMℓ1ˆMℓp)′
+\end{quote}
+\end{minipage}}} \\
+ˆℓj = &
+\multicolumn{3}{>{\raggedright\arraybackslash}p{(\columnwidth - 42\tabcolsep) * \real{0.1364} + 4\tabcolsep}}{%
+n −nℓ} \\
+\bottomrule()
+\end{longtable}
+
+1512 CHERNOZHUKOV ET AL.
+
+whereˆtor is given in Section 6. That theory requires that the
+regularization constant r for ˆto zero slower than the conventional
+Lasso rate ofψiℓ= m(Wiˆγℓ) + ˆαℓ(Xi)λ(Wiˆγℓ(Xi)) −ˆθ. The asymptotic
+theory for this estima-
+
+\begin{quote}
+ln(p)/n, in order to accommodate\\
+αℓgoes
+\end{quote}
+
+the presence of kernel weighting and ˆPreviously, Chaudhuri, Doksum, and
+Samarov (1997) gave a plug-in kernel estimator ofγℓℓ′(Xi) inˆQℓ.
+
+the average derivative of a conditional quantile and the FSIF for that
+functional. Acker-berg, Chen, Hahn, and Liao (2014) also gave an
+expression for the FSIF for functionals of conditional quantiles other
+than the weighted average derivative. Example 2 innovates in giving a
+debiased GMM estimator for a general linear functional of a quantile
+regres-sion. Also, the ˆαℓ(x) here is a linear combination of a
+dictionary of functions rather than a ratio of a function of X and an
+estimator of the conditional pdf of Y −γ0(X) as was used previously for
+estimating asymptotic variances.
+
+3.2. \emph{Example 3: Dynamic Discrete Choice}
+
+For dynamic discrete choice with high dimensional state variables, we
+estimate struc-tural parameters via learners of conditional choice
+probabilities. This approach replaces computation of expected value
+functions with nonparametric estimation as suggested in Hotz and Miller
+(1993). For simplicity, we focus this example on binary choice,
+provid-ing methods and results that will be available for the more
+complicated models employed more widely in practice. In particular, we
+provide a Lasso estimator of conditional value function differences
+where the dependent variable is a function of estimated future choice
+probabilities. In Section 6, we provide convergence rate results for
+this estimator. We also give the FSIF for this kind of first step. This
+analysis provides a prototype for estimation of dynamic structural
+models with high dimensional state variables.
+
+2 in T time periods to maximize the expected present discounted value of
+per period In dynamic binary choice, individuals choose between two
+alternatives j = 1 and j =
+
+utility Ujt = Dj(Xt)′θ0 + εjt (j = 12;t = 1T), where εjt is i.i.d. with
+known CDF, independent of the entire history \{Xt\}∞of order 1 and
+stationary. The parameter of interest is θ0. We develop an estimator
+that t=1of a state variable vector Xt, and Xt is Markov
+
+allows for high dimensional Xt.
+
+We assume that choice 1 is a renewal choice where the conditional
+distribution of Xt+1 given Xt and choice 1 does not depend on Xt. We
+also assume that D1(Xt) = (−10′)′and the first element of D2(Xt) equals
+0 so that the first element in θ is a binary choice constant. Let Yjt
+equal a dummy variable equal to 1 when choice j is made andγ10(Xt) =
+Pr(Y2t = 1\textbar Xt) be the conditional choice probability of
+alternative 2. Also let V (Xt) denote the expected value function. As in
+Hotz and Miller (1993), there is a known function H(p) such that for
+γ20(Xt) = E{[}H(γ10(Xt+1))\textbar XtY2t = 1{]} and γ30 =
+E{[}H(γ10(Xt+1))\textbar Y1t = 1{]},
+
+\begin{quote}
+E V (Xt+1)\textbar XtY2t = 1−E V (Xt+1)\textbar Y1t = 1 = γ20(Xt) −γ30
+(3.3)
+\end{quote}
+
+For example, when ε1t and ε2t are independent Type I extreme value, this
+equation is satisfied for H(p) = 05227 −ln(1 −p). Then for the CDF(a) of
+εt1 −εt2, D(Xt) = D2(Xt) −D1(Xt), and δ the discount factor, the
+conditional choice probability for j = 2 is
+
+\begin{quote}
+Pr(Y2t = 1\textbar Xt) = a(Xtθ0γ20γ30) (3.4) a(xθγ2γ3) = D(x)′θ + δγ2(x)
+−γ3
+\end{quote}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 40\tabcolsep) * \real{0.0476}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 40\tabcolsep) * \real{0.0476}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 40\tabcolsep) * \real{0.0476}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 40\tabcolsep) * \real{0.0476}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 40\tabcolsep) * \real{0.0476}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 40\tabcolsep) * \real{0.0476}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 40\tabcolsep) * \real{0.0476}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 40\tabcolsep) * \real{0.0476}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 40\tabcolsep) * \real{0.0476}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 40\tabcolsep) * \real{0.0476}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 40\tabcolsep) * \real{0.0476}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 40\tabcolsep) * \real{0.0476}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 40\tabcolsep) * \real{0.0476}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 40\tabcolsep) * \real{0.0476}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 40\tabcolsep) * \real{0.0476}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 40\tabcolsep) * \real{0.0476}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 40\tabcolsep) * \real{0.0476}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 40\tabcolsep) * \real{0.0476}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 40\tabcolsep) * \real{0.0476}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 40\tabcolsep) * \real{0.0476}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 40\tabcolsep) * \real{0.0476}}@{}}
+\toprule()
+\multicolumn{19}{@{}>{\raggedright\arraybackslash}p{(\columnwidth - 40\tabcolsep) * \real{0.9048} + 36\tabcolsep}}{%
+\begin{minipage}[b]{\linewidth}\raggedright
+LOCALL Y ROBUST SEMIPARAMETRIC ESTIMATION
+\end{minipage}} &
+\multicolumn{2}{>{\raggedright\arraybackslash}p{(\columnwidth - 40\tabcolsep) * \real{0.0952} + 2\tabcolsep}@{}}{%
+\begin{minipage}[b]{\linewidth}\raggedright
+1513
+\end{minipage}} \\
+\midrule()
+\endhead
+\multicolumn{21}{@{}>{\raggedright\arraybackslash}p{(\columnwidth - 40\tabcolsep) * \real{1.0000} + 40\tabcolsep}@{}}{%
+\begin{minipage}[t]{\linewidth}\raggedright
+\begin{quote}
+We consider data of i.i.d. observations on individuals each followed for
+T time peri-
+\end{quote}
+
+ods, that also includes the T + 1 observation XT+1 of the state
+variables, where W = (X′1Y21X′TY2TX′T+1)′. An estimator of θ0 can be
+obtained by constructing first step estimators ˆ\\
+in equation (3.4), and then maximizing a binary choice log-likelihood as
+if ˆwere true. We specify as identifying moment functions the derivative
+of the pseudo log- γ2(x) and ˆγ3, substituting these estimators for γ2
+and γ3 in a(xθγ2γ3)
+
+γ2(x) and ˆγ30
+
+likelihood associated with the binary choice probability in equation
+(3.4) with respect to θ,\strut
+\end{minipage}} \\
+\multirow{2}{*}{g(W γθ) =1} &
+\multicolumn{2}{>{\raggedright\arraybackslash}p{(\columnwidth - 40\tabcolsep) * \real{0.0952} + 2\tabcolsep}}{%
+T} &
+\multicolumn{3}{>{\raggedright\arraybackslash}p{(\columnwidth - 40\tabcolsep) * \real{0.1429} + 4\tabcolsep}}{%
+\multirow{2}{*}{D(Xt)π}} &
+\multicolumn{8}{>{\raggedright\arraybackslash}p{(\columnwidth - 40\tabcolsep) * \real{0.3810} + 14\tabcolsep}}{%
+\multirow{2}{*}{\begin{minipage}[t]{\linewidth}\raggedright
+\begin{quote}
+a(Xtθγ2γ3)
+\end{quote}
+\end{minipage}}} &
+\multicolumn{3}{>{\raggedright\arraybackslash}p{(\columnwidth - 40\tabcolsep) * \real{0.1429} + 4\tabcolsep}}{%
+\multirow{2}{*}{Y2t −}} &
+\multicolumn{3}{>{\raggedright\arraybackslash}p{(\columnwidth - 40\tabcolsep) * \real{0.1429} + 4\tabcolsep}}{%
+\multirow{4}{*}{a(Xtθγ2γ3)}} & \multirow{4}{*}{(3.5)} \\
+&
+\multicolumn{2}{>{\raggedright\arraybackslash}p{(\columnwidth - 40\tabcolsep) * \real{0.0952} + 2\tabcolsep}}{%
+\multirow{2}{*}{t=1}} \\
+\multirow{2}{*}{π(a) =} & & &
+\multicolumn{3}{>{\raggedright\arraybackslash}p{(\columnwidth - 40\tabcolsep) * \real{0.1429} + 4\tabcolsep}}{%
+\begin{minipage}[t]{\linewidth}\raggedright
+\begin{quote}
+a(a)
+\end{quote}
+\end{minipage}} &
+\multicolumn{11}{>{\raggedright\arraybackslash}p{(\columnwidth - 40\tabcolsep) * \real{0.5238} + 20\tabcolsep}}{%
+\multirow{2}{*}{a(a) =d(a)}} \\
+&
+\multicolumn{2}{>{\raggedright\arraybackslash}p{(\columnwidth - 40\tabcolsep) * \real{0.0952} + 2\tabcolsep}}{%
+(a)} &
+\multicolumn{3}{>{\raggedright\arraybackslash}p{(\columnwidth - 40\tabcolsep) * \real{0.1429} + 4\tabcolsep}}{%
+1 −(a)} \\
+\multicolumn{21}{@{}>{\raggedright\arraybackslash}p{(\columnwidth - 40\tabcolsep) * \real{1.0000} + 40\tabcolsep}@{}}{%
+\begin{minipage}[t]{\linewidth}\raggedright
+moment function. We will consider any ˆ\\
+square. For example, ˆ\\
+variable Y2t. We use Lasso to construct ˆ\\
+results from an estimated dependent variable. Let ˆtional choice
+probability computed from observations not in Iℓor Iℓ′. Let b(x) denote
+a Estimators of γ10(x), γ20(x), and γ30 are needed as a first step ˆ
+
+\begin{quote}
+γ1ℓcould be logit Lasso or a linear Lasso estimator with dependent
+
+γ2ℓ(x) in order to control for estimation error thatγ1ℓ(x) that
+converges sufficiently quickly in mean-
+
+γ1ℓℓ′(x) be an estimator of the condi-\\
+γℓfor the identifying
+\end{quote}
+
+p × 1 dictionary of functions of the state variables x. We form ˆγ2ℓ(x)
+and ˆγ3ℓas
+
+\begin{quote}
+γ2ℓ(x) = b(x)′ ˆβ2ℓ
+\end{quote}\strut
+\end{minipage}} \\
+\multicolumn{4}{@{}>{\raggedright\arraybackslash}p{(\columnwidth - 40\tabcolsep) * \real{0.1905} + 6\tabcolsep}}{%
+\multirow{2}{*}{β2ℓ= argmin}} &
+\multicolumn{12}{>{\raggedright\arraybackslash}p{(\columnwidth - 40\tabcolsep) * \real{0.5714} + 22\tabcolsep}}{%
+\multirow{2}{*}{−2ˆM′2ℓβ + β′ ˆQ2ℓβ + 2r1}} &
+\multicolumn{2}{>{\raggedright\arraybackslash}p{(\columnwidth - 40\tabcolsep) * \real{0.0952} + 2\tabcolsep}}{%
+p} &
+\multicolumn{3}{>{\raggedright\arraybackslash}p{(\columnwidth - 40\tabcolsep) * \real{0.1429} + 4\tabcolsep}@{}}{%
+\multirow{2}{*}{\begin{minipage}[t]{\linewidth}\raggedright
+\begin{quote}
+\textbar βj\textbar{}
+\end{quote}
+\end{minipage}}} \\
+& & & & & & & & & & & & & & & &
+\multicolumn{2}{>{\raggedright\arraybackslash}p{(\columnwidth - 40\tabcolsep) * \real{0.0952} + 2\tabcolsep}}{%
+j=1} \\
+\multicolumn{2}{@{}>{\raggedright\arraybackslash}p{(\columnwidth - 40\tabcolsep) * \real{0.0952} + 2\tabcolsep}}{%
+\multirow{2}{*}{M2ℓ=ˆ}} &
+\multicolumn{3}{>{\raggedright\arraybackslash}p{(\columnwidth - 40\tabcolsep) * \real{0.1429} + 4\tabcolsep}}{%
+1} &
+\multicolumn{3}{>{\raggedright\arraybackslash}p{(\columnwidth - 40\tabcolsep) * \real{0.1429} + 4\tabcolsep}}{%
+\multirow{2}{*}{\begin{minipage}[t]{\linewidth}\raggedright
+\begin{quote}
+ℓ′̸=ℓ
+\end{quote}
+\end{minipage}}} &
+\multicolumn{2}{>{\raggedright\arraybackslash}p{(\columnwidth - 40\tabcolsep) * \real{0.0952} + 2\tabcolsep}}{%
+\multirow{2}{*}{\begin{minipage}[t]{\linewidth}\raggedright
+\begin{quote}
+i∈Iℓ′
+\end{quote}
+\end{minipage}}} &
+\multicolumn{2}{>{\raggedright\arraybackslash}p{(\columnwidth - 40\tabcolsep) * \real{0.0952} + 2\tabcolsep}}{%
+T} &
+\multicolumn{5}{>{\raggedright\arraybackslash}p{(\columnwidth - 40\tabcolsep) * \real{0.2381} + 8\tabcolsep}}{%
+\multirow{2}{*}{Y2itb(Xit)H}} &
+\multicolumn{4}{>{\raggedright\arraybackslash}p{(\columnwidth - 40\tabcolsep) * \real{0.1905} + 6\tabcolsep}@{}}{%
+\multirow{2}{*}{\begin{minipage}[t]{\linewidth}\raggedright
+\begin{quote}
+γ1ℓℓ′(Xit+1)ˆ
+\end{quote}
+\end{minipage}}} \\
+& &
+\multicolumn{3}{>{\raggedright\arraybackslash}p{(\columnwidth - 40\tabcolsep) * \real{0.1429} + 4\tabcolsep}}{%
+(n −nℓ)T} & & & & & &
+\multicolumn{2}{>{\raggedright\arraybackslash}p{(\columnwidth - 40\tabcolsep) * \real{0.0952} + 2\tabcolsep}}{%
+t=1} \\
+\multicolumn{2}{@{}>{\raggedright\arraybackslash}p{(\columnwidth - 40\tabcolsep) * \real{0.0952} + 2\tabcolsep}}{%
+\multirow{2}{*}{Q2ℓ=ˆ}} &
+\multicolumn{3}{>{\raggedright\arraybackslash}p{(\columnwidth - 40\tabcolsep) * \real{0.1429} + 4\tabcolsep}}{%
+1} &
+\multicolumn{3}{>{\raggedright\arraybackslash}p{(\columnwidth - 40\tabcolsep) * \real{0.1429} + 4\tabcolsep}}{%
+\multirow{2}{*}{i/∈Iℓ}} &
+\multicolumn{2}{>{\raggedright\arraybackslash}p{(\columnwidth - 40\tabcolsep) * \real{0.0952} + 2\tabcolsep}}{%
+T} &
+\multicolumn{7}{>{\raggedright\arraybackslash}p{(\columnwidth - 40\tabcolsep) * \real{0.3333} + 12\tabcolsep}}{%
+\multirow{2}{*}{\begin{minipage}[t]{\linewidth}\raggedright
+\begin{quote}
+Y2itb(Xit)b(Xit)′
+\end{quote}
+\end{minipage}}} &
+\multicolumn{4}{>{\raggedright\arraybackslash}p{(\columnwidth - 40\tabcolsep) * \real{0.1905} + 6\tabcolsep}@{}}{%
+\multirow{2}{*}{(3.6)}} \\
+& &
+\multicolumn{3}{>{\raggedright\arraybackslash}p{(\columnwidth - 40\tabcolsep) * \real{0.1429} + 4\tabcolsep}}{%
+(n −nℓ)T} & & & &
+\multicolumn{2}{>{\raggedright\arraybackslash}p{(\columnwidth - 40\tabcolsep) * \real{0.0952} + 2\tabcolsep}}{%
+t=1} \\
+\multicolumn{2}{@{}>{\raggedright\arraybackslash}p{(\columnwidth - 40\tabcolsep) * \real{0.0952} + 2\tabcolsep}}{%
+\multirow{2}{*}{γ3ℓ=}} &
+\multicolumn{5}{>{\raggedright\arraybackslash}p{(\columnwidth - 40\tabcolsep) * \real{0.2381} + 8\tabcolsep}}{%
+1} &
+\multicolumn{2}{>{\raggedright\arraybackslash}p{(\columnwidth - 40\tabcolsep) * \real{0.0952} + 2\tabcolsep}}{%
+\multirow{2}{*}{ℓ′̸=ℓ}} &
+\multicolumn{2}{>{\raggedright\arraybackslash}p{(\columnwidth - 40\tabcolsep) * \real{0.0952} + 2\tabcolsep}}{%
+\multirow{2}{*}{i∈Iℓ′}} &
+\multicolumn{2}{>{\raggedright\arraybackslash}p{(\columnwidth - 40\tabcolsep) * \real{0.0952} + 2\tabcolsep}}{%
+T} &
+\multicolumn{2}{>{\raggedright\arraybackslash}p{(\columnwidth - 40\tabcolsep) * \real{0.0952} + 2\tabcolsep}}{%
+\multirow{2}{*}{Y1itH}} &
+\multicolumn{6}{>{\raggedright\arraybackslash}p{(\columnwidth - 40\tabcolsep) * \real{0.2857} + 10\tabcolsep}@{}}{%
+\multirow{2}{*}{\begin{minipage}[t]{\linewidth}\raggedright
+\begin{quote}
+γ1ℓℓ′(Xit+1)ˆ
+\end{quote}
+\end{minipage}}} \\
+& &
+\multicolumn{5}{>{\raggedright\arraybackslash}p{(\columnwidth - 40\tabcolsep) * \real{0.2381} + 8\tabcolsep}}{%
+P1(n −nℓ)T} & & & & &
+\multicolumn{2}{>{\raggedright\arraybackslash}p{(\columnwidth - 40\tabcolsep) * \real{0.0952} + 2\tabcolsep}}{%
+t=1} \\
+\multicolumn{2}{@{}>{\raggedright\arraybackslash}p{(\columnwidth - 40\tabcolsep) * \real{0.0952} + 2\tabcolsep}}{%
+\multirow{2}{*}{P1 =ˆ}} &
+\multicolumn{3}{>{\raggedright\arraybackslash}p{(\columnwidth - 40\tabcolsep) * \real{0.1429} + 4\tabcolsep}}{%
+1} &
+\multicolumn{3}{>{\raggedright\arraybackslash}p{(\columnwidth - 40\tabcolsep) * \real{0.1429} + 4\tabcolsep}}{%
+\multirow{2}{*}{i/∈Iℓ}} &
+\multicolumn{2}{>{\raggedright\arraybackslash}p{(\columnwidth - 40\tabcolsep) * \real{0.0952} + 2\tabcolsep}}{%
+T} &
+\multicolumn{11}{>{\raggedright\arraybackslash}p{(\columnwidth - 40\tabcolsep) * \real{0.5238} + 20\tabcolsep}@{}}{%
+\multirow{2}{*}{\begin{minipage}[t]{\linewidth}\raggedright
+\begin{quote}
+Y1it
+\end{quote}
+\end{minipage}}} \\
+& &
+\multicolumn{3}{>{\raggedright\arraybackslash}p{(\columnwidth - 40\tabcolsep) * \real{0.1429} + 4\tabcolsep}}{%
+(n −nℓ)T} & & & &
+\multicolumn{2}{>{\raggedright\arraybackslash}p{(\columnwidth - 40\tabcolsep) * \real{0.0952} + 2\tabcolsep}}{%
+t=1} \\
+\multicolumn{21}{@{}>{\raggedright\arraybackslash}p{(\columnwidth - 40\tabcolsep) * \real{1.0000} + 40\tabcolsep}@{}}{%
+\begin{minipage}[t]{\linewidth}\raggedright
+Here ˆ\\
+ables b(Xit)Y2it, and ˆobservations with i /
+
+mean-square convergence rates for conditional choice probabilities,
+although it is some-γ2ℓ(x) is Lasso with left-hand-side variable H( ˆ
+
+\begin{quote}
+∈Iℓ. The nested sample splitting in ˆ\\
+γ3ℓis a sample mean conditional on Y1it = 1. Here ˆ\\
+γ1ℓℓ′(Xit+1)) and right-hand-side vari-
+\end{quote}
+
+γ1ℓℓ′(x) is useful in only requiringγ2ℓand ˆγ3ℓuse all
+
+what complicated. When L is of moderate size (e.g., L = 5), there may be
+many ˆto compute (e.g., 25), although an estimate for a particular ℓand
+ℓ′could provide a goodγ1ℓℓ′(x)
+
+starting value for other splits.\strut
+\end{minipage}} \\
+\bottomrule()
+\end{longtable}
+
+1514 CHERNOZHUKOV ET AL.
+
+This example is more complicated than Examples 1 and 2 in having
+multiple first steps. When there are multiple first steps, the FSIF is
+the sum of the FSIF's for each first step that is obtained while holding
+the other first steps fixed at their true value, as in Newey (1994a, p.
+1357). Here there are three first steps, ˆthe FSIF is the sum of three
+terms, one term for each first step, given byγ1ℓ(x), ˆγ2ℓ(x), and ˆγ3ℓ.
+Consequently,
+
+φ(W γαθ) = φ1(W γαθ) + φ2(W γαθ) + φ3(W γα)
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 30\tabcolsep) * \real{0.0625}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 30\tabcolsep) * \real{0.0625}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 30\tabcolsep) * \real{0.0625}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 30\tabcolsep) * \real{0.0625}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 30\tabcolsep) * \real{0.0625}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 30\tabcolsep) * \real{0.0625}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 30\tabcolsep) * \real{0.0625}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 30\tabcolsep) * \real{0.0625}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 30\tabcolsep) * \real{0.0625}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 30\tabcolsep) * \real{0.0625}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 30\tabcolsep) * \real{0.0625}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 30\tabcolsep) * \real{0.0625}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 30\tabcolsep) * \real{0.0625}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 30\tabcolsep) * \real{0.0625}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 30\tabcolsep) * \real{0.0625}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 30\tabcolsep) * \real{0.0625}}@{}}
+\toprule()
+\multicolumn{2}{@{}>{\raggedright\arraybackslash}p{(\columnwidth - 30\tabcolsep) * \real{0.1250} + 2\tabcolsep}}{%
+\multirow{2}{*}{\begin{minipage}[b]{\linewidth}\raggedright
+φ1(W γαθ) =1
+\end{minipage}}} &
+\multicolumn{2}{>{\raggedright\arraybackslash}p{(\columnwidth - 30\tabcolsep) * \real{0.1250} + 2\tabcolsep}}{%
+\begin{minipage}[b]{\linewidth}\raggedright
+T
+\end{minipage}} &
+\multicolumn{3}{>{\raggedright\arraybackslash}p{(\columnwidth - 30\tabcolsep) * \real{0.1875} + 4\tabcolsep}}{%
+\multirow{2}{*}{\begin{minipage}[b]{\linewidth}\raggedright
+α1(Xtθ)
+\end{minipage}}} &
+\multicolumn{9}{>{\raggedright\arraybackslash}p{(\columnwidth - 30\tabcolsep) * \real{0.5625} + 16\tabcolsep}@{}}{%
+\multirow{2}{*}{\begin{minipage}[b]{\linewidth}\raggedright
+\begin{quote}
+Y2t −γ1(Xt)
+\end{quote}
+\end{minipage}}} \\
+& &
+\multicolumn{2}{>{\raggedright\arraybackslash}p{(\columnwidth - 30\tabcolsep) * \real{0.1250} + 2\tabcolsep}}{%
+\begin{minipage}[b]{\linewidth}\raggedright
+t=1
+\end{minipage}} \\
+\midrule()
+\endhead
+\multicolumn{2}{@{}>{\raggedright\arraybackslash}p{(\columnwidth - 30\tabcolsep) * \real{0.1250} + 2\tabcolsep}}{%
+\multirow{2}{*}{φ2(W γαθ) =1}} &
+\multicolumn{2}{>{\raggedright\arraybackslash}p{(\columnwidth - 30\tabcolsep) * \real{0.1250} + 2\tabcolsep}}{%
+T} &
+\multicolumn{5}{>{\raggedright\arraybackslash}p{(\columnwidth - 30\tabcolsep) * \real{0.3125} + 8\tabcolsep}}{%
+\multirow{2}{*}{α2(XtY2tθ)}} & H &
+\multicolumn{2}{>{\raggedright\arraybackslash}p{(\columnwidth - 30\tabcolsep) * \real{0.1250} + 2\tabcolsep}}{%
+\multirow{2}{*}{γ1(Xt+1)}} &
+\multicolumn{4}{>{\raggedright\arraybackslash}p{(\columnwidth - 30\tabcolsep) * \real{0.2500} + 6\tabcolsep}@{}}{%
+\multirow{2}{*}{\begin{minipage}[t]{\linewidth}\raggedright
+\begin{quote}
+−γ2(Xt)
+\end{quote}
+\end{minipage}}} \\
+& &
+\multicolumn{2}{>{\raggedright\arraybackslash}p{(\columnwidth - 30\tabcolsep) * \real{0.1250} + 2\tabcolsep}}{%
+t=1} & & & & & & \\
+\multicolumn{2}{@{}>{\raggedright\arraybackslash}p{(\columnwidth - 30\tabcolsep) * \real{0.1250} + 2\tabcolsep}}{%
+\multirow{2}{*}{φ3(W γα) = α3}} & 1 &
+\multicolumn{2}{>{\raggedright\arraybackslash}p{(\columnwidth - 30\tabcolsep) * \real{0.1250} + 2\tabcolsep}}{%
+T} & \multirow{2}{*}{Y2t} & H &
+\multicolumn{4}{>{\raggedright\arraybackslash}p{(\columnwidth - 30\tabcolsep) * \real{0.2500} + 6\tabcolsep}}{%
+\multirow{2}{*}{γ1(Xt+1)}} &
+\multicolumn{5}{>{\raggedright\arraybackslash}p{(\columnwidth - 30\tabcolsep) * \real{0.3125} + 8\tabcolsep}@{}}{%
+\multirow{2}{*}{\begin{minipage}[t]{\linewidth}\raggedright
+\begin{quote}
+−γ3
+\end{quote}
+\end{minipage}}} \\
+& & T &
+\multicolumn{2}{>{\raggedright\arraybackslash}p{(\columnwidth - 30\tabcolsep) * \real{0.1250} + 2\tabcolsep}}{%
+t=1} & & \\
+\multicolumn{16}{@{}>{\raggedright\arraybackslash}p{(\columnwidth - 30\tabcolsep) * \real{1.0000} + 30\tabcolsep}@{}}{%
+Viewing each of ˆφj(wγαθ) follows from Proposition 4 of Newey (1994a).
+The true functions α10, α20,γ1ℓ(x), ˆγ2ℓ(x), and ˆγ3ℓas nonparametric
+regressions, the form of each
+
+and α30 are} \\
+\multicolumn{8}{@{}>{\raggedright\arraybackslash}p{(\columnwidth - 30\tabcolsep) * \real{0.5000} + 14\tabcolsep}}{%
+\multirow{2}{*}{\begin{minipage}[t]{\linewidth}\raggedright
+\begin{quote}
+α10(xθ0) = Eα20(XtY2tθ0)\textbar Xt+1 = x
+\end{quote}
+
+a a(x) y2
+
+\begin{quote}
+α20(xy2θ0) = −δD(x)πa(x)
+\end{quote}
+
+a(x)
+\end{minipage}}} &
+\multicolumn{5}{>{\raggedright\arraybackslash}p{(\columnwidth - 30\tabcolsep) * \real{0.3125} + 8\tabcolsep}}{%
++ α30E{[}Y1t\textbar Xt+1 = x{]}} & Hp &
+\begin{minipage}[t]{\linewidth}\raggedright
+\begin{quote}
+γ10(x)
+\end{quote}
+\end{minipage} & \multirow{2}{*}{(3.7)} \\
+& & & & & & & &
+\multicolumn{7}{>{\raggedright\arraybackslash}p{(\columnwidth - 30\tabcolsep) * \real{0.4375} + 12\tabcolsep}}{%
+\begin{minipage}[t]{\linewidth}\raggedright
+\begin{quote}
+a(x) = a(xθ0γ20γ30)
+\end{quote}
+\end{minipage}} \\
+α30 = −E &
+\multicolumn{4}{>{\raggedright\arraybackslash}p{(\columnwidth - 30\tabcolsep) * \real{0.2500} + 6\tabcolsep}}{%
+α20(XtY2tθ0)} &
+\multicolumn{11}{>{\raggedright\arraybackslash}p{(\columnwidth - 30\tabcolsep) * \real{0.6875} + 20\tabcolsep}@{}}{%
+\begin{minipage}[t]{\linewidth}\raggedright
+\begin{quote}
+/P10P10 = E{[}Y1t{]}
+\end{quote}
+\end{minipage}} \\
+\multicolumn{16}{@{}>{\raggedright\arraybackslash}p{(\columnwidth - 30\tabcolsep) * \real{1.0000} + 30\tabcolsep}@{}}{%
+\begin{minipage}[t]{\linewidth}\raggedright
+In this example, we construct ˆhere. We obtain an initial estimator˜α2ℓ,
+ˆα3ℓ, and ˆθℓfrom binary choice pseudo maximum likelihoodα1ℓusing the
+known form of the FSIF given
+
+over i /
+
+ability formula. Also, let ˆ
+
+tuting ˆ
+
+equation (3.7). Next, obtain ˆlation expectations by sample averages
+over i /
+
+Also, obtain ˆline of equation (3.7) and by replacing the two
+conditional expectations by the predicted ∈Iℓ, t ≤T with γ2 and γ3
+replaced by ˆ
+
+\begin{quote}
+ait for a(x), Xit for x, Y2it for y2, and˜
+
+α1ℓ(xθ) by replacing α30 and γ10(x) by ˆ\\
+ait = a(Xitˆ
+
+α3ℓby replacing α20(XtY2tθ0) by ˆ\\
+θℓˆγ2ℓˆγ3ℓ) and construct ˆ
+
+∈Iℓt ≤T in the third line of equation (3.7).\\
+θℓfor θ0 in the formula for α20(xy2θ0) in\\
+γ2ℓand ˆ
+
+α3ℓand ˆ\\
+γ3ℓrespectively in the choice prob-
+
+γ1ℓ(x) respectively in the first\\
+α2ℓ(XitY2it˜
+
+α2(XitY2it˜θℓ) and popu-\\
+θℓ) by substi-
+\end{quote}
+
+values from Lasso regressions over i /∈Iℓt ≤T with regressors b(Xit+1),
+dependent vari-
+
+ables equal to each element of ˆfactors r2 and r3 respectively,
+analogously to ˆ\\
+α10, α20, and α30 and ˆand construct a debiased GMM estimator as in
+Section 2.1.γ1ℓ, ˆγ2ℓ, and ˆα2ℓ(XitY2it˜
+
+\begin{quote}
+γ3ℓfor γ1, γ2, and γ3 in the formulas for φ1, φ2, and φ3γ2ℓ(x). Finally,
+substitute ˆ\\
+θℓ) and Y1it respectively, and regularization
+\end{quote}
+
+α1ℓ, ˆα2ℓ, and ˆα3ℓfor
+
+\begin{quote}
+To explore the finite sample properties of this estimator, we carried
+out a Monte Carlo
+\end{quote}
+
+study for a model similar to that of Rust (1987). The state variables
+consisted of a positive
+
+variable x1 (mileage) and other variables x2x6 with transition\strut
+\end{minipage}} \\
+\bottomrule()
+\end{longtable}
+
+X1t+1 = 1 + 1(Y2t = 1)X1t + S2 t+1
+
+\begin{quote}
+LOCALL Y ROBUST SEMIPARAMETRIC ESTIMATION 1515
+\end{quote}
+
+5
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2500}}@{}}
+\toprule()
+\begin{minipage}[b]{\linewidth}\raggedright
+St+1\textbar Xt ∼N
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+02 +
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+k=1
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\begin{quote}
+ckXtk+11
+\end{quote}
+\end{minipage} \\
+\midrule()
+\endhead
+\bottomrule()
+\end{longtable}
+
+c = (01002500111000630004)
+
+where (X2tX6t) is i.i.d. over t, X2t, X4t, and X6t are chi-squared with
+one degree of freedom, and X3t and X5t are binary with Pr(Xkt = 1) =
+1/2, k = 35. We specified that D(x) is two-dimensional with D1(x) =
+(−10)′and D2(x) = (0√x1)′and that ε1t, ε2t are independent Type I
+extreme value, so that(a) = ea/(1 + ea) corresponds to binary logit. To
+generate the data, we solved the Bellman equation on a finite grid using
+the fact that the state space has a two-dimensional structure in terms
+of x1 and5 interpolation between grid points. We did not enforce this
+index structure in estimation, k=1ckxk+1, with linear
+
+so that the estimation treated the state space as dimension six. We
+carry out 500 Monte Carlo replications for T = 10 and n = 100, 300,
+1000, and 10000. We specified five-fold cross-fitting where L = 5. We
+consider three specifications of the vector b(x) used by Lasso,
+consisting of (a) the elements of x, (b) those from (a) and squares of
+elements of x; (c) those from (b) and all products of two elements of x.
+The conditional choice probability estimators ˆand 09999. We used the
+MATLAB Lasso and logit Lasso procedures for computation.γ1ℓℓ′(x) and
+ˆγ1ℓ(x) were logit Lasso trimmed to be between 00001
+
+The regularization values r1, r2, and r3 for each Lasso were chosen by
+two-fold cross-validation. Although we do not know whether the resulting
+r's satisfy the conditions in the asymptotic theory of Section 6, we do
+this so that the estimator in the Monte Carlo is based on an ``off the
+shelf'' machine learner of unknown functions.
+
+The results are reported in Tables I, II, and III. The PI labels the
+plug-in GMM esti-mator based only on identifying moment functions, DB
+the debiased GMM, Bias is the absolute value of bias, Med SE denotes the
+median of the estimated standard errors cor-responding to equation
+(2.8), SD denotes standard deviation, and Cvg denotes coverage
+probability of a nominal 95 percent confidence interval.
+
+In all cases, debiased GMM has much smaller bias than the plug-in
+estimator. For the richest dictionary b(X) of Table III, coverage
+probabilities are quite close to the nominal value though conservative.
+For the less rich dictionaries of Tables I and II, enough bias remains
+relative to variance that coverage probabilities are far from their
+nominal values for the largest sample size. In contrast, plug-in GMM has
+large bias and confidence inter-val coverage probabilities that are far
+from their nominal values in all cases. Remarkably, for larger sample
+sizes or smaller dimensional b(x), debiased GMM is no more variable
+
+TABLE I
+
+b(X) LINEAR
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 16\tabcolsep) * \real{0.1111}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 16\tabcolsep) * \real{0.1111}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 16\tabcolsep) * \real{0.1111}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 16\tabcolsep) * \real{0.1111}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 16\tabcolsep) * \real{0.1111}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 16\tabcolsep) * \real{0.1111}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 16\tabcolsep) * \real{0.1111}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 16\tabcolsep) * \real{0.1111}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 16\tabcolsep) * \real{0.1111}}@{}}
+\toprule()
+\begin{minipage}[b]{\linewidth}\raggedright
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+PI Bias
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+DB Bias
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Med SE
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+PI SD
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+DB SD
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+PI Cvg
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+DB Cvg
+\end{minipage} \\
+\midrule()
+\endhead
+\multirow{2}{*}{n = 100} & θ2 & 0.35 & 0.00 & 0.13 & 0.11 & 0.10 & 0.17
+& 0.99 \\
+& θ1 & 0.61 & 0.04 & 0.21 & 0.21 & 0.18 & 0.17 & 0.96 \\
+\multirow{2}{*}{n = 300} & θ2 & 0.33 & 0.01 & 0.08 & 0.07 & 0.06 & 0.00
+& 0.98 \\
+& \multirow{2}{*}{θ1} & 0.58 & 0.05 & 0.12 & 0.13 & 0.11 & 0.00 &
+0.94 \\
+\multirow{3}{*}{n = 1000} & & \multirow{2}{*}{0.33} &
+\multirow{2}{*}{0.01} & \multirow{2}{*}{0.04} & \multirow{2}{*}{0.04} &
+\multirow{2}{*}{0.03} & \multirow{2}{*}{0.00} & \multirow{2}{*}{0.98} \\
+& θ2 \\
+& \multirow{2}{*}{θ1} & 0.58 & 0.06 & 0.07 & 0.07 & 0.06 & 0.00 &
+0.87 \\
+\multirow{3}{*}{n = 10000} & & \multirow{2}{*}{0.32} &
+\multirow{2}{*}{0.01} & \multirow{2}{*}{0.01} & \multirow{2}{*}{0.01} &
+\multirow{2}{*}{0.01} & \multirow{2}{*}{0.00} & \multirow{2}{*}{0.93} \\
+& θ2 \\
+& θ1 & 0.57 & 0.05 & 0.02 & 0.02 & 0.02 & 0.00 & 0.21 \\
+\bottomrule()
+\end{longtable}
+
+1516 CHERNOZHUKOV ET AL.
+
+\begin{quote}
+TABLE II\\
+b(X) LINEAR, SQUARES
+\end{quote}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 16\tabcolsep) * \real{0.1111}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 16\tabcolsep) * \real{0.1111}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 16\tabcolsep) * \real{0.1111}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 16\tabcolsep) * \real{0.1111}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 16\tabcolsep) * \real{0.1111}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 16\tabcolsep) * \real{0.1111}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 16\tabcolsep) * \real{0.1111}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 16\tabcolsep) * \real{0.1111}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 16\tabcolsep) * \real{0.1111}}@{}}
+\toprule()
+\begin{minipage}[b]{\linewidth}\raggedright
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+PI Bias
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+DB Bias
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Med SE
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+PI SD
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+DB SD
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+PI Cvg
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+DB Cvg
+\end{minipage} \\
+\midrule()
+\endhead
+\multirow{2}{*}{n = 100} & θ2 & 0.24 & 0.03 & 0.13 & 0.11 & 0.33 & 0.61
+& 0.98 \\
+& θ1 & 0.41 & 0.03 & 0.21 & 0.20 & 0.38 & 0.57 & 0.97 \\
+\multirow{2}{*}{n = 300} & θ2 & 0.24 & 0.03 & 0.08 & 0.07 & 0.07 & 0.08
+& 0.98 \\
+& \multirow{2}{*}{θ1} & 0.41 & 0.02 & 0.12 & 0.13 & 0.13 & 0.11 &
+0.97 \\
+\multirow{3}{*}{n = 1000} & & \multirow{2}{*}{0.24} &
+\multirow{2}{*}{0.02} & \multirow{2}{*}{0.04} & \multirow{2}{*}{0.04} &
+\multirow{2}{*}{0.03} & \multirow{2}{*}{0.00} & \multirow{2}{*}{0.98} \\
+& θ2 \\
+& \multirow{2}{*}{θ1} & 0.42 & 0.01 & 0.07 & 0.07 & 0.06 & 0.00 &
+0.97 \\
+\multirow{3}{*}{n = 10000} & & \multirow{2}{*}{0.24} &
+\multirow{2}{*}{0.02} & \multirow{2}{*}{0.01} & \multirow{2}{*}{0.01} &
+\multirow{2}{*}{0.01} & \multirow{2}{*}{0.00} & \multirow{2}{*}{0.81} \\
+& θ2 \\
+& θ1 & 0.42 & 0.01 & 0.02 & 0.02 & 0.02 & 0.00 & 0.95 \\
+\bottomrule()
+\end{longtable}
+
+\begin{quote}
+TABLE III\\
+b(X) LINEAR, SQUARES, AND INTERACTIONS
+\end{quote}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 16\tabcolsep) * \real{0.1111}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 16\tabcolsep) * \real{0.1111}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 16\tabcolsep) * \real{0.1111}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 16\tabcolsep) * \real{0.1111}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 16\tabcolsep) * \real{0.1111}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 16\tabcolsep) * \real{0.1111}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 16\tabcolsep) * \real{0.1111}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 16\tabcolsep) * \real{0.1111}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 16\tabcolsep) * \real{0.1111}}@{}}
+\toprule()
+\multicolumn{3}{@{}>{\raggedright\arraybackslash}p{(\columnwidth - 16\tabcolsep) * \real{0.3333} + 4\tabcolsep}}{%
+\begin{minipage}[b]{\linewidth}\raggedright
+PI Bias
+\end{minipage}} & \begin{minipage}[b]{\linewidth}\raggedright
+DB Bias
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Med SE
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+PI SD
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+DB SD
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+PI Cvg
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+DB Cvg
+\end{minipage} \\
+\midrule()
+\endhead
+\multirow{2}{*}{n = 100} & θ2 & 0.16 & 0.01 & 0.13 & 0.11 & 0.38 & 0.85
+& 0.98 \\
+& θ1 & 0.26 & 0.03 & 0.21 & 0.19 & 0.29 & 0.82 & 0.96 \\
+\multirow{2}{*}{n = 300} & θ2 & 0.15 & 0.02 & 0.07 & 0.07 & 0.07 & 0.51
+& 0.98 \\
+& θ1 & 0.24 & 0.01 & 0.12 & 0.12 & 0.12 & 0.52 & 0.97 \\
+\multirow{2}{*}{n = 1000} & θ2 & 0.14 & 0.01 & 0.03 & 0.03 & 0.03 & 0.04
+& 0.99 \\
+& θ1 & 0.23 & 0.01 & 0.07 & 0.07 & 0.06 & 0.07 & 0.97 \\
+\multirow{2}{*}{n = 10000} & θ2 & 0.13 & 0.01 & 0.01 & 0.01 & 0.01 &
+0.00 & 0.98 \\
+& θ1 & 0.23 & 0.01 & 0.02 & 0.02 & 0.02 & 0.00 & 0.94 \\
+\multicolumn{9}{@{}>{\raggedright\arraybackslash}p{(\columnwidth - 16\tabcolsep) * \real{1.0000} + 16\tabcolsep}@{}}{%
+than plug-in GMM, and in several cases is less variable. Overall, the
+performance of the debiased GMM estimator in this example with an ``off
+the shelf'' machine learner sug-gests that debiased GMM for dynamic
+discrete choice and other structural models could be useful in practice.
+
+and ˆuals and using automatic debiasing like that described in Section
+2.3. Monte Carlo exam-An alternative debiased GMM estimator could be
+obtained by taking the plim's of ˆγ2 to be least squares projections
+that solve equation (2.10) for corresponding resid-γ1
+
+ples in other settings, such as Singh and Sun (2019), find that approach
+delivers estima-tors and standard errors with good finite sample
+properties. We intend to consider this approach to debiased GMM for
+dynamic discrete choice in future work.} \\
+\bottomrule()
+\end{longtable}
+
+4. ORTHOGONALITY
+
+To show the orthogonality conditions of equations (2.4) and (2.5), we
+begin with a sim-pler, more basic result. We assume that equation (2.2)
+is satisfied for all F0 in some set \emph{F} and for θ ∈. For F
+∈\emph{F}, let α(F) denote α0 such that equation (2.2) is satisfied when
+F0 = F, that is, when F is the CDF of W . Note that α0 = α(F0). Also
+let\\
+ψ(γαθ) := Eψ(W γαθ)
+
+Because φ(wγαθ) is the FSIF, it will satisfy the mean zero condition in
+equation (2.2) identically in F, so that 0 ≡EF{[}φ(W γ(F)α(F)θ){]}.
+Substituting Fτ = (1 −τ)F0 + τH
+
+\begin{quote}
+LOCALL Y ROBUST SEMIPARAMETRIC ESTIMATION 1517
+\end{quote}
+
+for F and differentiating this identity with respect to τ at τ = 0 gives
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 18\tabcolsep) * \real{0.1000}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 18\tabcolsep) * \real{0.1000}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 18\tabcolsep) * \real{0.1000}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 18\tabcolsep) * \real{0.1000}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 18\tabcolsep) * \real{0.1000}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 18\tabcolsep) * \real{0.1000}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 18\tabcolsep) * \real{0.1000}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 18\tabcolsep) * \real{0.1000}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 18\tabcolsep) * \real{0.1000}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 18\tabcolsep) * \real{0.1000}}@{}}
+\toprule()
+\begin{minipage}[b]{\linewidth}\raggedright
+0 =
+\end{minipage} &
+\multicolumn{6}{>{\raggedright\arraybackslash}p{(\columnwidth - 18\tabcolsep) * \real{0.6000} + 10\tabcolsep}}{%
+\begin{minipage}[b]{\linewidth}\raggedright
+φ(wγ0α0θ)H(dw) +∂∂τE
+\end{minipage}} & \begin{minipage}[b]{\linewidth}\raggedright
+φ
+\end{minipage} &
+\multicolumn{2}{>{\raggedright\arraybackslash}p{(\columnwidth - 18\tabcolsep) * \real{0.2000} + 2\tabcolsep}@{}}{%
+\begin{minipage}[b]{\linewidth}\raggedright
+\begin{quote}
+W γ(Fτ)α(Fτ)θ
+\end{quote}
+\end{minipage}} \\
+\midrule()
+\endhead
+\multicolumn{2}{@{}>{\raggedright\arraybackslash}p{(\columnwidth - 18\tabcolsep) * \real{0.2000} + 2\tabcolsep}}{%
+=∂∂τE} & g & W γ(Fτ)θ & +∂∂τE & φ &
+\multicolumn{3}{>{\raggedright\arraybackslash}p{(\columnwidth - 18\tabcolsep) * \real{0.3000} + 4\tabcolsep}}{%
+\begin{minipage}[t]{\linewidth}\raggedright
+\begin{quote}
+W γ(Fτ)α(Fτ)θ
+\end{quote}
+\end{minipage}} & (4.1) \\
+=∂∂τ & ψ¯ &
+\multicolumn{8}{>{\raggedright\arraybackslash}p{(\columnwidth - 18\tabcolsep) * \real{0.8000} + 14\tabcolsep}@{}}{%
+\begin{minipage}[t]{\linewidth}\raggedright
+\begin{quote}
+γ(Fτ)α(Fτ)θ
+\end{quote}
+\end{minipage}} \\
+\multicolumn{10}{@{}>{\raggedright\arraybackslash}p{(\columnwidth - 18\tabcolsep) * \real{1.0000} + 18\tabcolsep}@{}}{%
+\begin{minipage}[t]{\linewidth}\raggedright
+where the first and third equalities follow by the chain rule and the
+second equality fol-lows from the influence function formula in equation
+(2.2). This equation shows that the functions γ and α have no
+first-order effect on¯ψ(γαθ) along the path (γ(Fτ)α(Fτ)). The second
+equality shows how the presence of E{[}φ(W γαθ){]} ``partials out'' the
+effect of varying τ on E{[}g(W γ(Fτ)θ){]}. The zero mean property of the
+FSIF implies that the local effect of γ on E{[}g(W γθ0){]} along the
+path γ(Fτ) is cancelled, or ``partialled out,''by the effect of varying
+γ and α on E{[}φ(W γαθ){]} along the path (γ(Fτ)α(Fτ)). The following
+result gives precise conditions for equation (4.1):
+
+θ)Fτ(dw) = 0 \emph{for all} τ ∈{[}0¯THEOREM 1: \emph{If}, \emph{for any}
+θ ∈, (i) \emph{equation} (2.2) \emph{is satisfied}, (ii) τ) \emph{with}
+¯τ \textgreater{} 0, \emph{and} (iii) φ(wγ(Fτ)α(Fτ)θ)F0(dw) \emph{and}
+φ(wγ(Fτ)α(Fτ)
+
+\begin{quote}
+φ(wγ(Fτ)α(Fτ)θ)H(dw) \emph{are continuous at} τ = 0, \emph{then
+equation} (4.1) \emph{is satisfied}.
+\end{quote}
+\end{minipage}} \\
+\bottomrule()
+\end{longtable}
+
+\begin{quote}
+The proofs of this result, Theorems 2--7, and Lemma 8 are given in
+Appendix A.
+\end{quote}
+
+so that, by equation (2.1), EXAMPLE 1---continued: Here g(wγθ) = zγ(x)−θ
+and φ(wγα) = α(x){[}y −γ(x){]}
+
+\begin{quote}
+ψ(γαθ) = E Zγ(X) −θ + Eα(X) Y −γ(X)
+
+= θ0 −θ −E α(X) −α0(X) γ(X) −γ0(X)
+\end{quote}
+
+When α(X) = α0(X), the presence of γ in the identifying moment E{[}g(W
+γθ){]}
+
+is exactly cancelled, or partialled out, by the presence of γ in E{[}φ(W
+γα0){]} =
+
+E{[}α0(X)\{γ0(X) −γ(X)\}{]}, so that variation in γ has no effect.
+
+\begin{quote}
+Equation (4.1) is a zero total derivative condition for joint variation
+in (γα) along the
+\end{quote}
+
+path (γ(Fτ)α(Fτ)). In many cases, γ(F) and α(F) are distinct objects so
+that it is possible
+
+to choose Fτ so that α(Fτ) varies with τ and γ(Fτ) = γ0 remains equal to
+its true value. For example, γ(F) and α(F) may be determined by the
+distributions of different random
+
+variables and so be distinct objects. In such cases, equation (2.2)
+implies the orthogonality
+
+property of equation (2.5).
+
+γ0 \emph{for} Fα
+
+\begin{quote}
+φ(wγ0αθ)F0(dw), \emph{then}\\
+THEOREM 2: \emph{For any} α ∈\emph{A and} θ ∈, \emph{if} (i) \emph{there
+is} Fα \emph{such that} α(Fα) = α \emph{and} γ(Fα
+
+τ= (1−τ)Fα+τF0 \emph{and all} τ \emph{small enough}, \emph{and} (ii) d
+g(wγ(Fατ)θ)Fα(dw)/dτ = τ) =
+
+Eφ(W γ0αθ) = 0 (4.2)
+
+Note that hypothesis (ii) is just the characterization of the FSIF in
+equation (2.2) when
+\end{quote}
+
+the true distribution is Fα and H is set equal to F0. Thus, Theorem 2
+shows that equation
+
+1518 CHERNOZHUKOV ET AL.
+
+(2.5) is satisfied at every θ ∈and every α such that there is some
+distribution Fα such that α = α(Fα) and γ(Fαwe are aware, equation (4.2)
+is easy to confirm by inspection of φ(W γ0αθ).τ) = γ0 for all τ close
+enough to zero. In all the examples of which
+
+EXAMPLE 1---continued: Here E{[}φ(W γ0αθ){]} = E{[}α(X)\{Y −γ0(X)\}{]} =
+0 for anyα(X) by γ0(X) = E{[}Y\textbar X{]} and iterated expectations.
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2000}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2000}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2000}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2000}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2000}}@{}}
+\toprule()
+\multicolumn{5}{@{}>{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{1.0000} + 8\tabcolsep}@{}}{%
+\begin{minipage}[b]{\linewidth}\raggedright
+Theorem 2 shows that equation (2.5) is a general property of the FSIF
+and is not con-fined to a particular set of examples.
+
+The orthogonality property of equation (2.4) will follow from Theorem 1
+when Fτ can be specified so that α(Fτ) = α0 and some regularity
+conditions are satisfied. In that case, equation (4.1) implies ∂¯rem 2,
+choosing Fτ in this way will generally be possible when γ(F) and α(F)
+are distinctψ(γ(Fτ)α0θ)/∂τ = 0. As in the discussion preceding Theo-
+
+objects depending on distinct features of F. Equation (2.4) then will
+follow if the set of pathwise derivatives dγ(Fτ)/dτ is well defined and
+rich enough and the chain rule can be applied, as it can under Hadamard
+differentiability of¯ψ(γα0θ) in γ and γ(Fτ) in τ.
+
+\emph{H}: (i) α(Fτ) = α0 \emph{for all} τ \emph{small enough and
+equation} (4.1) \emph{is satisfied}; (ii)¯\emph{Hadamard differentiable
+at} γ0 \emph{tangentially to}; (iii) γ(Fτ) \emph{is Hadamard
+differentiable at} THEOREM 3: \emph{If there is a norm} ∥γ∥, \emph{a
+linear set}, \emph{and a set H such that}, \emph{for all} H ∈ψ(γα0θ)
+\emph{is}
+
+τ = 0; (iv) \emph{the closure of} \{∂γ(Fτ)/∂τ : H ∈\emph{H}\} \emph{is},
+\emph{then}
+\end{minipage}} \\
+\midrule()
+\endhead
+∂ &
+\multicolumn{2}{>{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.4000} + 2\tabcolsep}}{%
+\multirow{2}{*}{ψ(γ0 + tδα0θ)\textbar t=0 = 0}} &
+\multirow{2}{*}{\begin{minipage}[t]{\linewidth}\raggedright
+\begin{quote}
+\emph{for all} δ ∈
+\end{quote}
+\end{minipage}} & \multirow{2}{*}{(4.3)} \\
+∂t \\
+\multicolumn{5}{@{}>{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{1.0000} + 8\tabcolsep}@{}}{%
+\emph{Furthermore}, \emph{if}¯ψ(γα0θ0) \emph{is twice continuously
+Frechet differentiable in a neighborhood of}
+
+γ0, \emph{then there is} C \textgreater{} 0 \emph{such that for} ∥γ
+−γ0∥\emph{small enough},} \\
+\multicolumn{2}{@{}>{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.4000} + 2\tabcolsep}}{%
+ψ(γα0θ0)¯} &
+\multicolumn{2}{>{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.4000} + 2\tabcolsep}}{%
+\begin{minipage}[t]{\linewidth}\raggedright
+\begin{quote}
+≤C∥γ −γ0∥2
+\end{quote}
+\end{minipage}} & (4.4) \\
+\multicolumn{5}{@{}>{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{1.0000} + 8\tabcolsep}@{}}{%
+\begin{minipage}[t]{\linewidth}\raggedright
+Hadamard and Frechet differentiability are defined and discussed, for
+example, in van der Vaart (1998, 20.2). The first conclusion of this
+result is the orthogonality condi-tion of equation (2.4). Thus, Theorems
+2 and 3 combined show that adding the FSIFφ(wγαθ) to identifying moment
+functions g(wγθ) is a construction such thatψ(wγαθ) = g(wγθ)+ φ(wγαθ)
+satisfies the orthogonality conditions of equa-tions (2.4) and (2.5).
+
+The second conclusion of Theorem 3, given as equation (4.4), bounds the
+departure from zero of the expected moment functions as just γ varies.
+This bound is useful for for-mulating regularity conditions for root-n
+consistency of debiased GMM when¯ψ(γα0θ0) is nonlinear in γ, as
+explained in Section 6. When formulating regularity conditions for
+particular moment functions and first step estimators, it may be simpler
+to directly con-firm equation (4.4). In many cases, equation (4.4) will
+be satisfied under specific regular-
+
+ity conditions when ∥a∥is a mean-square norm ∥a∥= E{[}a(W )2{]}.
+Equation (4.4) with a mean-square norm ∥γ −γ0∥has wide applicability to
+machine learning first steps where mean-square convergence rates are
+available.
+
+If γ were taken to be the limit of a nonparametric estimator ˆγ for
+fixed bandwidth, ψ(γα0θ0) in γ and equation (4.4) number of series
+terms, or regularization, then we can think of ∥γ −γ0∥as bias in γ from
+nonparametric estimation. Frechet differentiability of¯\\
+then imply that¯shrink to zero faster than the nonparametric bias. Thus,
+the orthogonal moment functionsψ(γα0θ0) = o(∥γ −γ0∥), so that the
+orthogonal moments¯ψ(γα0θ0)\strut
+\end{minipage}} \\
+\bottomrule()
+\end{longtable}
+
+\begin{quote}
+LOCALL Y ROBUST SEMIPARAMETRIC ESTIMATION 1519
+\end{quote}
+
+constructed here have the small bias property considered in Newey,
+Hsieh, and Robins (1998, 2004). As usual for GMM, the estimatorˆθ will
+inherit this property of the orthog-onal moment functions.
+
+The construction of orthogonal moment functions we consider has
+antecedents in the literature on functional estimation, where the
+identifying moment conditions are g(wγθ) = m(γ) −θ for some explicit
+functional of m(γ) of γ. Here φ(wγα) is the onal moment functions when γ
+is a pdf were given by Hasminskii and Ibragimov (1978), influence
+function of m(γ(F)) and ψ(wγαθ) = m(γ) −θ + φ(wγα). Such orthog-Pfanzagl
+and Wefelmeyer (1982), and Bickel and Ritov (1988). Newey, Hsieh, and
+Robins (1998, 2004) generalized this construction to allow m(wγ) to
+depend on w, to γ that is a product of a pdf and conditional mean, and
+to γ = F. Robins, Li, Tchetgen Tchetgen, and van der Vaart (2008) gave
+similar constructions. The construction given here for any γ was also
+described in Chernozhukov et al. (2018) and Bravo, Escanciano, and van
+Keilegom (2020) and originated in the joint research for this paper.
+
+Equation (4.1) is similar to Theorem 2.2 of Robins, Li, Tchetgen
+Tchetgen, and van der Vaart (2008) but different in applying directly to
+the standard influence function characterization in equation (2.2)
+without specifying a score function (derivative of the log-likelihood of
+a model). Proceeding in this way allows us to show orthogonality
+ofψ(wγαθ) using equation (4.1). To the best of our knowledge, equation
+(4.1) has not appeared in this form previously. Also, Theorem 2 and
+Theorem 3, for any first step γ, were not shown in any previous work of
+which we are aware. These results are distin-guished from Newey, Hsieh,
+and Robins (1998, 2004) and Robins, Li, Tchetgen Tchetgen, and van der
+Vaart (2008, 2013) in the conclusion of Theorem 2 and in providing, for
+\emph{any} first step γ, key regularity conditions used in the
+asymptotic theory of Section 6.
+
+The orthogonalization given here is estimator based rather than model
+based, relying only on g(wγθ) and the plim γ(F) of ˆthe specification of
+a model. The behavior of the sample moments under misspecifica-γ under
+general misspecification and not on
+
+tion is fully accounted for by using the plim γ(F) of ˆthe construction
+of the orthogonal moment functions. Consequently, standard errors willγ
+under general misspecification in
+
+be robust to misspecification when the number of moment functions and
+parameters of interest is the same.
+
+There are also model based approaches to construction of orthogonal
+moment func-tions. Efficient scores and influence functions for
+semiparametric models are known to be orthogonal for first steps
+corresponding to those in the model, as in Bickel, Klaassen, Ritov, and
+Wellner (1993) and van der Vaart (1998). More generally, the residual
+from the projection of identifying moment functions on the tangent set
+is orthogonal for first steps corresponding to those in the model, as in
+Newey (1990). The orthogonality of such mo-ment functions is sensitive
+to model misspecification unless the model is nonparametric. Also,
+orthogonality is sensitive to using first step estimators of precisely
+the objects speci-fied in the model, as pointed out by van der Laan
+(2014) and Vermeulen and Vansteelandt (2015).
+
+The construction we give bypasses the semiparametric efficiency
+framework and is based on the simpler influence function
+characterization in equation (2.2) and the limitγ(F) for any
+semiparametric estimator as in Newey (1994a). This construction
+highlights the distinct roles of g(wγθ) as identifying moments and
+φ(wγαθ) as a bias cor-rection that does not affect identification and is
+entirely determined by g(wγθ) andγ(F). The distinct role of φ(wγαθ)
+leads directly to Theorem 2 and motivates the automatic estimation of α0
+in Section 2. For these reasons, we describe the orthogonal moment
+construction as adding the FSIF to identifying moments rather than
+finding an efficient influence function.
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 14\tabcolsep) * \real{0.1250}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 14\tabcolsep) * \real{0.1250}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 14\tabcolsep) * \real{0.1250}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 14\tabcolsep) * \real{0.1250}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 14\tabcolsep) * \real{0.1250}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 14\tabcolsep) * \real{0.1250}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 14\tabcolsep) * \real{0.1250}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 14\tabcolsep) * \real{0.1250}}@{}}
+\toprule()
+\multicolumn{2}{@{}>{\raggedright\arraybackslash}p{(\columnwidth - 14\tabcolsep) * \real{0.2500} + 2\tabcolsep}}{%
+\begin{minipage}[b]{\linewidth}\raggedright
+1520
+\end{minipage}} &
+\multicolumn{6}{>{\raggedright\arraybackslash}p{(\columnwidth - 14\tabcolsep) * \real{0.7500} + 10\tabcolsep}@{}}{%
+\begin{minipage}[b]{\linewidth}\raggedright
+\begin{quote}
+CHERNOZHUKOV ET AL.
+\end{quote}
+\end{minipage}} \\
+\midrule()
+\endhead
+\multicolumn{8}{@{}>{\raggedright\arraybackslash}p{(\columnwidth - 14\tabcolsep) * \real{1.0000} + 14\tabcolsep}@{}}{%
+\begin{minipage}[t]{\linewidth}\raggedright
+The orthogonal moment functions we give are nonparametric, efficient
+influence func-tions for a special object, the plim of the identifying
+moment functions evaluated atγ(F), that is, EF{[}g(W γ(F)θ){]}. This
+object is nonparametric and so it has a unique influence function, as in
+van der Vaart (1991) and Newey (1994a). By differentiating EFτ{[}g(W
+γ(Fτ)θ0){]} with respect to τ, applying the chain rule, and using (2.2),
+it fol-lows that the influence function of this object at F0 is ψ(W
+γ0α0θ0) under the mo-ment condition E{[}g(W γ0θ0){]} = 0. The sample
+average of the debiased moment func-tionˆ\\
+ψ(θ0) is a nonparametric estimator of EF{[}g(W γ(F)θ0){]}. Ifˆψ(θ0) is
+asymptotically equivalent to a sample average and locally regular,
+meaning that for H and data that are i.i.d. with CDF Fτn = (1 −τn)F0 +
+τnH and τn = O(1/√n) the limiting distribution of√n\{ˆinfluence function
+for a nonparametric object impliesψ(θ0) −EFτn{[}g(W γ(Fτn)θ0){]}\} does
+not depend on τn, then uniqueness of the\strut
+\end{minipage}} \\
+1 & L & &
+\multicolumn{5}{>{\raggedright\arraybackslash}p{(\columnwidth - 14\tabcolsep) * \real{0.6250} + 8\tabcolsep}@{}}{%
+\multirow{2}{*}{\begin{minipage}[t]{\linewidth}\raggedright
+\begin{quote}
+g(Wiˆγℓθ0) + φ(Wiˆγℓˆαℓ˜θℓ)
+\end{quote}
+\end{minipage}}} \\
+n & ℓ=1 & i∈Iℓ \\
+\multicolumn{4}{@{}>{\raggedright\arraybackslash}p{(\columnwidth - 14\tabcolsep) * \real{0.5000} + 6\tabcolsep}}{%
+\multirow{2}{*}{= ˆψ(θ0) =1}} & n & \multirow{2}{*}{ψ(Wiγ0α0θ0) + op} &
+\multirow{2}{*}{\begin{minipage}[t]{\linewidth}\raggedright
+\begin{quote}
+n−1/2
+\end{quote}
+\end{minipage}} & \multirow{2}{*}{(4.5)} \\
+& & & & i=1 \\
+\multicolumn{8}{@{}>{\raggedright\arraybackslash}p{(\columnwidth - 14\tabcolsep) * \real{1.0000} + 14\tabcolsep}@{}}{%
+That is, the \emph{only} sample average of a function of the data
+thatˆψ(θ0) can be asymptoti-cally equivalent to, and also be locally
+regular, isn i=1ψ(Wiγ0α0θ0)/n. Equation (4.5) is precisely an asymptotic
+version of orthogonality where the sample averageˆψ(θ0) is
+asymptotically equivalent to the sample average of the same function
+with estimators ˆαℓ, and˜can be understood as resulting from ψ(Wiγ0α0θ0)
+being the efficient influence func-ˆ θℓreplaced by their limits. In this
+standard way, orthogonality of ψ(Wiγ0α0θ0) γℓ,
+
+tion of the nonparametric object EF{[}g(W γ(F)θ){]} evaluated at the
+plim γ(F) of the first step.
+
+In some cases, the identifying moment functions g(wγθ) may already be
+orthogonal, so that φ(wγαθ) = 0. An important class of orthogonal moment
+functions are those where g(wγθ) is the derivative with respect to θ of
+an objective function where non-parametric parts have been concentrated
+out. This class of moment functions includes those of Robinson (1988),
+Ichimura (1993), Klein and Spady (1993), and various partially linear
+regression models where γ represents a conditional expectation. It also
+includes the efficient score for a semiparametric model when the
+nonparametric component estimates the maximizer of the expected
+log-likelihood; see Newey (1994a, pp. 1358--1359) and van der Vaart
+(1998, pp. 391--396). In general, suppose that there is a function
+q(wθζ) such that g(wγθ) = ∂q(wθζ(θ))/∂θ and ζ(θ) = argmaxζ E{[}q(W
+θζ){]}, where γ includesζ(θ) and possibly additional functions.
+Proposition 2 of Newey (1994a) and Lemma 2.5 of Chernozhukov et al.
+(2018) then imply that g(wγθ) is orthogonal.} \\
+\bottomrule()
+\end{longtable}
+
+5. DOUBLE ROBUSTNESS
+
+The zero derivative condition in equation (2.4) is an appealing
+robustness prop-erty. This condition can be interpreted as local
+insensitivity of the average momentsψ(γα0θ) = E{[}ψ(W γα0θ){]} to γ,
+with¯γ0. Because it is difficult to get unknown functions exactly right,
+especially in high dimen-ψ(γα0θ) varying little as γ varies away from
+sional settings, this property is an appealing one.
+
+\begin{quote}
+LOCALL Y ROBUST SEMIPARAMETRIC ESTIMATION 1521
+\end{quote}
+
+Such robustness considerations, well explained in Robins and Rotnitzky
+(2001), have motivated the development of doubly robust moment functions
+that have expectation that does not depend on one first step if the
+other first step is set equal to its plim. Dou-bly robust moment
+conditions allow two chances for identifying moment conditions to hold,
+an appealing robustness feature. Also, doubly robust moment conditions
+have sim-pler conditions for asymptotic normality than general debiased
+GMM, as discussed in Section 6.
+
+In this section, we characterize double robustness and derive several
+novel classes of doubly robust moment functions. We construct doubly
+robust moment functions by adding to identifying moment functions the
+FSIF. In this way, the derivation of new dou-bly robust moment functions
+is aided by the construction of orthogonal moment functions in Section
+2.
+
+5.1. \emph{Characterizing Double Robustness}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.5000}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.5000}}@{}}
+\toprule()
+\begin{minipage}[b]{\linewidth}\raggedright
+\begin{quote}
+Double robustness is that, for all γ ∈, α ∈\emph{A}, and θ ∈,ψ(γα0θ) =
+¯ψ(γ0α0θ) = ¯ψ(γ0αθ)
+\end{quote}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+(5.1)
+\end{minipage} \\
+\midrule()
+\endhead
+\bottomrule()
+\end{longtable}
+
+whereis the set of possible plim's γ(F) that we continue to assume is
+linear. The second equality of equation (5.1) already follows from the
+conclusion of Theorem 2 that implies
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 16\tabcolsep) * \real{0.1111}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 16\tabcolsep) * \real{0.1111}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 16\tabcolsep) * \real{0.1111}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 16\tabcolsep) * \real{0.1111}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 16\tabcolsep) * \real{0.1111}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 16\tabcolsep) * \real{0.1111}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 16\tabcolsep) * \real{0.1111}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 16\tabcolsep) * \real{0.1111}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 16\tabcolsep) * \real{0.1111}}@{}}
+\toprule()
+\begin{minipage}[b]{\linewidth}\raggedright
+\begin{quote}
+ψ(γ0αθ) = E
+\end{quote}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+g(W γ0θ)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
++ E
+\end{minipage} &
+\multicolumn{3}{>{\raggedright\arraybackslash}p{(\columnwidth - 16\tabcolsep) * \real{0.3333} + 4\tabcolsep}}{%
+\begin{minipage}[b]{\linewidth}\raggedright
+φ(W γ0αθ)
+\end{minipage}} & \begin{minipage}[b]{\linewidth}\raggedright
+= E
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+g(W γ0θ)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\begin{quote}
+= ¯ψ(γ0α0θ)
+\end{quote}
+\end{minipage} \\
+\midrule()
+\endhead
+\multicolumn{9}{@{}>{\raggedright\arraybackslash}p{(\columnwidth - 16\tabcolsep) * \real{1.0000} + 16\tabcolsep}@{}}{%
+The first conclusion of Theorem 3 gives a local version of the first
+equality in equation
+
+(5.1). If¯ψ(γα0θ) is affine in γ, then this local property becomes
+global so that double
+
+robustness holds. Clearly, doubly robust moment conditions have¯ψ(γα0θ)
+that is con-
+
+stant in γ, and therefore are affine, so that¯ψ(γα0θ) being affine in γ
+and satisfying the
+
+first conclusion of Theorem 3 is a complete characterization of double
+robustness.
+
+THEOREM 4: ψ(wγαθ) \emph{is doubly robust if and only if}¯ψ(γα0θ)
+\emph{is affine in} γ \emph{and}} \\
+\multicolumn{4}{@{}>{\raggedright\arraybackslash}p{(\columnwidth - 16\tabcolsep) * \real{0.4444} + 6\tabcolsep}}{%
+d¯ψ(γ0 + tδα0θ)
+
+dt} & t=0 & \begin{minipage}[t]{\linewidth}\raggedright
+\begin{quote}
+= 0
+\end{quote}
+\end{minipage} &
+\multicolumn{3}{>{\raggedright\arraybackslash}p{(\columnwidth - 16\tabcolsep) * \real{0.3333} + 4\tabcolsep}@{}}{%
+\begin{minipage}[t]{\linewidth}\raggedright
+\begin{quote}
+\emph{for all} δ ∈
+\end{quote}
+\end{minipage}} \\
+\multicolumn{9}{@{}>{\raggedright\arraybackslash}p{(\columnwidth - 16\tabcolsep) * \real{1.0000} + 16\tabcolsep}@{}}{%
+This characterization can be used to construct doubly robust moment
+functions. A good place to start is an identifying moment function
+g(wγθ) that is affine in γ. If the as-sociated FSIF φ(wγαθ) is also
+affine in γ, then the orthogonal moment functionψ(wγαθ) = g(wγθ) +
+φ(wγαθ) will be affine in γ and so be doubly robust, since the second
+condition of Theorem 4 is satisfied by Theorem 3. In the remainder of
+this section, we use Theorem 4 to construct a variety of doubly robust
+moment functions. Robins and Rotnitzky (2001) gave conditions for the
+existence of doubly robust mo-ment functions in semiparametric models.
+Theorem 4 is complementary to those results in giving a characterization
+of doubly robust moment functions.} \\
+\bottomrule()
+\end{longtable}
+
+5.2. \emph{Double Robustness for Regression First Steps}
+
+in γ, An important set of examples are those with θ0 = E{[}m(W γ0){]}
+where m(W γ) is linear
+
+\begin{quote}
+2\\
+γ(F) = argminγ∈EF Y −γ(X)
+\end{quote}
+
+1522 CHERNOZHUKOV ET AL.
+
+andis a linear set of functions that is closed in mean-square (meaning γ
+∈if, for every ε \textgreater{} 0, there exists γε ∈with E{[}\{γ(X)
+−γε(X)\}2{]} \textless{} ε). Here the identifying moment function is
+g(wγθ) = m(wγ) −θ, which is affine in γ. Also, by Proposi-tion 4 of
+Newey (1994a), if there is α0(X) ∈with finite second moment such that
+E{[}m(W γ){]} = E{[}α0(X)γ(X){]} for all γ ∈, the FSIF is
+
+φ(wγα) = α(x) y −γ(x)
+
+for α ∈. Here the set \emph{A} of possible α is. By m(wγ) and φ(wγα)
+both affine in γ, Theorem 4 gives the following:
+
+THEOREM 5: \emph{If} m(wγ) \emph{is linear in} γ ∈\emph{and there is} α0
+∈\emph{such that} E{[}m(W γ){]} = E{[}α0(X)γ(X){]} \emph{for all} γ ∈,
+\emph{then} ψ(wγαθ) = m(wγ) −θ + α(x){[}y −γ(x){]} \emph{is doubly
+robust}.
+
+Existence of α0(x) in Theorem 5 is guaranteed by the Riesz
+representation theorem if E{[}m(W γ){]} is mean-square continuous in γ,
+so we refer to α0(x) as the Riesz represen-ter. In Example 1, note that
+ψ(wγαθ) = Zγ(X) + Yα(X) −α(X)γ(X) −θ is doubly robust by Theorem 5. Many
+important doubly robust moment functions are special cases of Theorem 5,
+including average treatment effects, policy effects, and average
+derivatives, as discussed in Newey and Robins (2017), Chernozhukov,
+Newey, and Robins (2018), Hir-shberg and Wager (2019), and Chernozhukov,
+Newey, and Singh (2018). In these papers, a variety of other doubly
+robust moment functions are also formulated based on Theo-rem 5.
+
+5.3. \emph{Double Robustness for Nonparametric IV}
+
+A larger set of important examples are those where the first step
+minimizes a population two-stage least squares objective function based
+on an affine residual. Let λ(W γ) denote a scalar residual function that
+is affine in γ, \emph{B} =\{b(X)\} denote a linear set of possible
+instrumental variables b(X) that is closed in mean-square, and projF(a(W
+)\textbar{}\emph{S}) denote the least squares projection of a(W ) on a
+set \emph{S} that is linear and closed in mean-square when F is the true
+CDF. We consider debiased GMM where the plim of ˆγ is
+
+\begin{quote}
+2\\
+γ(F) = argminγ∈EF projF λ(W γ)\textbar{}\emph{B} (5.2)
+\end{quote}
+
+This γ(F) is the plim of the nonparametric 2SLS estimator of Newey and
+Powell (2003), Newey (1991), and Ai and Chen (2003). It follows from Ai
+and Chen (2007, p. 40) and Ichimura and Newey (2021) that when E{[}λ(W
+γ0)b(X){]} = 0 for all b ∈\emph{B}, which we as-sume, and certain other
+conditions are satisfied, then the FSIF has the form
+
+\begin{quote}
+φ(wγαθ) = α(xθ)λ(wγ)α(xθ) ∈\emph{B}
+\end{quote}
+
+It will follow from Theorem 4 that if the identifying moment function
+g(wγθ) and the residual λ(wγ) are affine in γ on a linear setthat is
+closed in mean-square, then the orthogonal moment function
+
+ψ(wγαθ) = g(wγθ) + α(xθ)λ(wγ)
+
+will be affine also, and so will be doubly robust.
+
+\begin{quote}
+LOCALL Y ROBUST SEMIPARAMETRIC ESTIMATION 1523
+
+A special case, that generalizes the linear regression functionals of
+Theorem 5 to allow
+\end{quote}
+
+for endogeneity, has λ(W γ) = Y −γ(Z). Let \emph{A} denote the
+mean-square closure of \{projF0(γ(Z)\textbar{}\emph{B}) : γ ∈\}.
+
+\begin{quote}
+THEOREM 6: \emph{If} (i) m(wγ) \emph{is linear in} γ \emph{and there is}
+vm(Z) ∈\emph{such that} E{[}m(W γ){]} = E{[}vm(Z)γ(Z){]} \emph{for all}
+γ ∈; (ii) \emph{there exists} bm ∈\emph{B such that}
+projF0(bm(X)\textbar) = vm(Z); (iii) E{[}b(X)\{Y −γ0(Z)\}{]} = 0
+\emph{for all} b ∈\emph{B}, \emph{then} ψ(wγαθ) = m(wγ) −θ + α(x){[}y
+−γ(z){]} \emph{is doubly robust for} α0(X) =
+projF0(bm(X)\textbar{}\emph{A}).
+\end{quote}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 12\tabcolsep) * \real{0.1429}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 12\tabcolsep) * \real{0.1429}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 12\tabcolsep) * \real{0.1429}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 12\tabcolsep) * \real{0.1429}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 12\tabcolsep) * \real{0.1429}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 12\tabcolsep) * \real{0.1429}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 12\tabcolsep) * \real{0.1429}}@{}}
+\toprule()
+\multicolumn{7}{@{}>{\raggedright\arraybackslash}p{(\columnwidth - 12\tabcolsep) * \real{1.0000} + 12\tabcolsep}@{}}{%
+\begin{minipage}[b]{\linewidth}\raggedright
+condition (ii) is similar to the Severini and Tripathi (2012) condition
+for root-n consistent Condition (i) is like the hypothesis that E{[}m(W
+γ){]} = E{[}α0(X)γ(X){]} in Theorem 5,
+
+\begin{quote}
+estimability of θ0, and (iii) is a correct specification condition.
+
+EXAMPLE 4: Many novel doubly robust moment functions can be constructed
+based on Theorem 6, including policy effects and average derivatives. A
+weighted average deriva-tive example has m(wγ) = ¯functions of Z with
+finite second moment. Integration by parts gives v(z)∂γ(z)/∂z1 for some
+known weight ¯v(z) whereis all
+\end{quote}
+\end{minipage}} \\
+\midrule()
+\endhead
+E & m(W γ) & = E & \begin{minipage}[t]{\linewidth}\raggedright
+\begin{quote}
+vm(Z)γ(Z)
+\end{quote}
+\end{minipage} & \begin{minipage}[t]{\linewidth}\raggedright
+\begin{quote}
+vm(Z) = −∂
+\end{quote}
+\end{minipage} & f0(Z)¯v(Z)
+
+f0(Z) & \begin{minipage}[t]{\linewidth}\raggedright
+\begin{quote}
+/∂z1
+\end{quote}
+\end{minipage} \\
+\bottomrule()
+\end{longtable}
+
+where f0(z) is the marginal pdf of Z. Then, by Theorem 6, a doubly
+robust moment
+
+\begin{quote}
+function is
+
+ψ(wγαθ) = ¯v(z)∂γ(z)
+
+∂z1 −θ + α(x) y −γ(z)
+\end{quote}
+
+when there exists bm(X) with vm(Z) = E{[}bm(X)\textbar Z{]}. This is a
+doubly robust moment func-tion that could be used to construct a doubly
+robust version of the plug-in estimator of Ai
+
+\begin{quote}
+and Chen (2007).
+
+Using Theorem 4 to construct doubly robust moment functions can depend
+on speci-
+\end{quote}
+
+fying γ to make g(wγθ) and φ(wγαθ) affine in γ. We illustrate with a
+well-known
+
+\begin{quote}
+example.
+
+EXAMPLE 5: Suppose that the object of interest is θ0 = E{[}Y∗{]}, where
+Y = 1(D = 1)Y∗is observed for an observed completed data indicator D
+∈\{01\} and the data are miss-ing at random with E{[}Y∗\textbar XD =
+1{]} = E{[}Y∗\textbar X{]} for observed covariates X. Inverse
+prob-ability weighting gives θ0 = E{[}DY/P0(X){]} =
+E{[}P0(X)−1E{[}DY\textbar X{]}{]}, which is nonlinear in the unknown
+propensity score P0(X) = Pr(D = 1\textbar X). A corresponding affine in
+γidentifying moment function is g(wγθ) = g(wγθ) = γ(x) dy −θ with true
+first stepγ0(X) = P0(X)−1. This γ0 minimizes the objective function in
+equation (5.2) at F = F0 forλ(wγ) = 1 −γ(x)d that is affine in γ and
+\emph{B} equal to the set of all functions of X with finite second
+moment. Also, for α0(X) = E{[}Y\textbar XD = 1{]} =
+E{[}DY\textbar X{]}γ0(X), we have
+\end{quote}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 12\tabcolsep) * \real{0.1429}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 12\tabcolsep) * \real{0.1429}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 12\tabcolsep) * \real{0.1429}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 12\tabcolsep) * \real{0.1429}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 12\tabcolsep) * \real{0.1429}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 12\tabcolsep) * \real{0.1429}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 12\tabcolsep) * \real{0.1429}}@{}}
+\toprule()
+\multirow{3}{*}{\begin{minipage}[b]{\linewidth}\raggedright
+E
+\end{minipage}} &
+\multirow{3}{*}{\begin{minipage}[b]{\linewidth}\raggedright
+g(W γθ0)
+\end{minipage}} & \begin{minipage}[b]{\linewidth}\raggedright
+= E
+\end{minipage} &
+\multicolumn{2}{>{\raggedright\arraybackslash}p{(\columnwidth - 12\tabcolsep) * \real{0.2857} + 2\tabcolsep}}{%
+\begin{minipage}[b]{\linewidth}\raggedright
+E{[}DY\textbar X{]}
+\end{minipage}} &
+\multicolumn{2}{>{\raggedright\arraybackslash}p{(\columnwidth - 12\tabcolsep) * \real{0.2857} + 2\tabcolsep}@{}}{%
+\begin{minipage}[b]{\linewidth}\raggedright
+\begin{quote}
+γ(X) −γ0(X)
+\end{quote}
+\end{minipage}} \\
+& & \begin{minipage}[b]{\linewidth}\raggedright
+= E
+\end{minipage} &
+\multicolumn{3}{>{\raggedright\arraybackslash}p{(\columnwidth - 12\tabcolsep) * \real{0.4286} + 4\tabcolsep}}{%
+\begin{minipage}[b]{\linewidth}\raggedright
+α0(X)γ0(X)−1
+\end{minipage}} & \begin{minipage}[b]{\linewidth}\raggedright
+\begin{quote}
+γ(X) −γ0(X)
+\end{quote}
+\end{minipage} \\
+& & \begin{minipage}[b]{\linewidth}\raggedright
+= E
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+α0(X)
+\end{minipage} &
+\multicolumn{3}{>{\raggedright\arraybackslash}p{(\columnwidth - 12\tabcolsep) * \real{0.4286} + 4\tabcolsep}@{}}{%
+\begin{minipage}[b]{\linewidth}\raggedright
+\begin{quote}
+γ(X)P0(X) −1
+\end{quote}
+\end{minipage}} \\
+\midrule()
+\endhead
+\bottomrule()
+\end{longtable}
+
+1524 CHERNOZHUKOV ET AL.
+
+\begin{quote}
+= Eα0(X) γ(X)D −1
+\end{quote}
+
+= −Eα0(X)λ(W γ)
+
+The doubly robust moment function from equation (5.3) is then ψ(wγαθ) =
+dγ(x)y −θ + α(x)(1 −γ(x)d), which is the doubly robust moment function
+of Robins, Rotnitzky, and Zhao (1994). This example shows how a classic
+doubly robust moment function is a
+
+special case of Theorem 4, with moment condition that is affine in a
+first step γ for γ0
+
+equal to the inverse propensity score.
+
+5.4. \emph{Double Robustness for Probability Density First Step}
+
+\begin{quote}
+Another interesting class of doubly robust moment conditions are those
+where the first
+\end{quote}
+
+step γ is a pdf of a function X of the data observation W . By
+Proposition 5 of Newey
+
+(1994a), the first step influence function has the form
+
+φ(wγαθ) = α(xθ) −
+
+\begin{quote}
+α(uθ)γ(u) du
+\end{quote}
+
+which is affine in γ. When the identifying moment function is affine,
+adding this FSIF gives a doubly robust moment function. For g(wγθ) =
+m(wγ)−θ, a double robustness result is the following:
+
+\emph{and} E{[}m(W γ){]} = m(W γ) −θ + α(X) −THEOREM 7: \emph{If} m(W γ)
+\emph{is linear in} γ \emph{and there exist} α0(x) \emph{with}α0(u)γ(u)
+du \emph{for all} γ \emph{with}α(u)γ(u) du \emph{is doubly
+robust}.γ(u)2du \textless{} ∞, \emph{then} ψ(W γαθ) =α0(u)2du
+\textless{} ∞
+
+Here α0(x) is the Riesz representer of Proposition 5 of Newey (1994a)
+for the Lebesgue inner product.
+
+EXAMPLE 6: An example is the density weighted average derivative of
+Powell, Stock, and Stoker (1989), where g(wγθ) = −2y · ∂γ(x)/∂x −θ and
+α0(x) = ∂\{E{[}Y\textbar X = x{]}γ0(x)\}/∂x. Because g(wγθ) is affine in
+γ, Theorem 7 implies
+
+\begin{quote}
+ψ(W γαθ) = −2Y ∂γ(X)−θ + α(X) −α(u)γ(u) du
+\end{quote}
+
+is doubly robust. Double robustness of this moment function seems to be
+a novel result.
+
+Robustness results for multiple first steps can be obtained from simple
+extensions of Theorems 2--4. When γ is a S × 1 vector of first steps and
+each first step satisfies a dis-tinct orthogonality condition or is a
+pdf, as in this Section, then there will be one FSIFφs(wγsαsθ) for each
+distinct component γs of γ (s = 1S), obtained by letting γs vary holding
+all other components of γ fixed at the corresponding component of γ0.
+The orthogonal moment function is then
+
+S
+
+\begin{quote}
+ψ(wγαθ) = g(wγθ) + φs(wγsαsθ)
+\end{quote}
+
+s=1
+
+Each FSIF will satisfy E{[}φs(W γs0αsθ){]} = 0 identically in αs and θ
+by Theorem 2. Consider varying γs while γ˜s= γ˜s0for each ˜s ̸= s. Then
+g(wγθ) + φs(wγsαs0θ)
+
+\begin{quote}
+LOCALL Y ROBUST SEMIPARAMETRIC ESTIMATION 1525
+\end{quote}
+
+will satisfy Theorem 3 as γs varies, and by Theorem 4, E{[}g(W γθ) +
+φs(W γsαs0θ){]}
+
+does not vary with γs if and only if E{[}g(W γθ) + φs(W γsαs0θ){]} is
+affine in γs. Thus
+
+ψ(wγαθ) will be multiply robust in the sense that E{[}ψ(W γ0αθ0){]} = 0
+for any α and
+
+E{[}ψ(W γα0θ0){]} = 0 as γs varies holding all other components of γ
+fixed at their plims under the affine condition of the preceding
+sentence. These multiple robustness features
+
+generalize those of Tchetgen Tcehtgen (2009) to the orthogonal moment
+functions we
+
+consider.
+
+\begin{quote}
+Doubly robust moment functions also can be used for identification of
+the parameter
+\end{quote}
+
+of interest θ0, for example, as in Escanciano and Li (2021).
+
+6. ASYMPTOTIC THEORY
+
+\begin{quote}
+In this section, we give simple and general asymptotic theory for
+debiased GMM. We
+\end{quote}
+
+begin with conditions for the key property
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2500}}@{}}
+\toprule()
+\begin{minipage}[b]{\linewidth}\raggedright
+√nψ(θ)1
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+n
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\begin{quote}
+ψ(Wθγα) o(1)
+\end{quote}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+(6.1)
+\end{minipage} \\
+\midrule()
+\endhead
+\begin{minipage}[t]{\linewidth}\raggedright
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}@{}}
+\toprule()
+\begin{minipage}[b]{\linewidth}\raggedright
+ˆ
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\begin{quote}
+0 =
+\end{quote}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+√n
+\end{minipage} \\
+\midrule()
+\endhead
+\bottomrule()
+\end{longtable}
+\end{minipage} & i=1 & \begin{minipage}[t]{\linewidth}\raggedright
+\begin{quote}
+i000 +p
+\end{quote}
+\end{minipage} & \\
+\bottomrule()
+\end{longtable}
+
+\begin{quote}
+ASSUMPTION 1: E{[}∥ψ(W θ0γ0α0)∥2{]} \textless{} ∞\emph{and}
+
+(i) g(wˆγℓθ0) −g(wγ0θ0) 2F0(dw)−→0 p
+
+(ii)φ(wˆγℓα0θ0) −φ(wγ0α0θ0) 2F0(dw)−→0 p
+
+(iii)φ(wγ0ˆαℓ˜θℓ) −φ(wγ0α0θ0) 2F0(dw)−→0 p
+
+These are mild mean-square consistency conditions for ˆγℓand (ˆαℓ˜θℓ)
+separately. Let
+\end{quote}
+
+ˆℓ(w) := φ(wˆγℓˆαℓ˜θℓ) −φ(wγ0ˆαℓ˜θℓ) −φ(wˆγℓα0θ0) + φ(wγ0α0θ0)
+
+\begin{quote}
+ASSUMPTION 2: \emph{For each} ℓ= 1L , \emph{either} (i)
+
+√n ˆℓ(w)F0(dw)−→0 p
+
+ˆℓ(w) 2F0(dw)−→0\\
+p
+\end{quote}
+
+\emph{or} (ii) i∈Iℓ∥ˆℓ(Wi)∥/√n−→0, \emph{or} (iii)\\
+p
+
+i∈Iℓˆℓ(Wi)/√n−→0. p
+
+average must go to zero faster than 1/√n. Condition (iii) is a minimal
+regularity condition This condition imposes a rate condition on the
+interaction remainderˆℓ(w), that its
+
+that is used in Newey and Robins (2017).
+
+\begin{quote}
+ASSUMPTION 3: \emph{For each} ℓ= 1L , (i) φ(wγ0ˆαℓ˜θℓ)F0(dw) = 0
+\emph{with prob-}
+\end{quote}
+
+\emph{ability approaching} 1; \emph{and either} (ii)¯ψ(γα0θ0) \emph{is
+affine in} γ; \emph{or} (iii) ∥ˆγℓ−γ0∥=
+
+op(n−1/4) \emph{and} ∥¯ψ(γα0θ0)∥≤C∥γ −γ0∥2\emph{for all} γ \emph{with}
+∥γ −γ0∥\emph{small enough}; \emph{or} (iv)
+
+√n ¯ψ( ˆγℓα0θ0)−→0.
+
+1526 CHERNOZHUKOV ET AL.
+
+Assumption 3 incorporates Theorem 2 in (i) and doubly robust moment
+functions through (ii), in which case Assumption 3 imposes no conditions
+additional to Assump-tions 1 and 2. Conditions (iii) and (iv) are
+alternative small bias conditions that are only required to hold for ˆγ
+as is familiar from the semiparametric estimation literature. In many
+cases, (iii) will be
+
+satisfied for the mean-square norm ∥a∥= require mean-square convergence
+rates.
+
+\begin{quote}
+ˆ\\
+γℓ, and not for ˆαℓ. Condition (iii) requires a faster than n−1/4rate
+for
+\end{quote}
+
+E{[}a(W )2{]} so that Assumptions 1--3 will only
+
+\begin{quote}
+LEMMA 8: \emph{If Assumptions} 1\emph{--}3 \emph{are satisfied},
+\emph{then equation} (6.1) \emph{is satisfied}.
+\end{quote}
+
+This key asymptotic result differs from previous results of, for
+example, Andrews (1994), Newey (1994a), and Chen, Linton, and van
+Keilegom (2003) in requiring no Donsker conditions. This feature is made
+possible by the use of cross-fitting in the mo-ment conditions. Avoiding
+Donsker conditions is important for machine learning first steps that
+generally do not, or are not known to, satisfy Donsker conditions, as
+previously discussed in Chernozhukov et al. (2018).
+
+The absence of Donsker conditions helps the conditions of Lemma 8 be
+much simpler than previous results. The use of orthogonal moment
+conditions also makes the condi-tions simpler because they avoid the
+need to show that
+
+\begin{quote}
+L n\\
+1 p\\
+\sout{√}n φ(Wiˆγℓα0θ0)−→0 (6.2)
+
+ℓ=1 i=1
+\end{quote}
+
+which is required for plug-in estimators, as discussed in Appendix C of
+the Supplemental Material (Chernozhukov, Escanciano, Ichimura, Newey,
+and Robins (2022)). Showing that this condition is satisfied typically
+involves substantial calculation that is specific to the estimator ˆAt
+the same time, Lemma 8 is more general than previous results in applying
+to any firstγℓ.
+
+step estimator, rather than a specific one like the early results of,
+for example, Robinson (1988), Powell, Stock, and Stoker (1989), and
+others. Furthermore, all that is required of the first step estimator is
+mean-square consistency as in Assumption 1 and mean-square rates as in
+Assumptions 2 and 3. A wide variety of first step estimators will
+satisfy these conditions, notably machine learners where mean-square
+consistency and rates have been obtained.
+
+The debiased GMM estimatorˆθ and Lemma 8 are more complicated in
+involving con-struction of and properties for ˆαℓ. Some such ˆαℓis
+needed in any case for asymptotic variance estimation for a plug-in
+estimator, which will have the same form asˆV , so that this feature
+does not make debiased GMM more complicated than a plug-in estimator for
+large sample inference.
+
+Lemma 8 shares this generality and simplicity with the asymptotic theory
+of Cher-nozhukov et al. (2018). Lemma 8 improves on Chernozhukov et al.
+(2018) in allowingαℓto converge slower than n−1/4in general, in
+Assumption 1 applying separately to ˆαℓ, and having weaker conditions
+for terms that involve both ˆThese improvements result from Theorem 2
+and the structure of orthogonal moments weγℓand ˆαℓin Assumption 2.γℓand
+
+consider, as the sum of identifying moment functions and the FSIF.
+
+The next condition is useful for consistency ofˆ that appears in the
+debiased GMM asymptotic variance estimator of equation (2.8).
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 16\tabcolsep) * \real{0.1111}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 16\tabcolsep) * \real{0.1111}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 16\tabcolsep) * \real{0.1111}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 16\tabcolsep) * \real{0.1111}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 16\tabcolsep) * \real{0.1111}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 16\tabcolsep) * \real{0.1111}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 16\tabcolsep) * \real{0.1111}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 16\tabcolsep) * \real{0.1111}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 16\tabcolsep) * \real{0.1111}}@{}}
+\toprule()
+\multicolumn{6}{@{}>{\raggedright\arraybackslash}p{(\columnwidth - 16\tabcolsep) * \real{0.6667} + 10\tabcolsep}}{%
+\begin{minipage}[b]{\linewidth}\raggedright
+LOCALL Y ROBUST SEMIPARAMETRIC ESTIMATION
+\end{minipage}} &
+\multicolumn{3}{>{\raggedright\arraybackslash}p{(\columnwidth - 16\tabcolsep) * \real{0.3333} + 4\tabcolsep}@{}}{%
+\begin{minipage}[b]{\linewidth}\raggedright
+1527
+\end{minipage}} \\
+\midrule()
+\endhead
+\multicolumn{3}{@{}>{\raggedright\arraybackslash}p{(\columnwidth - 16\tabcolsep) * \real{0.3333} + 4\tabcolsep}}{%
+\begin{minipage}[t]{\linewidth}\raggedright
+\begin{quote}
+ASSUMPTION 4:
+
+p∥g(wˆγℓ˜θℓ) −g(wˆγℓθ0)∥2F0(dw)
+\end{quote}
+
+F0(dw)−→0 \emph{for each} ℓ= 1L.
+\end{minipage}} &
+\multicolumn{3}{>{\raggedright\arraybackslash}p{(\columnwidth - 16\tabcolsep) * \real{0.3333} + 4\tabcolsep}}{%
+\begin{minipage}[t]{\linewidth}\raggedright
+\begin{quote}
+p\\
+−→0 \emph{and}
+\end{quote}\strut
+\end{minipage}} & ∥ˆ &
+\multicolumn{2}{>{\raggedright\arraybackslash}p{(\columnwidth - 16\tabcolsep) * \real{0.2222} + 2\tabcolsep}@{}}{%
+ℓ(w)∥2×} \\
+\multicolumn{9}{@{}>{\raggedright\arraybackslash}p{(\columnwidth - 16\tabcolsep) * \real{1.0000} + 16\tabcolsep}@{}}{%
+\begin{minipage}[t]{\linewidth}\raggedright
+\begin{quote}
+It is also important to have conditions for convergence of the Jacobian
+of the identifying
+\end{quote}
+\end{minipage}} \\
+\multicolumn{5}{@{}>{\raggedright\arraybackslash}p{(\columnwidth - 16\tabcolsep) * \real{0.5556} + 8\tabcolsep}}{%
+sample moments ∂ˆwe impose the following condition: g(¯θ)/∂θ−→G =
+E{[}∂g(W γ0θ0)/∂θ{]} for any¯} &
+\multicolumn{4}{>{\raggedright\arraybackslash}p{(\columnwidth - 16\tabcolsep) * \real{0.4444} + 6\tabcolsep}@{}}{%
+\begin{minipage}[t]{\linewidth}\raggedright
+\begin{quote}
+p\\
+−→θ0. To that end,
+\end{quote}\strut
+\end{minipage}} \\
+\multicolumn{9}{@{}>{\raggedright\arraybackslash}p{(\columnwidth - 16\tabcolsep) * \real{1.0000} + 16\tabcolsep}@{}}{%
+\begin{minipage}[t]{\linewidth}\raggedright
+\begin{quote}
+ASSUMPTION 5: G \emph{exists and there is a neighborhood N of} θ0
+\emph{and} ∥· ∥\emph{such that} (i) \emph{for}
+\end{quote}
+
+\emph{each} ℓ, ∥ˆγℓ−γ0∥−→0; (ii) \emph{for all} ∥γ −γ0∥\emph{small
+enough}, g(W γθ) \emph{is differentiable in} θ
+
+\emph{on N with probability approaching} 1 \emph{and there are} C
+\textgreater{} 0 \emph{and} d(W γ) \emph{such that}, \emph{for} θ
+∈\emph{N}
+
+\emph{and} ∥γ −γ0∥\emph{small enough},
+\end{minipage}} \\
+∂g(W γθ) & \multirow{2}{*}{−∂g(W γθ0)} &
+\multicolumn{2}{>{\raggedright\arraybackslash}p{(\columnwidth - 16\tabcolsep) * \real{0.2222} + 2\tabcolsep}}{%
+\multirow{2}{*}{\begin{minipage}[t]{\linewidth}\raggedright
+\begin{quote}
+≤d(W γ)∥θ −θ0∥1/C;
+\end{quote}
+\end{minipage}}} & E & \multirow{2}{*}{d(W γ)} &
+\multicolumn{3}{>{\raggedright\arraybackslash}p{(\columnwidth - 16\tabcolsep) * \real{0.3333} + 4\tabcolsep}@{}}{%
+\multirow{2}{*}{\begin{minipage}[t]{\linewidth}\raggedright
+\begin{quote}
+\textless{} C
+\end{quote}
+\end{minipage}}} \\
+∂θ & & & & \\
+\multicolumn{2}{@{}>{\raggedright\arraybackslash}p{(\columnwidth - 16\tabcolsep) * \real{0.2222} + 2\tabcolsep}}{%
+(iii) \emph{For each} ℓ= 1L, j, \emph{and} k, 0.} &
+\multicolumn{6}{>{\raggedright\arraybackslash}p{(\columnwidth - 16\tabcolsep) * \real{0.6667} + 10\tabcolsep}}{%
+\textbar∂gj(wˆγℓθ0)/∂θk −∂gj(wγ0θ0)/∂θk\textbar F0(dw)} &
+\begin{minipage}[t]{\linewidth}\raggedright
+p\\
+−→\strut
+\end{minipage} \\
+\bottomrule()
+\end{longtable}
+
+\begin{quote}
+With these conditions in place, the asymptotic normality of
+semiparametric GMM fol-
+\end{quote}
+
+lows in a standard way.
+
+\emph{nonsingular}, \emph{then} THEOREM 9: \emph{If Assumptions}
+1\emph{--}3 \emph{and} 5 \emph{are satisfied},ˆ−→θ0,ˆϒ−→ϒ, \emph{and}
+G′ϒG \emph{is} p
+
+\begin{quote}
+√n( ˆθ −θ0)−→N(0V )\\
+d
+
+V = G′ϒG−1G′ϒϒG G′ϒG−1
+\end{quote}
+
+\emph{If also Assumption} 4 \emph{is satisfied}, \emph{then}ˆV = (ˆG′
+ˆϒˆG)−1 ˆG′ ˆϒˆϒˆG(ˆG′ ˆϒˆG)−1−→V . p
+
+\begin{quote}
+This result and Theorems 10--12 to follow are proven in the Supplemental
+Material.
+\end{quote}
+
+This result assumes consistency ofˆθ. In Appendix F, we give primitive
+conditions for con-
+
+sistency that are like those of this section in using mean-square
+consistency of first steps.
+
+When θ and g(wγθ) have the same dimension, these conditions allow for
+misspecifica-
+
+tion where θ0 is interpreted as the unique solution to E{[}g(W γ0θ){]} =
+0.
+
+6.1. \emph{Functionals of NPIV}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 14\tabcolsep) * \real{0.1250}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 14\tabcolsep) * \real{0.1250}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 14\tabcolsep) * \real{0.1250}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 14\tabcolsep) * \real{0.1250}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 14\tabcolsep) * \real{0.1250}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 14\tabcolsep) * \real{0.1250}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 14\tabcolsep) * \real{0.1250}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 14\tabcolsep) * \real{0.1250}}@{}}
+\toprule()
+\multicolumn{8}{@{}>{\raggedright\arraybackslash}p{(\columnwidth - 14\tabcolsep) * \real{1.0000} + 14\tabcolsep}@{}}{%
+\begin{minipage}[b]{\linewidth}\raggedright
+Functionals of a first step satisfying an orthogonality condition
+E{[}b(X)λ(W γ0){]} = 0 for all b ∈\emph{B}, similar to Section 5.3, are
+of general interest. We give conditions for an identifying moment
+function m(wγ) −θ that includes Example 2. As in Ichimura and Newey
+(2021), the FSIF has the form α(x)λ(wγ). Debiased GMM is
+\end{minipage}} \\
+\midrule()
+\endhead
+\multirow{2}{*}{θ =1} & L & \multirow{2}{*}{i∈Iℓ} &
+\multirow{2}{*}{\begin{minipage}[t]{\linewidth}\raggedright
+\begin{quote}
+m(Wiˆγℓ) + ˆαℓ(Xi)λ(Wiˆγℓ)
+\end{quote}
+\end{minipage}} & \multirow{2}{*}{V =1} & L & \multirow{2}{*}{i∈Iℓ} &
+\multirow{2}{*}{\begin{minipage}[t]{\linewidth}\raggedright
+\begin{quote}
+ψ2ˆiℓ
+\end{quote}
+\end{minipage}} \\
+& ℓ=1 & & & & ℓ=1 \\
+\multicolumn{8}{@{}>{\raggedright\arraybackslash}p{(\columnwidth - 14\tabcolsep) * \real{1.0000} + 14\tabcolsep}@{}}{%
+where ψiℓ= m(Wiˆγℓ) + ˆαℓ(Xi)λ(Wiˆγℓ) −ˆθ. Let¯λ(Xγ) = E{[}λ(W
+γ)\textbar X{]}, V =
+
+Var(m(W γ0) + α0(X)λ(W γ0)), and ∥a∥= norm. a(w)2F0(w) denote the
+mean-square} \\
+\bottomrule()
+\end{longtable}
+
+1528 CHERNOZHUKOV ET AL.
+
+\begin{quote}
+THEOREM 10: \emph{If} (i) E{[}λ(W γ0)b(X){]} = 0 \emph{for all} b
+∈\emph{B and} ˆαℓ∈\emph{B with probability ap-}
+\end{quote}
+
+\emph{proaching} 1; (ii) α0(X) \emph{and} E{[}λ(W γ0)2\textbar X{]}
+\emph{are bounded and} E{[}m(W γ0)2{]} \textless{} ∞; (\emph{for} ℓ=
+
+1L), (iii)
+
+\begin{quote}
+p {[}m(wˆγℓ)−m(wγ0){]}2F0(dw)−→0, {[}λ(wˆγℓ)−λ(wγ0){]}2F0(dw) p−→
+\end{quote}
+
+0, ∥ˆαℓ\uline{−}α0∥−→0; (iv) \emph{either} (\emph{a}) αℓ(x)
+−α0(x){]}2{[}λ(wˆγℓ) −λ(wγ0){]}2F0(dw)−→0
+
+\emph{and}√n∥ˆαℓ−α0∥∥¯λ( ˆγℓ) −¯λ(γ0)∥−→0, \emph{or}
+(\emph{b})√n∥ˆαℓ−α0∥∥λ( ˆγℓ) −λ(γ0)∥−→0 \emph{and}
+
+αℓ(x) \emph{in}ˆˆ ψiℓ\emph{is replaced by} ¯αℓ(x) =
+\uline{ˆ}αℓ(x)1(\textbar ˆαℓ(x)\textbar{} ≤M) +
+sgn(ˆαℓ(x))M1(\textbar ˆαℓ(x)\textbar{} \textgreater{} M)
+
+\emph{and} M∥λ( ˆγℓ) −λ(γ0)∥− ψ( ˆγℓα0θ0)−→0, \emph{then}
+
+\begin{quote}
+√n( ˆθ −θ0)−→N(0V ) Vˆ−→V\\
+d p
+\end{quote}
+
+6.2. \emph{Example 2: Functionals of Quantile Regression}
+
+\begin{quote}
+We will specify conditions that allow us to apply Theorem 10 to this
+problem. The next
+\end{quote}
+
+condition will be sufficient for condition (iv) of Theorem 10 for
+λ(wγ(x)) in Section 3.1.
+
+\begin{quote}
+ASSUMPTION 6: (i) \emph{There exists} vm(X) \emph{insuch that} E{[}m(W
+γ){]} = E{[}vm(X)γ(X){]} \emph{for}
+\end{quote}
+
+\emph{all} γ(X) \emph{in}; (ii) U = Y −γ0(X) \emph{is continuously
+distributed and there is} C \textgreater{} 0 \emph{such that}
+
+\emph{the conditional pdf} f (u\textbar X) \emph{of} U \emph{conditional
+on} X \emph{satisfies} C−1≤f (0\textbar X) ≤C \emph{and is twice}
+
+\emph{continuously differentiable in} u \emph{with probability} 1
+\emph{with} \textbar∂jf (u\textbar X)/∂uj\textbar{} ≤C (j = 12); (iii)
+\emph{is closed in mean-square}.
+
+\begin{quote}
+This condition specifies that E{[}m(W γ){]} is a mean-square continuous
+linear functional
+\end{quote}
+
+of γ with Riesz representer vm(X) and imposes some restrictions on the
+conditional pdf
+
+of U given X. Here α0(X) = argminα∈E{[}f (0\textbar X)\{f
+(0\textbar X)−1vm(X) −α(X)\}2{]} is the linear
+
+projection of f (0\textbar X)−1vm(X) onweighted by the conditional pdf f
+(0\textbar X). The ˆgiven in Section 3 will estimate α0(X) because
+weighting by f (0\textbar X) is incorporated in theαℓ(X)
+
+kernel weighting included inˆQℓ. This weighting allows us to avoid
+inverting an estimator
+
+of f (0\textbar X). We obtain a mean-square convergence rate for this
+ˆαℓ(x) by extending the re-
+
+sults of Chernozhukov, Newey, and Singh (2018) to allow kernel weighting
+inˆQℓ. Because
+
+this paper is focused on the properties ofˆθ, we reserve the full
+conditions to Appendix
+
+D of the Supplemental Material, only stating here the conditions
+required of the kernel
+
+K(u), the bandwidth h, and the regularization factor r in the Lasso
+minimum distance es-
+
+timator in equation (3.2). This condition will require that r shrinks
+slower than the usual
+
+Lasso rate.
+
+\begin{quote}
+ASSUMPTION 7: (i) K(u) \emph{is a symmetric bounded kernel of order} κ
+\emph{with bounded support};
+\end{quote}
+
+(ii) h√n −→∞; (iii) \emph{for each} ℓ, ℓ′, ∥ˆγℓℓ′ −γ0∥= Op(n−dγ); (iv)
+ln(p)/(hn) +h2+n−dγ=
+
+o(r); (v) r −→0; (vi) \emph{there is} C \textgreater{} 0 \emph{such
+that} \textbar m(W bj)\textbar{} ≤C \emph{for all} j.
+
+\begin{quote}
+The following result gives conditions for asymptotic inference for the
+estimator of a
+\end{quote}
+
+linear functional of a regression quantile estimator.
+
+\begin{quote}
+THEOREM 11: \emph{If} (i) \emph{Assumptions} 6 \emph{and} 7 \emph{are
+satisfied}; (ii) E{[}m(W γ0)2{]} \textless{} ∞\emph{and}
+\end{quote}
+
+\emph{ther} (iv) \emph{Assumption} D1 \emph{is satisfied and}√n√rn−dγ−D4
+\emph{are satisfied and}√nr2ξ/(1+2ξ)n−dγ−{[}m(wˆγℓ)
+−m(wγ0){]}2F0(dw)−→0; (iii) ∥ˆ
+
+\begin{quote}
+→0; \emph{and} (vi) vm(X) \emph{and} α0(X) \emph{are bounded},
+\emph{then} γℓ−γ0∥= Op(n−dγ) \emph{for} 1/4 \textless{} dγ \textless{}
+1/2; \emph{ei-}
+\end{quote}
+
+→0 \emph{or} (v) \emph{Assumptions} D1, D3, \emph{and}
+
+\begin{quote}
+√n( ˆθ −θ0)−→N(0V ) Vˆ−→V\\
+d p
+
+LOCALL Y ROBUST SEMIPARAMETRIC ESTIMATION 1529
+
+This result depends on the regression quantile estimator converging at a
+mean-square
+\end{quote}
+
+rate that is faster than n−1/4. Such a rate for an L1 regularized
+regression quantile estima-
+
+tor was derived by Belloni and Chernozhukov (2011).
+
+6.3. \emph{Example 3: Dynamic Discrete Choice}
+
+\begin{quote}
+A result that is important for the properties ofˆθ for dynamic discrete
+choice and more
+\end{quote}
+
+generally for economic structural models is a convergence rate for the
+estimator ˆthe value function term in the choice probability. We
+maintain independence of observa-γ2(x) of
+
+tions across i but allow arbitrary dependence across t.
+
+ASSUMPTION 8: (i) \emph{There is} ε \textgreater{} 0 \emph{such that}
+γ10(X) ∈{[}ε1 −ε{]}, \emph{for all} ℓ, ℓ′, ˆγ1ℓℓ′(Xt) ∈{[}ε1−ε{]},
+\emph{and} H(p) \emph{is twice continuously differentiable on}
+{[}ε1−ε{]}; (ii) \emph{for all} ℓ, ℓ′, ∥ˆγ1ℓℓ′ −γ0∥= Op(n−d1), 0
+\textless{} d1 \textless{} 1/2; (iii) \emph{Assumptions} D1 \emph{-} D4
+\emph{are satisfied with} α0(x) = γ20(x),εn = n−d1, \emph{and sparse
+approximation rate} ξ1 \textgreater{} 1/2; (iv) n−d1= o(r1) \emph{and}
+r1 = O(n−d1ln(n)).
+
+in Lemma E6 of Appendix E. In practice, condition (i) requires fixed
+trimming where This Assumption is sufficient for a uniform convergence
+rate of the estimator ˆγ2(x) as
+
+γ1ℓℓ′(Xt) is censored below by ε and above by 1 −ε, with ε being known.
+Here and in Theorem 12 below, we impose tighter restrictions on the
+penalty sizes r1, r2, and r3 than
+
+needed in order to allow smaller sparse approximation rates, for
+example, ξ1 in Assump-
+
+tion 8.
+
+\emph{concave},(a) \emph{is twice differentiable with uniformly bounded
+derivatives}, D(x) \emph{is bounded}, THEOREM 12: \emph{If} (i)
+\emph{Assumption} 8 \emph{is satisfied}, (ii)(a) \textgreater{} 0
+\emph{for all} a ∈ℜ, lna(a) \emph{is}
+
+E{[}D(X)D(X)′{]} \emph{is nonsingular}; (iii) \emph{Assumptions} D1, D3,
+\emph{and} D4 \emph{are satisfied for} α0(x)
+
+\emph{equal to each element of}
+E{[}D(Xt)π(a0(Xt))a(a(Xt)Y2t/(a(Xt))\textbar Xt+1 = x{]} \emph{with
+sparse approximation rate} ξ2 \emph{and for} E{[}Y1t\textbar Xt+1 = x{]}
+\emph{with sparse approximation rate} ξ3; \emph{and} (iv) d1
+\textgreater{} 1/4; (v) 1 + {[}(2ξ1 −1)/(2ξ1 + 1){]}2ξ2/{[}2ξ2 + 1{]}
+\textgreater{} 1/2d1, n−d1(2ξ1−1)/(2ξ1+1)= o(r2), \emph{and} r2 =
+O(n−d1(2ξ1−1)/(2ξ1+1)ln(n)); (vi) ξ3/{[}2ξ3 + 1{]} + d1 \textgreater{}
+1/2, ln(p)/n =
+
+o(r3), \emph{and} r3 = O( G−1E{[}ψ0(W )ψ0(W )′{]}G−1, ln(p)/nln(n));
+(vii) (4ξ1 −1)/(2ξ1 + 1) \textgreater{} 1/2d1, \emph{then}, \emph{for} V
+=
+
+\begin{quote}
+√n( ˆθ −θ0)−→N(0V ) Vˆ−→V\\
+d p
+\end{quote}
+
+APPENDIX A: PROOFS OF KEY RESULTS
+
+\begin{quote}
+PROOF OF THEOREM 1: Let φ(wFτ) := φ(wγ(Fτ)α(Fτ)θ). By (ii),
+\end{quote}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}@{}}
+\toprule()
+\begin{minipage}[b]{\linewidth}\raggedright
+0 = (1 −τ)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+φ(wFτ)F0(dw) + τ
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\begin{quote}
+φ(wFτ)H(dw)
+\end{quote}
+\end{minipage} \\
+\midrule()
+\endhead
+\bottomrule()
+\end{longtable}
+
+Dividing by τ and solving gives
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2500}}@{}}
+\toprule()
+\begin{minipage}[b]{\linewidth}\raggedright
+1
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\begin{quote}
+φ(wF)F(dw)
+\end{quote}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\begin{quote}
+φ(wF)H(dw)
+\end{quote}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\begin{quote}
+φ(wF)F(w)
+\end{quote}
+\end{minipage} \\
+\midrule()
+\endhead
+τ & τ0 = − & τ + & τ0 \\
+\bottomrule()
+\end{longtable}
+
+1530 CHERNOZHUKOV ET AL.
+
+Taking limits as τ −→0, τ \textgreater{} 0 it follows by (iii) that
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2500}}@{}}
+\toprule()
+\begin{minipage}[b]{\linewidth}\raggedright
+1
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\begin{quote}
+φ(wF)F(dw)
+\end{quote}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\begin{quote}
+φ(wF)H(dw) 0
+\end{quote}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\end{minipage} \\
+\midrule()
+\endhead
+\multirow{2}{*}{τ} & τ0 −→− & 0 + & \multirow{2}{*}{(A.1)} \\
+& = − & \begin{minipage}[t]{\linewidth}\raggedright
+\begin{quote}
+φ(wF0)H(dw)
+\end{quote}
+\end{minipage} \\
+\bottomrule()
+\end{longtable}
+
+By (ii), we have φ(wF0)F0(dw) = 0, so that
+
+from the right at τ = 0 and
+
+\begin{quote}
+φ(wFτ)F0(dw) is differentiable in τ
+\end{quote}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.1667}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.1667}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.1667}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.1667}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.1667}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.1667}}@{}}
+\toprule()
+\begin{minipage}[b]{\linewidth}\raggedright
+d
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\begin{quote}
+φ(wF)F(dw)
+\end{quote}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\begin{quote}
+φ(wF)H(dw)d
+\end{quote}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+g
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+wγ(F)θ
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\begin{quote}
+F(dw)
+\end{quote}
+\end{minipage} \\
+\midrule()
+\endhead
+dτ & τ0 = − & 0 = −dτ & & τ &
+\begin{minipage}[t]{\linewidth}\raggedright
+\begin{quote}
+0
+\end{quote}
+\end{minipage} \\
+\bottomrule()
+\end{longtable}
+
+where the last equality follows by (i). Adding d of this equation gives
+equation (4.1).
+
+\begin{quote}
+g(wγ(Fτ)θ)F0(dw)/dτ to both sides \emph{Q.E.D.}
+
+PROOF OF THEOREM 2: Since γ(Fατ) = γ0 is a constant, hypothesis (ii)
+implies that
+
+Eφ(W γ0αθ) = φ(wγ0αθ)F0(dw)
+
+= d g wγFατθFα(dw)/dτ
+
+= d g(wγ0θ)Fα(dw)/dτ = 0 \emph{Q.E.D.}
+
+PROOF OF THEOREM 3: By (ii), the chain rule for Hadamard derivatives
+(see 20.9 of
+\end{quote}
+
+van der Vaart (1998)), and by equation (4.1), it follows that for δH =
+dγ(Fτ)/dτ,
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.1667}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.1667}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.1667}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.1667}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.1667}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.1667}}@{}}
+\toprule()
+\multicolumn{3}{@{}>{\raggedright\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.5000} + 4\tabcolsep}}{%
+\multirow{2}{*}{\begin{minipage}[b]{\linewidth}\raggedright
+\begin{quote}
+ψγ(δHα0θ0) =∂¯\\
+ψ
+\end{quote}\strut
+\end{minipage}}} &
+\multicolumn{2}{>{\raggedright\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.3333} + 2\tabcolsep}}{%
+\begin{minipage}[b]{\linewidth}\raggedright
+γ(Fτ)α0θ
+\end{minipage}} & \begin{minipage}[b]{\linewidth}\raggedright
+\begin{quote}
+0
+\end{quote}
+\end{minipage} \\
+& & &
+\multicolumn{2}{>{\raggedright\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.3333} + 2\tabcolsep}}{%
+\begin{minipage}[b]{\linewidth}\raggedright
+∂τ
+\end{minipage}} & \begin{minipage}[b]{\linewidth}\raggedright
+\begin{quote}
+=
+\end{quote}
+\end{minipage} \\
+\midrule()
+\endhead
+\multicolumn{6}{@{}>{\raggedright\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{1.0000} + 10\tabcolsep}@{}}{%
+\begin{minipage}[t]{\linewidth}\raggedright
+Equation (4.3) follows by¯ψγ(δα0θ0) being a continuous linear function
+and (iii). Equa-tion (4.4) follows by Proposition 7.3.3 of Luenberger
+(1969). \emph{Q.E.D.}
+
+\begin{quote}
+PROOF OF THEOREM 4: Suppose that ψ(wγαθ) is doubly robust. Then, for any
+δ ∈and any t, it follows that γ0 + tδ ∈so that\\
+ψ(γ0 + tδα0θ) = ¯ψ(γ0α0θ)
+\end{quote}
+
+identically in t. Differentiating with respect to t gives d¯ψ(γα0θ) is
+constant as a function of γ and so is affine. Now suppose that¯ψ(γ0 +
+tδα0θ)/dt = 0. Also,ψ(γα0θ) is affine in γ. Then for any t,\strut
+\end{minipage}} \\
+ψ¯ & γ0 + t(γ −γ0)α0θ &
+\multicolumn{4}{>{\raggedright\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.6667} + 6\tabcolsep}@{}}{%
+\begin{minipage}[t]{\linewidth}\raggedright
+\begin{quote}
+= ¯ψ(1 −t)γ0 + tγα0θ
+
+= (1 −t)¯ψ(γ0α0θ) + t¯ψ(γα0θ)
+\end{quote}
+\end{minipage}} \\
+\multicolumn{4}{@{}>{\raggedright\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.6667} + 6\tabcolsep}}{%
+= ¯ψ(γ0α0θ) + t} &
+\multicolumn{2}{>{\raggedright\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.3333} + 2\tabcolsep}@{}}{%
+\begin{minipage}[t]{\linewidth}\raggedright
+\begin{quote}
+ψ(γα0θ) −¯ψ(γ0α0θ)
+\end{quote}
+\end{minipage}} \\
+\bottomrule()
+\end{longtable}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2000}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2000}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2000}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2000}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2000}}@{}}
+\toprule()
+\multicolumn{4}{@{}>{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.8000} + 6\tabcolsep}}{%
+\begin{minipage}[b]{\linewidth}\raggedright
+LOCALL Y ROBUST SEMIPARAMETRIC ESTIMATION
+
+It then follows from d¯ψ(γ0 + tδα0θ)/dt = 0 for δ = δ −δ0 ∈that
+\end{minipage}} &
+\multirow{2}{*}{\begin{minipage}[b]{\linewidth}\raggedright
+1531
+\end{minipage}} \\
+\multirow{2}{*}{\begin{minipage}[b]{\linewidth}\raggedright
+0 =d dt
+\end{minipage}} & \begin{minipage}[b]{\linewidth}\raggedright
+ψ
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+γ t(γγ)αθ
+\end{minipage} &
+\multirow{2}{*}{\begin{minipage}[b]{\linewidth}\raggedright
+\begin{quote}
+= ¯ψ(γα0θ) −¯ψ(γ0α0θ)
+\end{quote}
+\end{minipage}} \\
+& \begin{minipage}[b]{\linewidth}\raggedright
+¯
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\begin{quote}
+0 + −00
+\end{quote}
+\end{minipage} & &
+\multirow{2}{*}{\begin{minipage}[b]{\linewidth}\raggedright
+\emph{Q.E.D.}
+\end{minipage}} \\
+\multicolumn{4}{@{}>{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.8000} + 6\tabcolsep}}{%
+\begin{minipage}[b]{\linewidth}\raggedright
+that is, that¯ψ(γα0θ) = ¯ψ(γ0α0θ).
+\end{minipage}} \\
+\midrule()
+\endhead
+\bottomrule()
+\end{longtable}
+
+\begin{quote}
+PROOF OF THEOREM 5: By orthogonality of least squares residuals,
+E{[}α0(X)\{Y −
+\end{quote}
+
+γ0(X)\}{]} = 0, so that
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 18\tabcolsep) * \real{0.1000}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 18\tabcolsep) * \real{0.1000}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 18\tabcolsep) * \real{0.1000}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 18\tabcolsep) * \real{0.1000}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 18\tabcolsep) * \real{0.1000}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 18\tabcolsep) * \real{0.1000}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 18\tabcolsep) * \real{0.1000}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 18\tabcolsep) * \real{0.1000}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 18\tabcolsep) * \real{0.1000}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 18\tabcolsep) * \real{0.1000}}@{}}
+\toprule()
+\begin{minipage}[b]{\linewidth}\raggedright
+\begin{quote}
+ψ(γα0θ) = E
+\end{quote}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+m(W γ)
+\end{minipage} &
+\multicolumn{2}{>{\raggedright\arraybackslash}p{(\columnwidth - 18\tabcolsep) * \real{0.2000} + 2\tabcolsep}}{%
+\begin{minipage}[b]{\linewidth}\raggedright
+−θ + E
+\end{minipage}} &
+\multicolumn{2}{>{\raggedright\arraybackslash}p{(\columnwidth - 18\tabcolsep) * \real{0.2000} + 2\tabcolsep}}{%
+\begin{minipage}[b]{\linewidth}\raggedright
+α0(X)
+\end{minipage}} &
+\multicolumn{2}{>{\raggedright\arraybackslash}p{(\columnwidth - 18\tabcolsep) * \real{0.2000} + 2\tabcolsep}}{%
+\begin{minipage}[b]{\linewidth}\raggedright
+\begin{quote}
+Y −γ(X)
+\end{quote}
+\end{minipage}} &
+\multirow{3}{*}{\begin{minipage}[b]{\linewidth}\raggedright
+α0(X)γ(X)
+\end{minipage}} &
+\multirow{3}{*}{\begin{minipage}[b]{\linewidth}\raggedright
+\begin{quote}
+\emph{Q.E.D.}
+\end{quote}
+\end{minipage}} \\
+\begin{minipage}[b]{\linewidth}\raggedright
+= E
+\end{minipage} &
+\multicolumn{2}{>{\raggedright\arraybackslash}p{(\columnwidth - 18\tabcolsep) * \real{0.2000} + 2\tabcolsep}}{%
+\begin{minipage}[b]{\linewidth}\raggedright
+α0(X)γ(X)
+\end{minipage}} &
+\multicolumn{2}{>{\raggedright\arraybackslash}p{(\columnwidth - 18\tabcolsep) * \real{0.2000} + 2\tabcolsep}}{%
+\begin{minipage}[b]{\linewidth}\raggedright
+−θ + E
+\end{minipage}} &
+\multicolumn{2}{>{\raggedright\arraybackslash}p{(\columnwidth - 18\tabcolsep) * \real{0.2000} + 2\tabcolsep}}{%
+\begin{minipage}[b]{\linewidth}\raggedright
+α0(X)γ0(X)
+\end{minipage}} & \begin{minipage}[b]{\linewidth}\raggedright
+−E
+\end{minipage} \\
+\multicolumn{8}{@{}>{\raggedright\arraybackslash}p{(\columnwidth - 18\tabcolsep) * \real{0.8000} + 14\tabcolsep}}{%
+\begin{minipage}[b]{\linewidth}\raggedright
+= θ0 −θ
+\end{minipage}} \\
+\midrule()
+\endhead
+\bottomrule()
+\end{longtable}
+
+\begin{quote}
+PROOF OF THEOREM 6: By (i), (ii), (iii), iterated expectations, and
+projF0(γ(Z)\textbar{}\emph{B}) ∈\emph{A},
+\end{quote}
+
+for all γ ∈,
+
+\begin{quote}
+E m(W γ) = E vm(Z)γ(Z)
+
+= E projF0 bm(X)\textbar γ(Z)
+
+= E bm(X) projF0 γ(Z)\textbar{}\emph{B}
+
+= Eα0(X) projF0 γ(Z)\textbar{}\emph{B}
+\end{quote}
+
+= Eα0(X)γ(Z)
+
+Therefore, for ˜γ = γ −γ0, it follows by E{[}α0(X)\{Y −γ(Z)\}{]} =
+−E{[}α0(X) ˜γ(Z){]} that
+
+\begin{quote}
+ψ(γα0θ) = E m(W γ) −θ + Eα0(X) Y −γ(Z)
+
+= E m(W ˜γ) −θ + θ0 −Eα0(X) ˜γ(Z) = −θ + θ0 \emph{Q.E.D.}
+
+PROOF OF THEOREM 7: For ˜γ = γ −γ0,
+
+ψ(γα0θ) = E m(W γ)−θ + Eα0(X) − α0(u)γ(u) du
+
+= θ0 −θ +α0(u)γ(u) −γ0(u) du + α0(u) γ0(u) −γ(u) du
+
+= θ0 −θ\emph{Q.E.D.}
+
+PROOF OF LEMMA 8: Define
+\end{quote}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}@{}}
+\toprule()
+\begin{minipage}[b]{\linewidth}\raggedright
+R1ℓi := g(Wiˆγℓθ0) −g(Wiγ0θ0)
+\end{minipage} &
+\multirow{2}{*}{\begin{minipage}[b]{\linewidth}\raggedright
+\begin{quote}
+i ∈Iℓ
+\end{quote}
+\end{minipage}} &
+\multirow{2}{*}{\begin{minipage}[b]{\linewidth}\raggedright
+(A.2)
+\end{minipage}} \\
+\begin{minipage}[b]{\linewidth}\raggedright
+\begin{quote}
+R2ℓi := φ(Wiˆγℓα0θ0) −φ(Wiγ0α0θ0)
+
+R3ℓi := φ(Wiγ0ˆαℓˆθℓ) −φ(Wiγ0α0θ0)
+\end{quote}
+\end{minipage} \\
+\midrule()
+\endhead
+\bottomrule()
+\end{longtable}
+
+1532 CHERNOZHUKOV ET AL.
+
+Then, forˆℓ(Wi) as in Assumption 2, we have
+
+g(Wiˆγℓθ0) + φ(Wiˆγℓˆαℓ˜θℓ) −ψ(Wiγ0α0θ0)
+
+\begin{quote}
+= ˆR1ℓi + ˆR2ℓi + ˆR3ℓi + ˆℓ(Wi) (A.3)
+\end{quote}
+
+Let \emph{W}cℓdenote the observations not in Iℓ, so that ˆγℓ, ˆαℓ,
+andˆθℓdepend only on \emph{W}cℓ. There-
+
+fore, by 0 = E{[}g(W γ0θ0){]} = E{[}φ(W γ0α0θ0){]} and Assumption 3(i)
+(which comes from Theorem 2),
+
+\begin{quote}
+E R1ℓi + ˆR2ℓi\textbar{}\emph{W}c = g(wˆγℓθ0) + φ(wˆγℓα0θ0) F0(dw)
+
+= ¯ψ( ˆγℓα0θ0) (A.4)
+
+E R3ℓi\textbar{}\emph{W}c =φ(wγ0ˆαℓ˜θℓ)F0(dw) = 0
+\end{quote}
+
+Then by Assumption 3,
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 14\tabcolsep) * \real{0.1250}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 14\tabcolsep) * \real{0.1250}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 14\tabcolsep) * \real{0.1250}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 14\tabcolsep) * \real{0.1250}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 14\tabcolsep) * \real{0.1250}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 14\tabcolsep) * \real{0.1250}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 14\tabcolsep) * \real{0.1250}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 14\tabcolsep) * \real{0.1250}}@{}}
+\toprule()
+\multirow{2}{*}{\begin{minipage}[b]{\linewidth}\raggedright
+\begin{quote}
+1\\
+\sout{√}n
+\end{quote}\strut
+\end{minipage}} &
+\multirow{2}{*}{\begin{minipage}[b]{\linewidth}\raggedright
+i∈Iℓ
+\end{minipage}} &
+\multirow{2}{*}{\begin{minipage}[b]{\linewidth}\raggedright
+E
+\end{minipage}} &
+\multirow{2}{*}{\begin{minipage}[b]{\linewidth}\raggedright
+R1ℓi + ˆR2ℓi + R3ℓi\textbar{}\emph{W}c
+\end{minipage}} & \begin{minipage}[b]{\linewidth}\raggedright
+\begin{quote}
+= nℓ√n
+\end{quote}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+ψ( ˆγℓα0θ0)
+\end{minipage} &
+\multirow{2}{*}{\begin{minipage}[b]{\linewidth}\raggedright
+\begin{quote}
+p\\
+−→0
+\end{quote}\strut
+\end{minipage}} &
+\multirow{2}{*}{\begin{minipage}[b]{\linewidth}\raggedright
+(A.5)
+\end{minipage}} \\
+& & & & \begin{minipage}[b]{\linewidth}\raggedright
+≤√n
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+ψ( ˆγℓα0θ0)
+\end{minipage} \\
+\midrule()
+\endhead
+\bottomrule()
+\end{longtable}
+
+Also, by observations in Iℓmutually independent conditional on
+\emph{W}cℓand Assumption 1,
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 22\tabcolsep) * \real{0.0833}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 22\tabcolsep) * \real{0.0833}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 22\tabcolsep) * \real{0.0833}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 22\tabcolsep) * \real{0.0833}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 22\tabcolsep) * \real{0.0833}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 22\tabcolsep) * \real{0.0833}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 22\tabcolsep) * \real{0.0833}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 22\tabcolsep) * \real{0.0833}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 22\tabcolsep) * \real{0.0833}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 22\tabcolsep) * \real{0.0833}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 22\tabcolsep) * \real{0.0833}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 22\tabcolsep) * \real{0.0833}}@{}}
+\toprule()
+\multirow{2}{*}{\begin{minipage}[b]{\linewidth}\raggedright
+E
+\end{minipage}} &
+\multirow{2}{*}{\begin{minipage}[b]{\linewidth}\raggedright
+1\\
+\sout{√}n\strut
+\end{minipage}} &
+\multirow{2}{*}{\begin{minipage}[b]{\linewidth}\raggedright
+i∈Iℓ
+\end{minipage}} &
+\multirow{2}{*}{\begin{minipage}[b]{\linewidth}\raggedright
+Rjℓi −Eˆ
+\end{minipage}} &
+\multirow{2}{*}{\begin{minipage}[b]{\linewidth}\raggedright
+\begin{quote}
+Rjℓi\textbar{}\emph{W}c
+\end{quote}
+\end{minipage}} &
+\multirow{2}{*}{\begin{minipage}[b]{\linewidth}\raggedright
+2
+\end{minipage}} &
+\multirow{2}{*}{\begin{minipage}[b]{\linewidth}\raggedright
+\emph{W}c
+\end{minipage}} &
+\multicolumn{2}{>{\raggedright\arraybackslash}p{(\columnwidth - 22\tabcolsep) * \real{0.1667} + 2\tabcolsep}}{%
+\begin{minipage}[b]{\linewidth}\raggedright
+=nℓnVar
+\end{minipage}} &
+\multicolumn{2}{>{\raggedright\arraybackslash}p{(\columnwidth - 22\tabcolsep) * \real{0.1667} + 2\tabcolsep}}{%
+\begin{minipage}[b]{\linewidth}\raggedright
+\begin{quote}
+Rjℓi\textbar{}\emph{W}c
+\end{quote}
+\end{minipage}} &
+\multirow{2}{*}{\begin{minipage}[b]{\linewidth}\raggedright
+\begin{quote}
+(j = 123)
+\end{quote}
+\end{minipage}} \\
+& & & & & & & \begin{minipage}[b]{\linewidth}\raggedright
+≤E
+\end{minipage} &
+\multicolumn{2}{>{\raggedright\arraybackslash}p{(\columnwidth - 22\tabcolsep) * \real{0.1667} + 2\tabcolsep}}{%
+\begin{minipage}[b]{\linewidth}\raggedright
+R2ˆjℓi\textbar{}\emph{W}c
+\end{minipage}} & \begin{minipage}[b]{\linewidth}\raggedright
+\begin{quote}
+p\\
+−→0
+\end{quote}\strut
+\end{minipage} \\
+\midrule()
+\endhead
+\bottomrule()
+\end{longtable}
+
+Then by the triangle and conditional Markov inequalities,
+
+\begin{quote}
+1 p
+
+\sout{√}n R1ℓi + ˆR2ℓi + ˆR3ℓi −E R1ℓi + ˆR2ℓi +
+ˆR3ℓi\textbar{}\emph{W}c −→0 (A.6)
+
+i∈Iℓ
+\end{quote}
+
+By equations (A.5) and (A.6) and the triangle inequality,
+
+0. It also follows from Assumption 2(i) similarly to equation (A.6), or
+Assumption 2(ii) i∈Iℓ( ˆR1ℓi + ˆR2ℓi + ˆR3ℓi)/√n−→p
+
+by the triangle inequality, or just by Assumption 2(iii), that
+
+conclusion then follows by the triangle inequality and equation (A.3).
+i∈Iℓˆℓi(Wi)/√n−→0. The p
+
+\emph{Q.E.D.}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}@{}}
+\toprule()
+\multicolumn{2}{@{}>{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.6667} + 2\tabcolsep}}{%
+\begin{minipage}[b]{\linewidth}\raggedright
+LOCALL Y ROBUST SEMIPARAMETRIC ESTIMATION
+\end{minipage}} & \begin{minipage}[b]{\linewidth}\raggedright
+1533
+\end{minipage} \\
+\midrule()
+\endhead
+\multicolumn{3}{@{}>{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{1.0000} + 4\tabcolsep}@{}}{%
+\begin{minipage}[t]{\linewidth}\raggedright
+oment Restriction {[}1506,1509,1522, 1\\
+ANDREWSONALD (1994): ``Asymptotics for Semiparametric Models via
+Stochastic Equicontinuity,'' {[}1526{]}\\
+ANGRISTOSHUA ANDLANRUEGERal Variables Estimates of the {[}1507{]}\\
+ATHEYUSANUIDOMBENS ANDTEFANAGEResidual Balancing: Debiased verage
+Treatment Effects in High Dimensions,'' \emph{Journal of the Royal
+Statistical Society, Series} {[}1502{]}\\
+AVAGYANAHE AND STIJN VANSTEELANDT (2021): ``High-Dimensional Inference
+for the Average Treatment s-Reduced Doubly-Robust Estimation,''
+\emph{Biostatis-} . {[}1510{]}\\
+BAJARIATRICKANONGOHNRAINER ANDENIS EKIPELOVEstimating Static Models of
+{[}1506{]}\strut
+\end{minipage}} \\
+BELLONILEXANDRE &
+\multicolumn{2}{>{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.6667} + 2\tabcolsep}@{}}{%
+ANDICTORHERNOZHUKOVℓzed Regression in High-} \\
+\multicolumn{3}{@{}>{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{1.0000} + 4\tabcolsep}@{}}{%
+\begin{minipage}[t]{\linewidth}\raggedright
+{[}1529{]}\\
+BELLONILEXANDREANIELHENICTORHERNOZHUKOV, AND CHRISTIAN B. HANSEN (2012):
+ethods for Optimal Instruments With an Application to Eminent Domain,''
+\emph{Econo-} {[}1502{]}\\
+BELLONILEXANDREVICTOR CHERNOZHUKOV, IVAN FERNANDEZ-VAL, AND CHRISTIAN B.
+HANSEN 7): ``Program Evaluation and Causal Inference With
+High-Dimensional Data,'' \emph{Econometrica}, 85, 233-- {[}1502{]}\\
+BELLONILEXANDREICTORHERNOZHUKOV ANDHRISTIANANSEN
+
+BICKEL, PETER J. (1982): ``On Adaptive Estimation,'' \emph{Annals of
+Statistics}, 10, 647--671. {[}1506{]}\\
+BICKELETER ANDAACOVITOV
+
+BICKEL, PETER J., CHRIS A. J. KLAASSEN, YA'ACOV RITOV, AND JOHN A.
+WELLNER (1993): \emph{Efficient and} \emph{Adaptive Estimation for
+Semiparametric Models}. New York: Springer-Verlag. {[}1519{]}\\
+BLOMQUISTOREN ANDATZAHLBERGJackknife IV {[}1507{]} BONHOMMETEPHANE
+ANDARTINEIDNERecification,'', . {[}1503{]}\\
+BRAVORANCESCOUANARLOSSCANCIANO ANDNGRID VAN KEILEGOM (2020): ``Two-Step
+Semipara- {[}1510,1519{]}\\
+CARONEARCOLEXANDERUEDTKE ANDARK VAN DER LAAN (2019): ``Toward
+Computerized Estimation in Infinite Dimensional Models,'' \emph{Journal
+of the American Statistical Association}, 114, {[}1510{]}\\
+CATTANEOATIAS ANDICHAELANSSONametric Estimators: Small {[}1503{]}\\
+CATTANEOATIASICHAELANSSON ANDINWEIAmation and Inference {[}1503{]}\\
+CHAUDHURIROBALJELLOKSUM ANDLEXANDERAMAROVage Derivative Quan-
+{[}1512{]}\\
+CHENIAOHONG ANDHIPENGIAOSieve Semiparametric GMM Under Weak
+Dependence,'' {[}1506,1510{]}\\
+CHENIAOHONGLIVERINTON ANDNGRID VANEILEGOMtion of Semiparametric
+{[}1526{]}\\
+CHERNOZHUKOVICTORENISHETVERIKOVERTEMIRERSTHERUFLOCHRISTIAN B. HANSEN,
+HITNEYEWEY ANDAMESOBINSed/Double Machine Learning for Treatment
+{[}1503,1506,1507,1519,1520,1526{]}\\
+CHERNOZHUKOVICTORICTOREWEY ANDICTOR INGHous Re- gression Functionals via
+Regularized Riesz Representers.''. {[}1503, 1510,1522,1528{]}\\
+CHERNOZHUKOV, VICTOR, JUAN CARLOS ESCANCIANOIDEHIKOCHIMURA, AND WHITNEY
+K. NEWEY (2016): ``Locally Robust Semiparametric Estimation.''.
+{[}1503{]}\strut
+\end{minipage}} \\
+\bottomrule()
+\end{longtable}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 16\tabcolsep) * \real{0.1111}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 16\tabcolsep) * \real{0.1111}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 16\tabcolsep) * \real{0.1111}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 16\tabcolsep) * \real{0.1111}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 16\tabcolsep) * \real{0.1111}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 16\tabcolsep) * \real{0.1111}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 16\tabcolsep) * \real{0.1111}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 16\tabcolsep) * \real{0.1111}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 16\tabcolsep) * \real{0.1111}}@{}}
+\toprule()
+\begin{minipage}[b]{\linewidth}\raggedright
+1534
+\end{minipage} &
+\multicolumn{8}{>{\raggedright\arraybackslash}p{(\columnwidth - 16\tabcolsep) * \real{0.8889} + 14\tabcolsep}@{}}{%
+\begin{minipage}[b]{\linewidth}\raggedright
+\begin{quote}
+CHERNOZHUKOV ET AL.
+\end{quote}
+\end{minipage}} \\
+\midrule()
+\endhead
+CHERNOZHUKOV, & VICTOR, & JUAN & CARLOS & ESCANCIANO, & HIDEHIKO &
+ICHIMURA, & WHITNEY & K. \\
+\multicolumn{9}{@{}>{\raggedright\arraybackslash}p{(\columnwidth - 16\tabcolsep) * \real{1.0000} + 16\tabcolsep}@{}}{%
+\begin{minipage}[t]{\linewidth}\raggedright
+NEWEY, AND JAMES M. ROBINS (2022 Semiparametric Estimation',''
+\emph{Econometrica Supplemental Material}, 90,. {[}1526{]}\\
+CHERNOZHUKOV, VICTOR, CHRISTIAN B. ANSEN ANDARTINPINDLER015): ``Valid
+Post-Selection and -Regularization Inference: An Elementary, General
+Approach,'' \emph{Annual Review of Economics}, 7, 649-- {[}1502{]}\\
+CHERNOZHUKOV, VICTOR, WHITNEY K. NEWEY, AND JAMESOBINS (2018):
+``Double/De-Biased Ma- chine Learning Using Regularized Riesz
+Representers.''. {[}1503,1522{]}\\
+ESCANCIANOUANARLOS ANDEI LI (2021): ``Optimental Variables
+Approximations,'' {[}1525{]}\\
+FARRELLAXe Treatment Effects With Possibly More Covariates Than
+{[}1502{]}\\
+FIRPOERGIO ANDHISTOPHOTHEimators When Nuisance {[}1503{]}\\
+FOSTERYLAN ANDASILISYRGKANISg,'', https://arxiv.org/pdf/ . {[}1503{]}\\
+``Efficiency Bounds for Missing Data Models With Semiparametric
+Restrictions,''GRAHAMRYAN {[}1503{]}\\
+HAHNINYONG Score in Efficient Semiparametric Estimation of {[}1506{]}\\
+HAHNINYONG ANDEERTIDDER Variance of Semiparametric Estimators With Gen-
+{[}1506{]}\\
+nference: Control Variables and Differentiability,'' \emph{Journal of}
+{[}1506{]}\\
+HAMPELRANKluence Curve and Its Role in Robust Estimation,''
+\emph{Journal of the American} {[}1505{]}\\
+HASMINSKII, RAFAEL Z., AND ILDAR A. IBRAGIMOV (1978): ``On the
+Nonparametric Estimation of Function- als,'' in \emph{Proceedings of the
+2nd Prague Symposium on Asymptotic Statistics}, 41--51. {[}1519{]}\\
+HIRANOEIUIDOMBENS ANDEERTIDDERimation of Average Treatment {[}1506{]}\\
+inear Estimation,'' Annals of HIRSHBERGAVID ANDTEFANAGERStatistics.
+(forthcoming). {[}1503,1522{]}\\
+HOTZOSPEH ANDOBERTILLERnal Choice Probabilities and the Estimation of
+{[}1512{]}\\
+HUBERETER05{]}\\
+ICHIMURA, HIDEHIKO (1993): ``Estimation of Single Index Models,''
+\emph{Journal of Econometrics}, 58, 71--120.
+
+{[}1520{]}\\
+ICHIMURA, HIDEHIKO, AND WHITNEY K. NEWEY (2021): ``The Influence
+Function of Semiparametric Estima- tors,'' Quantitative Economics.
+(forthcoming). {[}1505,1506,1509,1522,1527{]}\\
+KLAASSENHRISof the Influence Function of Locally Asymptotically
+{[}1506{]}\\
+KLEINOGER ANDICHARDPADYicient Semiparametric Estimator for Binary
+Response {[}1520{]}\\
+LEEBANNES ANDENEDIKT OTSCHER (2005): ``Model Selection and Inference:
+Facts and Fiction,'' {[}1502{]}\\
+LUENBERGER, DAVID G. (1969): \emph{Optimization by Vector Space
+Methods}. New York: Wiley. {[}1530{]}\\
+NEWEY, WHITNEY K. (1990): ``Semiparametric Efficiency Bounds,''
+\emph{Journal of Applied Econometrics}, 5, 99--135.
+
+\begin{quote}
+{[}1519{]}\\
+91): ``Uniform Convergence in Probability and Stochastic
+Equicontinuity,'' \emph{Econometrica}, 59,
+\end{quote}
+
+{[}1502,1\\
+``Kernel Estimation of Partial Means and a General Variance Estimator,''
+\emph{Econometric The-} {[}1510{]}\\
+NEWEYHITNEY ANDAMESOWELL (2003): ``Instrumental Variable Estimation of
+Nonparametric {[}1522{]}\\
+NEWEYHITNEY ANDAMESOBINS (2017): ``Cross Fitting and Fast Remainder
+Rates for Semipara-metric Estimation,'' CEMMAP Working paper WP41/17.
+{[}1502,1503,1507,1522,1525{]}\strut
+\end{minipage}} \\
+\bottomrule()
+\end{longtable}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.5000}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.5000}}@{}}
+\toprule()
+\begin{minipage}[b]{\linewidth}\raggedright
+LOCALL Y ROBUST SEMIPARAMETRIC ESTIMATION
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+1535
+\end{minipage} \\
+\midrule()
+\endhead
+\multicolumn{2}{@{}>{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{1.0000} + 2\tabcolsep}@{}}{%
+\begin{minipage}[t]{\linewidth}\raggedright
+NEWEYHITNEYUSHINGSIEH ANDAMESOBINSrsmoothing and Bias Corrected
+https://economics.mit.edu/files/\\
+4): ``Twicing Kernels and a Small Bias Property of Semiparametric
+Estimators,'' \emph{Econometrica}, {[}1519{]}\\
+NEYMANERZY (1959): ``Optimal Asymptotic Tests of Composite Statistical
+Hypotheses,'' in \emph{Probability and} \emph{Statistics, the Harald
+Cramer Volume}, ed. by Ulf Grenander. New York, Wiley. {[}1510{]}\\
+PFANZAGL, JOHANN, AND WOLFGANG WEFELMEYER (1982): \emph{Contributions to
+a General Asymptotic Statistical} \emph{Theory}. Springer Lecture Notes
+in Statistics. {[}1519{]}\\
+POWELLAMESAMESTOCK ANDHOMAS M. STOKER (1989): ``Semiparametric
+Estimation of Index {[}1524,1526{]}\\
+ROBINSAMES ANDNDREAOTNITZKYiparametric Inference: Question
+{[}1503,1521{]}\\
+ROBINSAMESINGLINGIRICCHETGENCHETGEN ANDAD VAN DER VAART (2008): ``Higher
+ear Functionals,'' \emph{IMS Collections Probability} {[}1519{]}\\
+ROBINSAMESNDREAOTNITZKY ANDUEINGHAO (1994): ``Estimation of Regression
+Coeffi- hen Some Regressors Are not Always Observed,'' \emph{Journal of
+the American Statistical Association}, 89, {[}1503,1524{]}\\
+ROBINSAMES M., PENG ZHANG, RAJEEV AYYAGARI, ROGER W. LOGAN, ERIC
+TCHETGEN TCHETGEN, LIN- GLING LI, AND THOMAS LUMLEY (2013): ``New
+Statistical Approaches to Semiparametric Regression With Application to
+Air Pollution Research,'' Research Report Health E Inst.
+{[}1502,1519{]}\\
+ROBINSON, PETER M. (1988): ``\,`Root-N-Consistent Semiparametric
+Regression,'' \emph{Econometrica}, 56, 931--954.
+
+{[}1504,1520,1526{]}\\
+RUSTOHN Replacement of GMC Bus Engines: An Empirical Model of Harold
+Zurcher,'' {[}1514{]}\\
+SCHICKNTONsymptotically Efficient Estimation in Semiparametric Models,''
+\emph{Annals of Statis-} {[}1506{]}\\
+SEMENOVAIRA018): ``Debiased Machine Learning of Set-Identified Linear
+Models,'', https://arxiv.org/ . {[}1503,1506{]}\\
+SEVERINIHOMAS ANDAUTUMRIPATHIf
+
+SINGH, RAHUL, AND LIYANGUNhine Learning in Instrumental Variable Models
+for Treatment Effects,'',. {[}1503,1516{]}\\
+TANHIQIANG Using Regularized Calibrated Esti- {[}1510{]}\\
+TCHETGENCEHTGENRICgh's Review of Missing Data Meth- {[}1525{]}\\
+VAN DERAANARKNuisance Parameters to Obtain Valid Statistical
+{[}1519{]}\\
+VAN DERAANARK ANDHERRIOSE\emph{d Learning: Causal Inference for
+Observational and} \emph{Experimental Data}. Springer Science \&
+Business Media. {[}1503{]}\\
+VAN DER LAAN, MARK J., AND DANIEL RUBIN (2006): ``Targeted Maximum
+Likelihood Learning,'' The Inter- national Journal of Biostatistics, 2.
+{[}1503{]}\\
+. (1991): ``On Differentiable Functionals,'' \emph{The Annals of
+Statistics}, 19, 178--204. {[}1520{]} VAN DER VAART, AAD W\\
+(1998): \emph{Asymptotic Statistics}. Cambridge, England: Cambridge
+University Press. {[}1518-1520,1530{]} VERMEULENAREL ANDTIJNANSTEELANDT:
+``Bias-Reduced Doubly Robust Estimation,'' \emph{Journal}
+{[}1510,1519{]}\\
+VONISESICHARDribution of Differentiable Statistical Functions,''
+\emph{An-} {[}1505{]}\strut
+\end{minipage}} \\
+\bottomrule()
+\end{longtable}
+
+\emph{Co-editor Ulrich K. Müller handled this manuscript.}
+
+\emph{Manuscript received 26 April, 2018; final version accepted 11
+November, 2021; available online 30 November,}
+
+\emph{2021.}
+
+\end{document}

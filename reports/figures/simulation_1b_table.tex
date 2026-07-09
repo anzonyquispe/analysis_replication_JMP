@@ -1,0 +1,15 @@
+\begin{table}[!t]
+\centering
+\caption{LASSO with Different K (Chernozhukov Settings: p=200, n=1000)}
+\label{tab:sim1b_results}
+\begin{tabular}{lcccccc}
+\toprule
+Method & K & Bias & Median_Bias & Std_Dev & MSE & Coverage \\
+\midrule
+Oracle IV & NA & 0.0519 & 0.0451 & 0.0648 & 0.0042 & 0.95 \\
+LASSO K=1 & 1 & 0.0685 & 0.0649 & 0.0604 & 0.0067 & 0.824 \\
+LASSO K=5 & 5 & 0.0551 & 0.046 & 0.0697 & 0.0048 & 0.952 \\
+LASSO K=10 & 10 & 0.055 & 0.045 & 0.0698 & 0.0049 & 0.952 \\
+\bottomrule
+\end{tabular}
+\end{table}

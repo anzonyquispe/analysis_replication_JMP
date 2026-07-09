@@ -1,0 +1,26 @@
+
+\usepackage{booktabs}
+
+\begin{table}
+\begin{center}
+\begin{tabular}{l c c c c c c}
+\toprule
+ & Model 1 & Model 2 & Model 3 & Model 4 & Model 5 & Model 6 \\
+\midrule
+log reward                   & $0.0004$         & $-0.0188$        & $-0.3952$        & $-0.2435^{***}$  & $-0.2369^{***}$  & $-0.2315^{***}$  \\
+                             & $(1.1239)$       & $(1.0887)$       & $(1.1323)$       & $(0.0669)$       & $(0.0651)$       & $(0.0652)$       \\
+\midrule
+Cross-fitted $R^2$ Outcome   & 0.1127           & 0.1328           & 0.1067           & 0.1203           & 0.1165           & 0.1146           \\
+Cross-fitted $R^2$ Treatment & 0.1253           & 0.1679           & 0.1931           & 0.5014           & 0.4996           & 0.5001           \\
+CVC $p$-value Outcome        & 0.0288           & 0.0108           & 0.0248           & 0.\phantom{0000} & 0.\phantom{0000} & 0.\phantom{0000} \\
+CVC $p$-value Treatment      & 0.1400           & 0.1248           & 0.1180           & 0.\phantom{0000} & 0.\phantom{0000} & 0.\phantom{0000} \\
+Weights Outcome              & 0.\phantom{0000} & 0.\phantom{0000} & 0.\phantom{0000} & 0.\phantom{0000} & 0.\phantom{0000} & 0.0034           \\
+Weights Treatment            & 0.\phantom{0000} & 0.\phantom{0000} & 0.\phantom{0000} & 0.\phantom{0000} & 0.\phantom{0000} & 0.\phantom{0000} \\
+ML                           & OLS              & CV-Lasso         & CV-Ridge         & RF 1             & RF 2             & RF 3             \\
+\bottomrule
+\multicolumn{7}{l}{\scriptsize{$^{***}p<0.001$; $^{**}p<0.01$; $^{*}p<0.05$}}
+\end{tabular}
+\caption{Statistical models}
+\label{table:coefficients}
+\end{center}
+\end{table}

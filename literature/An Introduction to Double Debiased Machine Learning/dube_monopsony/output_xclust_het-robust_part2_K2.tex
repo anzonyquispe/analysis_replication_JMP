@@ -1,0 +1,26 @@
+
+\usepackage{booktabs}
+
+\begin{table}
+\begin{center}
+\begin{tabular}{l c c c c c c}
+\toprule
+ & Model 1 & Model 2 & Model 3 & Model 4 & Model 5 & Model 6 \\
+\midrule
+log reward                   & $-0.0476^{**}$   & $-0.0524$  & $-0.0463$  & $-6.0372$  & $1.2948$   & $5.1384$   \\
+                             & $(0.0164)$       & $(0.0315)$ & $(0.0333)$ & $(4.2108)$ & $(4.9956)$ & $(3.3249)$ \\
+\midrule
+Cross-fitted $R^2$ Outcome   & 0.8526           & 0.8590     & 0.8600     & 0.0036     & 0.0078     & 0.0160     \\
+Cross-fitted $R^2$ Treatment & 0.7351           & 0.7389     & 0.7403     & 0.1718     & 0.1686     & 0.2414     \\
+CVC $p$-value Outcome        & 0.\phantom{0000} & 0.2432     & 0.8000     & 0.0884     & 0.1104     & 0.1216     \\
+CVC $p$-value Treatment      & 0.4000           & 0.2000     & 0.4000     & 0.0648     & 0.0640     & 0.0696     \\
+Weights Outcome              & 0.2840           & 0.3284     & 0.3734     & 0.0053     & 0.0030     & 0.0023     \\
+Weights Treatment            & 0.3674           & 0.2947     & 0.3304     & 0.0018     & 0.0014     & 0.0034     \\
+ML                           & XGB 1            & XGB 2      & XGB 3      & NN 1       & NN 2       & NN 3       \\
+\bottomrule
+\multicolumn{7}{l}{\scriptsize{$^{***}p<0.001$; $^{**}p<0.01$; $^{*}p<0.05$}}
+\end{tabular}
+\caption{Statistical models}
+\label{table:coefficients}
+\end{center}
+\end{table}

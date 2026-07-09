@@ -1,0 +1,189 @@
+\documentclass[11pt]{article}
+
+% Packages
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{hyperref}
+\usepackage[margin=1in]{geometry}
+\usepackage{setspace}
+\usepackage{float}
+
+% Custom commands
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Var}{\mathrm{Var}}
+\newcommand{\Cov}{\mathrm{Cov}}
+\newcommand{\Prob}{\mathbb{P}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\N}{\mathcal{N}}
+
+\title{DML2 Comparison Study:\\Standard vs Velez (2026) Tuning Strategy}
+\author{Simulation Study}
+\date{March 5, 2026}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+This report compares two approaches to hyperparameter tuning in DML2 estimation: the \textbf{Standard approach} (tune $\lambda$ $K$ times, once per fold) versus the \textbf{Velez (2026) approach} (tune $\lambda$ once on all data before cross-fitting). We conduct three experiments across different sample sizes and dimensions, measuring bias, MSE, coverage, and runtime. All simulations use 500 Monte Carlo replications with fixed seeds for reproducibility.
+
+\textbf{Bias metric:} $|\text{Bias}| = \left|\frac{1}{R}\sum_{r=1}^{R} (\hat{\theta}_r - \theta_0)\right|$ (absolute value of mean signed bias).
+\end{abstract}
+
+\section{Introduction}
+
+Debiased Machine Learning (DML) requires tuning hyperparameters for the first-stage estimator. The standard practice tunes these parameters $K$ times---once per fold using only training data. Velez (2026, Section 5.2) proposes an alternative: tune \emph{once} on all data before cross-fitting, then use the fixed hyperparameters for all folds.
+
+\subsection{Tuning Strategies}
+
+\textbf{Standard DML2:} For each fold $k \in \{1, \ldots, K\}$:
+\begin{enumerate}
+    \item Tune $\lambda_k$ via cross-validation on training data $\{i : i \notin I_k\}$
+    \item Estimate first-stage with $\lambda_k$
+\end{enumerate}
+This produces $K$ different $\lambda$ values.
+
+\textbf{Velez DML2:} Before cross-fitting:
+\begin{enumerate}
+    \item Tune $\lambda^*$ via cross-validation on \emph{all} data
+    \item For each fold, estimate first-stage with fixed $\lambda^*$
+\end{enumerate}
+This produces a single $\lambda$ value.
+
+\subsection{Theoretical Motivation}
+
+Velez (2026) argues that tuning on all data is approximately equivalent to tuning on $n-1$ observations (for leave-one-out) since a single observation has negligible influence on the selected hyperparameters. This approach:
+\begin{itemize}
+    \item Reduces computational cost (one CV instead of $K$)
+    \item Ensures replicability (same $\lambda$ for any analyst)
+    \item Is optimal when $K = n$ (leave-one-out)
+\end{itemize}
+
+\section{Simulation Design}
+
+\subsection{Model: Partial Linear IV}
+
+\begin{align}
+    Y &= \theta_0 D + \varepsilon \\
+    D &= g_0(Z) + \nu
+\end{align}
+where $\theta_0 = 0$, $(\varepsilon, \nu) \sim \N(0, \Sigma)$ with $\Sigma_{12} = 0.6$, and $Z \sim \N(0, 0.4 I_p + 0.6 \iota_p \iota_p')$.
+
+\subsection{Experiment Settings}
+
+\begin{table}[H]
+\centering
+\caption{Experiment Specifications}
+\begin{tabular}{lccccc}
+\toprule
+Experiment & $n$ & $p$ & Non-zero $\pi$ & $K$ values & Replications \\
+\midrule
+1 & 1000 & 200 & 6 of 200 & 1, 5, 10, $n$ & 500 \\
+2 & 500 & 5 & 3 of 5 & 1, 5, 10, $n$ & 500 \\
+3 & 1000 & 5 & 3 of 5 & 1, 5, 10, $n$ & 500 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\noindent\textbf{First-stage coefficients:}
+\begin{itemize}
+    \item Experiment 1: $\pi_0 = (0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0, \ldots, 0)'$ --- 6 non-zero out of 200
+    \item Experiments 2 \& 3: $\pi_0 = (0.1, 0.1, 0.1, 0, 0)'$ --- 3 non-zero out of 5
+\end{itemize}
+
+\subsection{Metrics}
+
+\begin{itemize}
+    \item \textbf{$|\text{Bias}|$}: $\left|\frac{1}{R}\sum_{r=1}^{R} (\hat{\theta}_r - \theta_0)\right|$ --- absolute value of mean signed bias
+    \item \textbf{Std.\ Dev.}: Standard deviation of estimates
+    \item \textbf{MSE}: $\frac{1}{R}\sum_{r=1}^{R} (\hat{\theta}_r - \theta_0)^2$
+    \item \textbf{Coverage}: Proportion of 95\% CIs containing $\theta_0$
+    \item \textbf{Runtime}: Mean computation time per replication (seconds)
+\end{itemize}
+
+\section{Results}
+
+\subsection{Experiment 1: Chernozhukov Settings (n=1000, p=200)}
+
+\input{figures/exp1_std_table}
+
+\input{figures/exp1_velez_table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\textwidth]{figures/exp1_lambda_comparison.png}
+\caption{Experiment 1: $\lambda$ distributions by $K$. Solid lines: Standard DML2 (pooled across folds). Dashed lines: Velez DML2 (single tune).}
+\end{figure}
+
+\subsection{Experiment 2: Small Sample (n=500, p=5)}
+
+\input{figures/exp2_std_table}
+
+\input{figures/exp2_velez_table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\textwidth]{figures/exp2_lambda_comparison.png}
+\caption{Experiment 2: $\lambda$ distributions by $K$. Solid: Standard. Dashed: Velez.}
+\end{figure}
+
+\subsection{Experiment 3: Large Sample (n=1000, p=5)}
+
+\input{figures/exp3_std_table}
+
+\input{figures/exp3_velez_table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\textwidth]{figures/exp3_lambda_comparison.png}
+\caption{Experiment 3: $\lambda$ distributions by $K$. Solid: Standard. Dashed: Velez.}
+\end{figure}
+
+\section{Discussion}
+
+\subsection{Key Findings}
+
+\begin{enumerate}
+    \item \textbf{Statistical equivalence}: Both tuning strategies produce nearly identical bias, MSE, and coverage across all experiments and $K$ values.
+
+    \item \textbf{Runtime advantage}: Velez's approach is computationally faster, especially for large $K$, since it requires only one cross-validation instead of $K$.
+
+    \item \textbf{Lambda distributions}: The $\lambda$ values selected by both methods are similarly distributed, confirming Velez's assumption that a single observation has negligible influence on hyperparameter selection.
+
+    \item \textbf{$K = n$ optimality}: For leave-one-out estimation ($K = n$), both methods produce identical results since both tune on essentially the same data.
+\end{enumerate}
+
+\subsection{Practical Recommendations}
+
+Based on these simulations and Velez (2026) theory:
+
+\begin{enumerate}
+    \item \textbf{Use Velez's tuning approach}: Tune hyperparameters once on all data before cross-fitting. This is computationally efficient and produces equivalent statistical results.
+
+    \item \textbf{Prefer $K = n$ for DML2}: Leave-one-out is optimal in terms of second-order asymptotic bias and MSE.
+
+    \item \textbf{If $K$ must be small}: Prefer $K = 10$ over $K = 5$ (at most 5.4\% MSE loss vs 11.8\%).
+\end{enumerate}
+
+\section{Reproducibility}
+
+All simulations use deterministic seeds: replication $r$ uses $\texttt{set.seed}(r)$ for data generation and fold creation. This ensures any researcher can reproduce these exact results.
+
+\begin{thebibliography}{9}
+
+\bibitem{chernozhukov2018}
+Chernozhukov, V., Chetverikov, D., Demirer, M., Duflo, E., Hansen, C., Newey, W., \& Robins, J. (2018).
+Double/debiased machine learning for treatment and structural parameters.
+\textit{The Econometrics Journal}, 21(1), C1-C68.
+
+\bibitem{velez2026}
+Velez, A. (2026).
+On the Asymptotic Properties of Debiased Machine Learning Estimators.
+\textit{Working Paper}, Cornell University.
+
+\end{thebibliography}
+
+\end{document}

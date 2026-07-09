@@ -1,0 +1,5696 @@
+% $ biblatex auxiliary file $
+% $ biblatex bbl format version 3.2 $
+% Do not modify the above lines!
+%
+% This is an auxiliary file used by the 'biblatex' package.
+% This file may safely be deleted. It will be recreated as
+% required.
+%
+\begingroup
+\makeatletter
+\@ifundefined{ver@biblatex.sty}
+  {\@latex@error
+     {Missing 'biblatex' package}
+     {The bibliography requires the 'biblatex' package.}
+      \aftergroup\endinput}
+  {}
+\endgroup
+
+\datalist[entry]{nyt/global//global/global}
+  \entry{abadie:matrix}{article}{}
+    \name{author}{4}{}{%
+      {{hash=AA}{%
+         family={Abadie},
+         familyi={A\bibinitperiod},
+         given={Alberto},
+         giveni={A\bibinitperiod},
+      }}%
+      {{hash=AA}{%
+         family={Agarwal},
+         familyi={A\bibinitperiod},
+         given={Anish},
+         giveni={A\bibinitperiod},
+      }}%
+      {{hash=DR}{%
+         family={Dwivedi},
+         familyi={D\bibinitperiod},
+         given={Raaz},
+         giveni={R\bibinitperiod},
+      }}%
+      {{hash=SA}{%
+         family={Shah},
+         familyi={S\bibinitperiod},
+         given={Abhin},
+         giveni={A\bibinitperiod},
+      }}%
+    }
+    \strng{namehash}{AA+1}
+    \strng{fullhash}{AAAADRSA1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{labelyear}{2024}
+    \field{labeldatesource}{}
+    \field{sortinit}{A}
+    \field{sortinithash}{A}
+    \field{title}{Doubly Robust Inference in Causal Latent Factor Models}
+    \field{journaltitle}{arXiv:2402.11652}
+    \field{year}{2024}
+  \endentry
+
+  \entry{Ahrens2023_ddml}{article}{}
+    \name{author}{4}{}{%
+      {{hash=AA}{%
+         family={Ahrens},
+         familyi={A\bibinitperiod},
+         given={Achim},
+         giveni={A\bibinitperiod},
+      }}%
+      {{hash=HCB}{%
+         family={Hansen},
+         familyi={H\bibinitperiod},
+         given={Christian\bibnamedelima B.},
+         giveni={C\bibinitperiod\bibinitdelim B\bibinitperiod},
+      }}%
+      {{hash=SME}{%
+         family={Schaffer},
+         familyi={S\bibinitperiod},
+         given={Mark\bibnamedelima E.},
+         giveni={M\bibinitperiod\bibinitdelim E\bibinitperiod},
+      }}%
+      {{hash=WT}{%
+         family={Wiemann},
+         familyi={W\bibinitperiod},
+         given={Thomas},
+         giveni={T\bibinitperiod},
+      }}%
+    }
+    \strng{namehash}{AA+2}
+    \strng{fullhash}{AAHCBSMEWT1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{labelyear}{2024}
+    \field{labeldatesource}{}
+    \field{sortinit}{A}
+    \field{sortinithash}{A}
+    \field{abstract}{%
+    In this article, we introduce a package, ddml, for double/debiased machine learning in Stata. Estimators of causal parameters for five different econometric models are supported, allowing for flexible estimation of causal effects of endogenous variables in settings with unknown functional forms or many exogenous variables. ddml is compatible with many existing supervised machine learning programs in Stata. We recommend using double/debiased machine learning in combination with stacking estimation, which combines multiple machine learners into a final predictor. We provide Monte Carlo evidence to support our recommendation.%
+    }
+    \verb{doi}
+    \verb 10.1177/1536867X241233641
+    \endverb
+    \verb{eprint}
+    \verb https://doi.org/10.1177/1536867X241233641
+    \endverb
+    \field{number}{1}
+    \field{pages}{3\bibrangedash 45}
+    \field{title}{ddml: Double/debiased machine learning in Stata}
+    \verb{url}
+    \verb https://doi.org/10.1177/1536867X241233641
+    \endverb
+    \field{volume}{24}
+    \field{journaltitle}{The Stata Journal}
+    \field{year}{2024}
+  \endentry
+
+  \entry{Ahrens2024_applied}{article}{}
+    \name{author}{4}{}{%
+      {{hash=AA}{%
+         family={Ahrens},
+         familyi={A\bibinitperiod},
+         given={Achim},
+         giveni={A\bibinitperiod},
+      }}%
+      {{hash=HCB}{%
+         family={Hansen},
+         familyi={H\bibinitperiod},
+         given={Christian\bibnamedelima B.},
+         giveni={C\bibinitperiod\bibinitdelim B\bibinitperiod},
+      }}%
+      {{hash=SME}{%
+         family={Schaffer},
+         familyi={S\bibinitperiod},
+         given={Mark\bibnamedelima E.},
+         giveni={M\bibinitperiod\bibinitdelim E\bibinitperiod},
+      }}%
+      {{hash=WT}{%
+         family={Wiemann},
+         familyi={W\bibinitperiod},
+         given={Thomas},
+         giveni={T\bibinitperiod},
+      }}%
+    }
+    \strng{namehash}{AA+2}
+    \strng{fullhash}{AAHCBSMEWT1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{labelyear}{2025}
+    \field{labeldatesource}{}
+    \field{sortinit}{A}
+    \field{sortinithash}{A}
+    \field{number}{3}
+    \field{pages}{249\bibrangedash 269}
+    \field{title}{Model averaging and double machine learning}
+    \field{volume}{40}
+    \field{journaltitle}{Journal of Applied Econometrics}
+    \field{year}{2025}
+  \endentry
+
+  \entry{andrews94}{article}{}
+    \name{author}{1}{}{%
+      {{hash=ADWK}{%
+         family={Andrews},
+         familyi={A\bibinitperiod},
+         given={Donald W.\bibnamedelima K.},
+         giveni={D\bibinitperiod\bibinitdelim W\bibinitperiod\bibinitdelim K\bibinitperiod},
+      }}%
+    }
+    \strng{namehash}{ADWK1}
+    \strng{fullhash}{ADWK1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{labelyear}{1994}
+    \field{labeldatesource}{}
+    \field{sortinit}{A}
+    \field{sortinithash}{A}
+    \verb{doi}
+    \verb 10.2307/2951475
+    \endverb
+    \field{issn}{0012-9682}
+    \field{number}{1}
+    \field{pages}{43\bibrangedash 72}
+    \field{title}{Asymptotics for semiparametric econometric models via stochastic equicontinuity}
+    \verb{url}
+    \verb http://dx.doi.org/10.2307/2951475
+    \endverb
+    \field{volume}{62}
+    \field{journaltitle}{Econometrica}
+    \field{year}{1994}
+  \endentry
+
+  \entry{AngristKruegerSplitSample1995}{article}{}
+    \name{author}{2}{}{%
+      {{hash=AJD}{%
+         family={Angrist},
+         familyi={A\bibinitperiod},
+         given={J.\bibnamedelima D.},
+         giveni={J\bibinitperiod\bibinitdelim D\bibinitperiod},
+      }}%
+      {{hash=KAB}{%
+         family={Krueger},
+         familyi={K\bibinitperiod},
+         given={A.\bibnamedelima B.},
+         giveni={A\bibinitperiod\bibinitdelim B\bibinitperiod},
+      }}%
+    }
+    \strng{namehash}{AJDKAB1}
+    \strng{fullhash}{AJDKAB1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{labelyear}{1995}
+    \field{extradate}{1}
+    \field{labeldatesource}{}
+    \field{sortinit}{A}
+    \field{sortinithash}{A}
+    \field{number}{2}
+    \field{pages}{225\bibrangedash 235}
+    \field{title}{Split-Sample Instrumental Variables Estimates of the Return to Schooling}
+    \field{volume}{13}
+    \field{journaltitle}{Journal of Business \& Economic Statistics}
+    \field{year}{1995}
+  \endentry
+
+  \entry{AF:MachineLabor}{article}{}
+    \name{author}{2}{}{%
+      {{hash=AJD}{%
+         family={Angrist},
+         familyi={A\bibinitperiod},
+         given={Joshua\bibnamedelima D.},
+         giveni={J\bibinitperiod\bibinitdelim D\bibinitperiod},
+      }}%
+      {{hash=FB}{%
+         family={Frandsen},
+         familyi={F\bibinitperiod},
+         given={Brigham},
+         giveni={B\bibinitperiod},
+      }}%
+    }
+    \strng{namehash}{AJDFB1}
+    \strng{fullhash}{AJDFB1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{labelyear}{2022}
+    \field{labeldatesource}{}
+    \field{sortinit}{A}
+    \field{sortinithash}{A}
+    \field{number}{S1}
+    \field{pages}{S97\bibrangedash S140}
+    \field{title}{Machine labor}
+    \field{volume}{40}
+    \field{journaltitle}{Journal of Labor Economics}
+    \field{year}{2022}
+  \endentry
+
+  \entry{AIK:JIVE}{article}{}
+    \name{author}{3}{}{%
+      {{hash=AJD}{%
+         family={Angrist},
+         familyi={A\bibinitperiod},
+         given={Joshua\bibnamedelima D.},
+         giveni={J\bibinitperiod\bibinitdelim D\bibinitperiod},
+      }}%
+      {{hash=IGW}{%
+         family={Imbens},
+         familyi={I\bibinitperiod},
+         given={Guido\bibnamedelima W.},
+         giveni={G\bibinitperiod\bibinitdelim W\bibinitperiod},
+      }}%
+      {{hash=KAB}{%
+         family={Krueger},
+         familyi={K\bibinitperiod},
+         given={Alan\bibnamedelima B.},
+         giveni={A\bibinitperiod\bibinitdelim B\bibinitperiod},
+      }}%
+    }
+    \list{publisher}{1}{%
+      {Wiley}%
+    }
+    \strng{namehash}{AJDIGWKAB1}
+    \strng{fullhash}{AJDIGWKAB1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{labelyear}{1999}
+    \field{labeldatesource}{}
+    \field{sortinit}{A}
+    \field{sortinithash}{A}
+    \field{number}{1}
+    \field{pages}{57\bibrangedash 67}
+    \field{title}{Jackknife Instrumental Variables Estimation}
+    \field{volume}{14}
+    \field{journaltitle}{Journal of Applied Econometrics}
+    \field{year}{1999}
+    \field{urlday}{15}
+    \field{urlmonth}{01}
+    \field{urlyear}{2025}
+  \endentry
+
+  \entry{ssiv}{article}{}
+    \name{author}{2}{}{%
+      {{hash=AJD}{%
+         family={Angrist},
+         familyi={A\bibinitperiod},
+         given={Joshua\bibnamedelima D.},
+         giveni={J\bibinitperiod\bibinitdelim D\bibinitperiod},
+      }}%
+      {{hash=KAB}{%
+         family={Krueger},
+         familyi={K\bibinitperiod},
+         given={Alan\bibnamedelima B.},
+         giveni={A\bibinitperiod\bibinitdelim B\bibinitperiod},
+      }}%
+    }
+    \strng{namehash}{AJDKAB2}
+    \strng{fullhash}{AJDKAB2}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{labelyear}{1995}
+    \field{extradate}{2}
+    \field{labeldatesource}{}
+    \field{sortinit}{A}
+    \field{sortinithash}{A}
+    \field{pages}{225\bibrangedash 235}
+    \field{title}{Split-Sample Instrumental Variables Estimates of the Return to Schooling}
+    \field{volume}{13}
+    \field{journaltitle}{Journal of Business and Economic Statistics}
+    \field{year}{1995}
+  \endentry
+
+  \entry{angrist2009mostly}{book}{}
+    \name{author}{2}{}{%
+      {{hash=AJD}{%
+         family={Angrist},
+         familyi={A\bibinitperiod},
+         given={Joshua\bibnamedelima D},
+         giveni={J\bibinitperiod\bibinitdelim D\bibinitperiod},
+      }}%
+      {{hash=PJS}{%
+         family={Pischke},
+         familyi={P\bibinitperiod},
+         given={J{\"o}rn-Steffen},
+         giveni={J\bibinithyphendelim S\bibinitperiod},
+      }}%
+    }
+    \list{publisher}{1}{%
+      {Princeton University Press}%
+    }
+    \strng{namehash}{AJDPJS1}
+    \strng{fullhash}{AJDPJS1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{labelyear}{2009}
+    \field{labeldatesource}{}
+    \field{sortinit}{A}
+    \field{sortinithash}{A}
+    \field{title}{Mostly Harmless Econometrics: An Empiricist's Companion}
+    \field{year}{2009}
+  \endentry
+
+  \entry{ash2023a}{article}{}
+    \name{author}{2}{}{%
+      {{hash=AE}{%
+         family={Ash},
+         familyi={A\bibinitperiod},
+         given={Elliott},
+         giveni={E\bibinitperiod},
+      }}%
+      {{hash=HS}{%
+         family={Hansen},
+         familyi={H\bibinitperiod},
+         given={Stephen},
+         giveni={S\bibinitperiod},
+      }}%
+    }
+    \list{language}{1}{%
+      {en}%
+    }
+    \strng{namehash}{AEHS1}
+    \strng{fullhash}{AEHS1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{labelyear}{2023}
+    \field{labeldatesource}{}
+    \field{sortinit}{A}
+    \field{sortinithash}{A}
+    \field{abstract}{%
+    This article provides an overview of the methods used for algorithmic text analysis in economics, with a focus on three key contributions. First, we introduce methods for representing documents as high-dimensional count vectors over vocabulary terms, for representing words as vectors, and for representing word sequences as embedding vectors. Second, we define four core empirical tasks that encompass most text-as-data research in economics and enumerate the various approaches that have been taken so far to accomplish these tasks. Finally, we flag limitations in the current literature, with a focus on the challenge of validating algorithmic output.%
+    }
+    \verb{doi}
+    \verb 10.1146/annurev-economics-082222-074352
+    \endverb
+    \field{issn}{1941-1383, 1941-1391}
+    \field{number}{1}
+    \field{pages}{annurev\bibrangedash economics\bibrangedash 082222\bibrangedash 074352}
+    \field{title}{Text {Algorithms} in {Economics}}
+    \verb{url}
+    \verb https://www.annualreviews.org/doi/10.1146/annurev-economics-082222-07
+    \verb 4352
+    \endverb
+    \field{volume}{15}
+    \verb{file}
+    \verb Ash and Hansen - 2023 - Text Algorithms in Economics.pdf:/Users/kahre
+    \verb ns/Zotero/storage/QELVV7HQ/Ash and Hansen - 2023 - Text Algorithms in
+    \verb  Economics.pdf:application/pdf
+    \endverb
+    \field{journaltitle}{Annual Review of Economics}
+    \field{month}{08}
+    \field{year}{2023}
+    \field{urlday}{12}
+    \field{urlmonth}{09}
+    \field{urlyear}{2023}
+  \endentry
+
+  \entry{athey2019e}{article}{}
+    \name{author}{4}{}{%
+      {{hash=AS}{%
+         family={Athey},
+         familyi={A\bibinitperiod},
+         given={Susan},
+         giveni={S\bibinitperiod},
+      }}%
+      {{hash=BM}{%
+         family={Bayati},
+         familyi={B\bibinitperiod},
+         given={Mohsen},
+         giveni={M\bibinitperiod},
+      }}%
+      {{hash=IG}{%
+         family={Imbens},
+         familyi={I\bibinitperiod},
+         given={Guido},
+         giveni={G\bibinitperiod},
+      }}%
+      {{hash=QZ}{%
+         family={Qu},
+         familyi={Q\bibinitperiod},
+         given={Zhaonan},
+         giveni={Z\bibinitperiod},
+      }}%
+    }
+    \list{language}{1}{%
+      {en}%
+    }
+    \strng{namehash}{AS+1}
+    \strng{fullhash}{ASBMIGQZ1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{labelyear}{2019}
+    \field{labeldatesource}{}
+    \field{sortinit}{A}
+    \field{sortinithash}{A}
+    \field{abstract}{%
+    In many prediction problems researchers have found that combinations of prediction methods (“ensembles”) perform better than individual methods. In this paper we apply these ideas to synthetic control type problems in panel data. Here a number of conceptually quite different methods have been developed. We compare the predictive accuracy of three methods with an ensemble method and find that the latter dominates. These results show that ensemble methods are a practical and effective method for the type of data configurations typically encountered in empirical work in economics, and that these methods deserve more attention.%
+    }
+    \verb{doi}
+    \verb 10.1257/pandp.20191069
+    \endverb
+    \field{issn}{2574-0768, 2574-0776}
+    \field{pages}{65\bibrangedash 70}
+    \field{title}{Ensemble {Methods} for {Causal} {Effects} in {Panel} {Data} {Settings}}
+    \verb{url}
+    \verb https://pubs.aeaweb.org/doi/10.1257/pandp.20191069
+    \endverb
+    \field{volume}{109}
+    \verb{file}
+    \verb Athey et al. - 2019 - Ensemble Methods for Causal Effects in Panel Da
+    \verb ta .pdf:/Users/kahrens/Zotero/storage/INZE2I49/Athey et al. - 2019 -
+    \verb Ensemble Methods for Causal Effects in Panel Data .pdf:application/pd
+    \verb f
+    \endverb
+    \field{journaltitle}{AEA Papers and Proceedings}
+    \field{month}{05}
+    \field{year}{2019}
+    \field{urlday}{11}
+    \field{urlmonth}{02}
+    \field{urlyear}{2023}
+  \endentry
+
+  \entry{athey2019_ml}{article}{}
+    \name{author}{2}{}{%
+      {{hash=AS}{%
+         family={Athey},
+         familyi={A\bibinitperiod},
+         given={Susan},
+         giveni={S\bibinitperiod},
+      }}%
+      {{hash=IGW}{%
+         family={Imbens},
+         familyi={I\bibinitperiod},
+         given={Guido\bibnamedelima W.},
+         giveni={G\bibinitperiod\bibinitdelim W\bibinitperiod},
+      }}%
+    }
+    \strng{namehash}{ASIGW1}
+    \strng{fullhash}{ASIGW1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{labelyear}{2019}
+    \field{labeldatesource}{}
+    \field{sortinit}{A}
+    \field{sortinithash}{A}
+    \field{abstract}{%
+    We discuss the relevance of the recent machine learning (ML) literature for economics and econometrics. First we discuss the differences in goals, methods, and settings between the ML literature and the traditional econometrics and statistics literatures. Then we discuss some specific methods from the ML literature that we view as important for empirical researchers in economics. These include supervised learning methods for regression and classification, unsupervised learning methods, and matrix completion methods. Finally, we highlight newly developed methods at the intersection of ML and econometrics that typically perform better than either off-the-shelf ML or more traditional econometric methods when applied to particular classes of problems, including causal inference for average treatment effects, optimal policy estimation, and estimation of the counterfactual effect of price changes in consumer choice models.%
+    }
+    \verb{doi}
+    \verb 10.1146/annurev-economics-080217-053433
+    \endverb
+    \field{note}{tex.eprint: https://doi.org/10.1146/annurev-economics-080217-053433}
+    \field{number}{1}
+    \field{pages}{685\bibrangedash 725}
+    \field{title}{Machine learning methods that economists should know about}
+    \verb{url}
+    \verb https://doi.org/10.1146/annurev-economics-080217-053433
+    \endverb
+    \field{volume}{11}
+    \verb{file}
+    \verb Athey and Imbens - 2019 - Machine learning methods that economists sh
+    \verb ould kn.pdf:/Users/kahrens/Zotero/storage/UN87JZAW/Athey and Imbens -
+    \verb  2019 - Machine learning methods that economists should kn.pdf:applic
+    \verb ation/pdf
+    \endverb
+    \field{journaltitle}{Annual Review of Economics}
+    \field{year}{2019}
+  \endentry
+
+  \entry{Athey2019_grf}{article}{}
+    \name{author}{3}{}{%
+      {{hash=AS}{%
+         family={Athey},
+         familyi={A\bibinitperiod},
+         given={Susan},
+         giveni={S\bibinitperiod},
+      }}%
+      {{hash=TJ}{%
+         family={Tibshirani},
+         familyi={T\bibinitperiod},
+         given={Julie},
+         giveni={J\bibinitperiod},
+      }}%
+      {{hash=WS}{%
+         family={Wager},
+         familyi={W\bibinitperiod},
+         given={Stefan},
+         giveni={S\bibinitperiod},
+      }}%
+    }
+    \strng{namehash}{ASTJWS1}
+    \strng{fullhash}{ASTJWS1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{labelyear}{2019}
+    \field{labeldatesource}{}
+    \field{sortinit}{A}
+    \field{sortinithash}{A}
+    \verb{doi}
+    \verb 10.1214/18-AOS1709
+    \endverb
+    \field{number}{2}
+    \field{pages}{1148\bibrangedash 1178}
+    \field{title}{Generalized random forests}
+    \verb{url}
+    \verb https://doi.org/10.1214/18-AOS1709
+    \endverb
+    \field{volume}{47}
+    \verb{file}
+    \verb Athey et al. - 2019 - Generalized random forests.pdf:/Users/kahrens/Z
+    \verb otero/storage/SUD5BXD8/Athey et al. - 2019 - Generalized random fores
+    \verb ts.pdf:application/pdf
+    \endverb
+    \field{journaltitle}{Annals of Statistics}
+    \field{year}{2019}
+  \endentry
+
+  \entry{athey2021a}{article}{}
+    \name{author}{2}{}{%
+      {{hash=AS}{%
+         family={Athey},
+         familyi={A\bibinitperiod},
+         given={Susan},
+         giveni={S\bibinitperiod},
+      }}%
+      {{hash=WS}{%
+         family={Wager},
+         familyi={W\bibinitperiod},
+         given={Stefan},
+         giveni={S\bibinitperiod},
+      }}%
+    }
+    \list{language}{1}{%
+      {en}%
+    }
+    \strng{namehash}{ASWS1}
+    \strng{fullhash}{ASWS1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{labelyear}{2021}
+    \field{labeldatesource}{}
+    \field{sortinit}{A}
+    \field{sortinithash}{A}
+    \field{abstract}{%
+    In many areas, practitioners seek to use observational data to learn a treatment assignment policy that satisﬁes application-speciﬁc constraints, such as budget, fairness, simplicity, or other functional form constraints. For example, policies may be restricted to take the form of decision trees based on a limited set of easily observable individual characteristics. We propose a new approach to this problem motivated by the theory of semiparametrically efﬁcient estimation. Our method can be used to optimize either binary treatments or inﬁnitesimal nudges to continuous treatments, and can leverage observational data where causal effects are identiﬁed using a variety of strategies, including selection on observables and instrumental variables. Given a doubly robust estimator of the causal effect of assigning everyone to treatment, we develop an algorithm for choosing whom to treat, and establish strong guarantees for the asymptotic utilitarian regret of the resulting policy.%
+    }
+    \verb{doi}
+    \verb 10.3982/ECTA15732
+    \endverb
+    \field{issn}{0012-9682}
+    \field{number}{1}
+    \field{pages}{133\bibrangedash 161}
+    \field{title}{Policy {Learning} {With} {Observational} {Data}}
+    \verb{url}
+    \verb https://www.econometricsociety.org/doi/10.3982/ECTA15732
+    \endverb
+    \field{volume}{89}
+    \verb{file}
+    \verb Athey and Wager - 2021 - Policy Learning With Observational Data.pdf:
+    \verb /Users/kahrens/Zotero/storage/CD27RRXS/Athey and Wager - 2021 - Polic
+    \verb y Learning With Observational Data.pdf:application/pdf;Econometrics J
+    \verb ournal - 2017 - MacKinnon - The wild bootstrap for few treated cluste
+    \verb rs.pdf:/Users/kahrens/Zotero/storage/83WV3ZI2/Econometrics Journal -
+    \verb 2017 - MacKinnon - The wild bootstrap for few treated clusters.pdf:ap
+    \verb plication/pdf
+    \endverb
+    \field{journaltitle}{Econometrica}
+    \field{year}{2021}
+    \field{urlday}{28}
+    \field{urlmonth}{03}
+    \field{urlyear}{2022}
+  \endentry
+
+  \entry{DoubleML2021R}{misc}{}
+    \name{author}{4}{}{%
+      {{hash=BP}{%
+         family={Bach},
+         familyi={B\bibinitperiod},
+         given={Philipp},
+         giveni={P\bibinitperiod},
+      }}%
+      {{hash=CV}{%
+         family={Chernozhukov},
+         familyi={C\bibinitperiod},
+         given={Victor},
+         giveni={V\bibinitperiod},
+      }}%
+      {{hash=KMS}{%
+         family={Kurz},
+         familyi={K\bibinitperiod},
+         given={Malte\bibnamedelima S.},
+         giveni={M\bibinitperiod\bibinitdelim S\bibinitperiod},
+      }}%
+      {{hash=SM}{%
+         family={Spindler},
+         familyi={S\bibinitperiod},
+         given={Martin},
+         giveni={M\bibinitperiod},
+      }}%
+    }
+    \strng{namehash}{BP+1}
+    \strng{fullhash}{BPCVKMSSM1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{labelyear}{2021}
+    \field{labeldatesource}{}
+    \field{sortinit}{B}
+    \field{sortinithash}{B}
+    \verb{eprint}
+    \verb 2103.09603
+    \endverb
+    \field{note}{arXiv:\href{https://arxiv.org/abs/2103.09603}{2103.09603} [stat.ML]}
+    \field{title}{{DoubleML} -- {A}n Object-Oriented Implementation of Double Machine Learning in {R}}
+    \field{eprinttype}{arXiv}
+    \field{eprintclass}{stat.ML}
+    \field{year}{2021}
+  \endentry
+
+  \entry{DoubleML2022Python}{article}{}
+    \name{author}{4}{}{%
+      {{hash=BP}{%
+         family={Bach},
+         familyi={B\bibinitperiod},
+         given={Philipp},
+         giveni={P\bibinitperiod},
+      }}%
+      {{hash=CV}{%
+         family={Chernozhukov},
+         familyi={C\bibinitperiod},
+         given={Victor},
+         giveni={V\bibinitperiod},
+      }}%
+      {{hash=KMS}{%
+         family={Kurz},
+         familyi={K\bibinitperiod},
+         given={Malte\bibnamedelima S.},
+         giveni={M\bibinitperiod\bibinitdelim S\bibinitperiod},
+      }}%
+      {{hash=SM}{%
+         family={Spindler},
+         familyi={S\bibinitperiod},
+         given={Martin},
+         giveni={M\bibinitperiod},
+      }}%
+    }
+    \strng{namehash}{BP+1}
+    \strng{fullhash}{BPCVKMSSM1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{labelyear}{2022}
+    \field{labeldatesource}{}
+    \field{sortinit}{B}
+    \field{sortinithash}{B}
+    \field{number}{53}
+    \field{pages}{1\bibrangedash 6}
+    \field{title}{{DoubleML} -- {A}n Object-Oriented Implementation of Double Machine Learning in {P}ython}
+    \verb{url}
+    \verb http://jmlr.org/papers/v23/21-0862.html
+    \endverb
+    \field{volume}{23}
+    \field{journaltitle}{Journal of Machine Learning Research}
+    \field{year}{2022}
+  \endentry
+
+  \entry{bach2024}{inproceedings}{}
+    \name{author}{5}{}{%
+      {{hash=BP}{%
+         family={Bach},
+         familyi={B\bibinitperiod},
+         given={Philipp},
+         giveni={P\bibinitperiod},
+      }}%
+      {{hash=SO}{%
+         family={Schacht},
+         familyi={S\bibinitperiod},
+         given={Oliver},
+         giveni={O\bibinitperiod},
+      }}%
+      {{hash=CV}{%
+         family={Chernozhukov},
+         familyi={C\bibinitperiod},
+         given={Victor},
+         giveni={V\bibinitperiod},
+      }}%
+      {{hash=KS}{%
+         family={Klaassen},
+         familyi={K\bibinitperiod},
+         given={Sven},
+         giveni={S\bibinitperiod},
+      }}%
+      {{hash=SM}{%
+         family={Spindler},
+         familyi={S\bibinitperiod},
+         given={Martin},
+         giveni={M\bibinitperiod},
+      }}%
+    }
+    \list{organization}{1}{%
+      {PMLR}%
+    }
+    \strng{namehash}{BP+1}
+    \strng{fullhash}{BPSOCVKSSM1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{labelyear}{2024}
+    \field{labeldatesource}{}
+    \field{sortinit}{B}
+    \field{sortinithash}{B}
+    \field{booktitle}{Proceedings of the Third Conference on Causal Learning and Reasoning}
+    \field{pages}{236:1065\bibrangedash 1117}
+    \field{title}{Hyperparameter {Tuning} for {Causal} {Inference} with {Double} {Machine} {Learning}: {A} {Simulation} {Study}}
+    \field{year}{2024}
+  \endentry
+
+  \entry{baker2022much}{article}{}
+    \name{author}{3}{}{%
+      {{hash=BAC}{%
+         family={Baker},
+         familyi={B\bibinitperiod},
+         given={Andrew\bibnamedelima C},
+         giveni={A\bibinitperiod\bibinitdelim C\bibinitperiod},
+      }}%
+      {{hash=LDF}{%
+         family={Larcker},
+         familyi={L\bibinitperiod},
+         given={David\bibnamedelima F},
+         giveni={D\bibinitperiod\bibinitdelim F\bibinitperiod},
+      }}%
+      {{hash=WCC}{%
+         family={Wang},
+         familyi={W\bibinitperiod},
+         given={Charles\bibnamedelima CY},
+         giveni={C\bibinitperiod\bibinitdelim C\bibinitperiod},
+      }}%
+    }
+    \list{publisher}{1}{%
+      {Elsevier}%
+    }
+    \strng{namehash}{BACLDFWCC1}
+    \strng{fullhash}{BACLDFWCC1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{labelyear}{2022}
+    \field{labeldatesource}{}
+    \field{sortinit}{B}
+    \field{sortinithash}{B}
+    \field{number}{2}
+    \field{pages}{370\bibrangedash 395}
+    \field{title}{How much should we trust staggered difference-in-differences estimates?}
+    \field{volume}{144}
+    \field{journaltitle}{Journal of Financial Economics}
+    \field{year}{2022}
+  \endentry
+
+  \entry{BN:DMLforIRF}{article}{}
+    \name{author}{2}{}{%
+      {{hash=BD}{%
+         family={Ballinari},
+         familyi={B\bibinitperiod},
+         given={Daniele},
+         giveni={D\bibinitperiod},
+      }}%
+      {{hash=WA}{%
+         family={Wehrli},
+         familyi={W\bibinitperiod},
+         given={Alexander},
+         giveni={A\bibinitperiod},
+      }}%
+    }
+    \strng{namehash}{BDWA1}
+    \strng{fullhash}{BDWA1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{labelyear}{2025}
+    \field{labeldatesource}{}
+    \field{sortinit}{B}
+    \field{sortinithash}{B}
+    \field{title}{Semiparametric inference for impulse response functions using double/debiased machine learning}
+    \field{journaltitle}{arXiv:2411.10009}
+    \field{year}{2025}
+  \endentry
+
+  \entry{bekker}{article}{}
+    \name{author}{1}{}{%
+      {{hash=BPA}{%
+         family={Bekker},
+         familyi={B\bibinitperiod},
+         given={Paul\bibnamedelima A.},
+         giveni={P\bibinitperiod\bibinitdelim A\bibinitperiod},
+      }}%
+    }
+    \strng{namehash}{BPA1}
+    \strng{fullhash}{BPA1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{labelyear}{1994}
+    \field{labeldatesource}{}
+    \field{sortinit}{B}
+    \field{sortinithash}{B}
+    \field{pages}{657\bibrangedash 681}
+    \field{title}{Alternative Approximations to the Distributions of Instrumental Variables Estimators}
+    \field{volume}{63}
+    \field{journaltitle}{Econometrica}
+    \field{year}{1994}
+  \endentry
+
+  \entry{Belloni2012}{article}{}
+    \name{author}{4}{}{%
+      {{hash=BA}{%
+         family={Belloni},
+         familyi={B\bibinitperiod},
+         given={Alexandre},
+         giveni={A\bibinitperiod},
+      }}%
+      {{hash=CD}{%
+         family={Chen},
+         familyi={C\bibinitperiod},
+         given={Daniel},
+         giveni={D\bibinitperiod},
+      }}%
+      {{hash=CV}{%
+         family={Chernozhukov},
+         familyi={C\bibinitperiod},
+         given={Victor},
+         giveni={V\bibinitperiod},
+      }}%
+      {{hash=HC}{%
+         family={Hansen},
+         familyi={H\bibinitperiod},
+         given={Christian},
+         giveni={C\bibinitperiod},
+      }}%
+    }
+    \keyw{Lasso, data-driven penalty, heteroscedasticity, imperfect model selection, Inference on a low-dimensional parameter after mod, instrumental variables, moderate deviations for self-normalized sums, non-Gaussian errors, post-Lasso}
+    \strng{namehash}{BA+1}
+    \strng{fullhash}{BACDCVHC1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{labelyear}{2012}
+    \field{labeldatesource}{}
+    \field{sortinit}{B}
+    \field{sortinithash}{B}
+    \field{abstract}{%
+    We develop results for the use of Lasso and post-Lasso methods to form first-stage predictions and estimate optimal instruments in linear instrumental variables (IV) models with many instruments, p. Our results apply even when p is much larger than the sample size, n. We show that the IV estimator based on using Lasso or post-Lasso in the first stage is root-n consistent and asymptotically normal when the first stage is approximately sparse, that is, when the conditional expectation of the endogenous variables given the instruments can be well-approximated by a relatively small set of variables whose identities may be unknown. We also show that the estimator is semiparametrically efficient when the structural error is homoscedastic. Notably, our results allow for imperfect model selection, and do not rely upon the unrealistic “beta-min” conditions that are widely used to establish validity of inference following model selection (see also Belloni, Chernozhukov, and Hansen (2011b)). In simulation
+  experiments, the Lasso-based IV estimator with a data-driven penalty performs well compared to recently advocated many-instrument robust procedures. In an empirical example dealing with the effect of judicial eminent domain decisions on economic outcomes, the Lasso-based IV estimator outperforms an intuitive benchmark.Optimal instruments are conditional expectations. In developing the IV results, we establish a series of new results for Lasso and post-Lasso estimators of nonparametric conditional expectation functions which are of independent theoretical and practical interest. We construct a modification of Lasso designed to deal with non-Gaussian, heteroscedastic disturbances that uses a data-weighted ℓ1-penalty function. By innovatively using moderate deviation theory for self-normalized sums, we provide convergence rates for the resulting Lasso and post-Lasso estimators that are as sharp as the corresponding rates in the homoscedastic Gaussian case under the condition that logp = o(n1/3). We also
+  provide a data-driven method for choosing the penalty level that must be specified in obtaining Lasso and post-Lasso estimates and establish its asymptotic validity under non-Gaussian, heteroscedastic disturbances.%
+    }
+    \verb{doi}
+    \verb 10.3982/ECTA9626
+    \endverb
+    \field{issn}{1468-0262}
+    \field{note}{Publisher: Blackwell Publishing Ltd}
+    \field{number}{6}
+    \field{pages}{2369\bibrangedash 2429}
+    \field{title}{Sparse {Models} and {Methods} for {Optimal} {Instruments} {With} an {Application} to {Eminent} {Domain}}
+    \verb{url}
+    \verb http://dx.doi.org/10.3982/ECTA9626
+    \endverb
+    \field{volume}{80}
+    \verb{file}
+    \verb Belloni et al. - 2012 - Sparse Models and Methods for Optimal Instrum
+    \verb ents .pdf:/Users/kahrens/Zotero/storage/I2NZWVCG/Belloni et al. - 201
+    \verb 2 - Sparse Models and Methods for Optimal Instruments .pdf:applicatio
+    \verb n/pdf;Eingereichte Version:/Users/kahrens/Zotero/storage/NGS7YKVT/Bel
+    \verb loni et al. - 2012 - Sparse Models and Methods for Optimal Instrument
+    \verb s .pdf:application/pdf
+    \endverb
+    \field{journaltitle}{Econometrica}
+    \field{year}{2012}
+  \endentry
+
+  \entry{belloni2017program}{article}{}
+    \name{author}{4}{}{%
+      {{hash=BA}{%
+         family={Belloni},
+         familyi={B\bibinitperiod},
+         given={Alexandre},
+         giveni={A\bibinitperiod},
+      }}%
+      {{hash=CV}{%
+         family={Chernozhukov},
+         familyi={C\bibinitperiod},
+         given={Victor},
+         giveni={V\bibinitperiod},
+      }}%
+      {{hash=FVI}{%
+         family={Fern{\'a}ndez-Val},
+         familyi={F\bibinithyphendelim V\bibinitperiod},
+         given={Iv{\'a}n},
+         giveni={I\bibinitperiod},
+      }}%
+      {{hash=HC}{%
+         family={Hansen},
+         familyi={H\bibinitperiod},
+         given={Christian},
+         giveni={C\bibinitperiod},
+      }}%
+    }
+    \list{publisher}{1}{%
+      {Wiley Online Library}%
+    }
+    \strng{namehash}{BA+1}
+    \strng{fullhash}{BACVFVIHC1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{labelyear}{2017}
+    \field{labeldatesource}{}
+    \field{sortinit}{B}
+    \field{sortinithash}{B}
+    \field{number}{1}
+    \field{pages}{233\bibrangedash 298}
+    \field{title}{Program evaluation and causal inference with high-dimensional data}
+    \field{volume}{85}
+    \field{journaltitle}{Econometrica}
+    \field{year}{2017}
+  \endentry
+
+  \entry{belloni2010lasso}{article}{}
+    \name{author}{3}{}{%
+      {{hash=BA}{%
+         family={Belloni},
+         familyi={B\bibinitperiod},
+         given={Alexandre},
+         giveni={A\bibinitperiod},
+      }}%
+      {{hash=CV}{%
+         family={Chernozhukov},
+         familyi={C\bibinitperiod},
+         given={Victor},
+         giveni={V\bibinitperiod},
+      }}%
+      {{hash=HC}{%
+         family={Hansen},
+         familyi={H\bibinitperiod},
+         given={Christian},
+         giveni={C\bibinitperiod},
+      }}%
+    }
+    \strng{namehash}{BACVHC1}
+    \strng{fullhash}{BACVHC1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{labelyear}{2010}
+    \field{labeldatesource}{}
+    \field{sortinit}{B}
+    \field{sortinithash}{B}
+    \field{title}{Lasso methods for gaussian instrumental variables models}
+    \field{journaltitle}{arXiv:1012.1297}
+    \field{year}{2010}
+  \endentry
+
+  \entry{BelloniChernozhukovHansen2011}{article}{}
+    \name{author}{3}{}{%
+      {{hash=BA}{%
+         family={Belloni},
+         familyi={B\bibinitperiod},
+         given={Alexandre},
+         giveni={A\bibinitperiod},
+      }}%
+      {{hash=CV}{%
+         family={Chernozhukov},
+         familyi={C\bibinitperiod},
+         given={Victor},
+         giveni={V\bibinitperiod},
+      }}%
+      {{hash=HC}{%
+         family={Hansen},
+         familyi={H\bibinitperiod},
+         given={Christian},
+         giveni={C\bibinitperiod},
+      }}%
+    }
+    \strng{namehash}{BACVHC1}
+    \strng{fullhash}{BACVHC1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{labelyear}{2014}
+    \field{labeldatesource}{}
+    \field{sortinit}{B}
+    \field{sortinithash}{B}
+    \field{number}{2}
+    \field{pages}{608\bibrangedash 650}
+    \field{title}{Inference on Treatment Effects After Selection Amongst High-Dimensional Controls}
+    \field{volume}{81}
+    \field{journaltitle}{Review of Economic Studies}
+    \field{year}{2014}
+  \endentry
+
+  \entry{Bia:SampleSelectDML}{article}{}
+    \name{author}{3}{}{%
+      {{hash=BM}{%
+         family={Bia},
+         familyi={B\bibinitperiod},
+         given={Michela},
+         giveni={M\bibinitperiod},
+      }}%
+      {{hash=HM}{%
+         family={Huber},
+         familyi={H\bibinitperiod},
+         given={Martin},
+         giveni={M\bibinitperiod},
+      }}%
+      {{hash=LL}{%
+         family={Laff{\'e}rs},
+         familyi={L\bibinitperiod},
+         given={Luk{\'a}{\v{s}}},
+         giveni={L\bibinitperiod},
+      }}%
+    }
+    \list{publisher}{1}{%
+      {ASA Website}%
+    }
+    \strng{namehash}{BMHMLL1}
+    \strng{fullhash}{BMHMLL1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{labelyear}{2024}
+    \field{labeldatesource}{}
+    \field{sortinit}{B}
+    \field{sortinithash}{B}
+    \verb{doi}
+    \verb 10.1080/07350015.2023.2271071
+    \endverb
+    \verb{eprint}
+    \verb https://doi.org/10.1080/07350015.2023.2271071
+    \endverb
+    \field{number}{3}
+    \field{pages}{958\bibrangedash 969}
+    \field{title}{Double Machine Learning for Sample Selection Models}
+    \verb{url}
+    \verb https://doi.org/10.1080/07350015.2023.2271071
+    \endverb
+    \field{volume}{42}
+    \field{journaltitle}{Journal of Business \& Economic Statistics}
+    \field{year}{2024}
+  \endentry
+
+  \entry{bickel:1982}{article}{}
+    \name{author}{1}{}{%
+      {{hash=BPJ}{%
+         family={Bickel},
+         familyi={B\bibinitperiod},
+         given={Peter\bibnamedelima J.},
+         giveni={P\bibinitperiod\bibinitdelim J\bibinitperiod},
+      }}%
+    }
+    \strng{namehash}{BPJ1}
+    \strng{fullhash}{BPJ1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{labelyear}{1982}
+    \field{labeldatesource}{}
+    \field{sortinit}{B}
+    \field{sortinithash}{B}
+    \field{pages}{647\bibrangedash 671}
+    \field{title}{On Adaptive Estimation}
+    \field{volume}{10}
+    \field{journaltitle}{Annals of Statistics}
+    \field{year}{1982}
+  \endentry
+
+  \entry{bickelritov1988}{article}{}
+    \name{author}{2}{}{%
+      {{hash=BPJ}{%
+         family={Bickel},
+         familyi={B\bibinitperiod},
+         given={Peter\bibnamedelima J.},
+         giveni={P\bibinitperiod\bibinitdelim J\bibinitperiod},
+      }}%
+      {{hash=RY}{%
+         family={Ritov},
+         familyi={R\bibinitperiod},
+         given={Ya’acov},
+         giveni={Y\bibinitperiod},
+      }}%
+    }
+    \strng{namehash}{BPJRY1}
+    \strng{fullhash}{BPJRY1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{labelyear}{1988}
+    \field{labeldatesource}{}
+    \field{sortinit}{B}
+    \field{sortinithash}{B}
+    \field{number}{3}
+    \field{pages}{381\bibrangedash 393}
+    \field{title}{Estimating Integrated Squared Density Derivatives: Sharp Best Order of Convergence Estimates}
+    \field{volume}{50}
+    \field{journaltitle}{Sankhya A}
+    \field{year}{1988}
+  \endentry
+
+  \entry{bickel2009simultaneous}{article}{}
+    \name{author}{3}{}{%
+      {{hash=BPJ}{%
+         family={Bickel},
+         familyi={B\bibinitperiod},
+         given={Peter\bibnamedelima J},
+         giveni={P\bibinitperiod\bibinitdelim J\bibinitperiod},
+      }}%
+      {{hash=RY}{%
+         family={Ritov},
+         familyi={R\bibinitperiod},
+         given={Ya’acov},
+         giveni={Y\bibinitperiod},
+      }}%
+      {{hash=TAB}{%
+         family={Tsybakov},
+         familyi={T\bibinitperiod},
+         given={Alexandre\bibnamedelima B},
+         giveni={A\bibinitperiod\bibinitdelim B\bibinitperiod},
+      }}%
+    }
+    \list{publisher}{1}{%
+      {Institute of Mathematical Statistics}%
+    }
+    \strng{namehash}{BPJRYTAB1}
+    \strng{fullhash}{BPJRYTAB1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{labelyear}{2009}
+    \field{labeldatesource}{}
+    \field{sortinit}{B}
+    \field{sortinithash}{B}
+    \field{number}{4}
+    \field{pages}{1705\bibrangedash 1732}
+    \field{title}{Simultaneous analysis of Lasso and Dantzig selector}
+    \field{volume}{37}
+    \field{journaltitle}{Annals of Statistics}
+    \field{year}{2009}
+  \endentry
+
+  \entry{blandhol2022tsls}{article}{}
+    \name{author}{4}{}{%
+      {{hash=BC}{%
+         family={Blandhol},
+         familyi={B\bibinitperiod},
+         given={Christine},
+         giveni={C\bibinitperiod},
+      }}%
+      {{hash=BJ}{%
+         family={Bonney},
+         familyi={B\bibinitperiod},
+         given={John},
+         giveni={J\bibinitperiod},
+      }}%
+      {{hash=MM}{%
+         family={Mogstad},
+         familyi={M\bibinitperiod},
+         given={Magne},
+         giveni={M\bibinitperiod},
+      }}%
+      {{hash=TA}{%
+         family={Torgovitsky},
+         familyi={T\bibinitperiod},
+         given={Alexander},
+         giveni={A\bibinitperiod},
+      }}%
+    }
+    \strng{namehash}{BC+1}
+    \strng{fullhash}{BCBJMMTA1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{labelyear}{2022}
+    \field{labeldatesource}{}
+    \field{sortinit}{B}
+    \field{sortinithash}{B}
+    \field{number}{2022-16}
+    \field{title}{When is {TSLS} Actually {LATE}?}
+    \field{journaltitle}{BFI Working Paper}
+    \field{year}{2022}
+  \endentry
+
+  \entry{BMBK:incremental}{article}{}
+    \name{author}{4}{}{%
+      {{hash=BM}{%
+         family={Bonvini},
+         familyi={B\bibinitperiod},
+         given={Matteo},
+         giveni={M\bibinitperiod},
+      }}%
+      {{hash=MA}{%
+         family={McClean},
+         familyi={M\bibinitperiod},
+         given={Alec},
+         giveni={A\bibinitperiod},
+      }}%
+      {{hash=BZ}{%
+         family={Branson},
+         familyi={B\bibinitperiod},
+         given={Zach},
+         giveni={Z\bibinitperiod},
+      }}%
+      {{hash=KEH}{%
+         family={Kennedy},
+         familyi={K\bibinitperiod},
+         given={Edward\bibnamedelima H.},
+         giveni={E\bibinitperiod\bibinitdelim H\bibinitperiod},
+      }}%
+    }
+    \strng{namehash}{BM+1}
+    \strng{fullhash}{BMMABZKEH1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{labelyear}{2021}
+    \field{labeldatesource}{}
+    \field{sortinit}{B}
+    \field{sortinithash}{B}
+    \field{title}{Incremental Causal Effects: An Introduction and Review}
+    \field{journaltitle}{arXiv:2110.10532}
+    \field{year}{2021}
+  \endentry
+
+  \entry{borusyak2024revisiting}{article}{}
+    \name{author}{3}{}{%
+      {{hash=BK}{%
+         family={Borusyak},
+         familyi={B\bibinitperiod},
+         given={Kirill},
+         giveni={K\bibinitperiod},
+      }}%
+      {{hash=JX}{%
+         family={Jaravel},
+         familyi={J\bibinitperiod},
+         given={Xavier},
+         giveni={X\bibinitperiod},
+      }}%
+      {{hash=SJ}{%
+         family={Spiess},
+         familyi={S\bibinitperiod},
+         given={Jann},
+         giveni={J\bibinitperiod},
+      }}%
+    }
+    \list{publisher}{1}{%
+      {Oxford University Press}%
+    }
+    \strng{namehash}{BKJXSJ1}
+    \strng{fullhash}{BKJXSJ1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{labelyear}{2024}
+    \field{labeldatesource}{}
+    \field{sortinit}{B}
+    \field{sortinithash}{B}
+    \field{number}{6}
+    \field{pages}{3253–3285}
+    \field{title}{Revisiting event study designs: Robust and efficient estimation}
+    \field{volume}{91}
+    \field{journaltitle}{Review of Economic Studies}
+    \field{year}{2024}
+  \endentry
+
+  \entry{SPwsparsity}{article}{}
+    \name{author}{4}{}{%
+      {{hash=BJ}{%
+         family={Bradic},
+         familyi={B\bibinitperiod},
+         given={Jelena},
+         giveni={J\bibinitperiod},
+      }}%
+      {{hash=CV}{%
+         family={Chernozhukov},
+         familyi={C\bibinitperiod},
+         given={Victor},
+         giveni={V\bibinitperiod},
+      }}%
+      {{hash=NWK}{%
+         family={Newey},
+         familyi={N\bibinitperiod},
+         given={Whitney\bibnamedelima K.},
+         giveni={W\bibinitperiod\bibinitdelim K\bibinitperiod},
+      }}%
+      {{hash=ZY}{%
+         family={Zhu},
+         familyi={Z\bibinitperiod},
+         given={Yinchu},
+         giveni={Y\bibinitperiod},
+      }}%
+    }
+    \strng{namehash}{BJ+1}
+    \strng{fullhash}{BJCVNWKZY1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{labelyear}{2022}
+    \field{labeldatesource}{}
+    \field{sortinit}{B}
+    \field{sortinithash}{B}
+    \field{title}{Minimax Semiparametric Learning With Approximate Sparsity}
+    \field{journaltitle}{arXiv:1912.12213}
+    \field{year}{2022}
+  \endentry
+
+  \entry{Breiman1996a}{article}{}
+    \name{author}{1}{}{%
+      {{hash=BL}{%
+         family={Breiman},
+         familyi={B\bibinitperiod},
+         given={Leo},
+         giveni={L\bibinitperiod},
+      }}%
+    }
+    \list{language}{1}{%
+      {en}%
+    }
+    \strng{namehash}{BL1}
+    \strng{fullhash}{BL1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{labelyear}{1996}
+    \field{labeldatesource}{}
+    \field{sortinit}{B}
+    \field{sortinithash}{B}
+    \field{abstract}{%
+    Stacking regressionsis a method for forming linear combinations of different predictors to give improved prediction accuracy. The idea is to use cross-validation data and least squares under non-negativity constraints to determinethe coefficientsin the combination. Its effectivenessis demonstratedin stackingregressiontrees of different sizes and in a simulation stacking linear subset and ridge regressions. Reasons why this method works are explored. The idea of stackingoriginatedwithWolpert(1992).%
+    }
+    \verb{doi}
+    \verb 10.1007/BF00117832
+    \endverb
+    \field{issn}{0885-6125, 1573-0565}
+    \field{number}{1}
+    \field{pages}{49\bibrangedash 64}
+    \field{title}{Stacked regressions}
+    \verb{url}
+    \verb http://link.springer.com/10.1007/BF00117832
+    \endverb
+    \field{volume}{24}
+    \verb{file}
+    \verb Breiman - 1996 - Stacked regressions.pdf:/Users/kahrens/Zotero/storag
+    \verb e/DYBB3DME/Breiman - 1996 - Stacked regressions.pdf:application/pdf
+    \endverb
+    \field{journaltitle}{Machine Learning}
+    \field{month}{07}
+    \field{year}{1996}
+    \field{urlday}{04}
+    \field{urlmonth}{12}
+    \field{urlyear}{2021}
+  \endentry
+
+  \entry{callaway:santanna}{article}{}
+    \name{author}{2}{}{%
+      {{hash=CB}{%
+         family={Callaway},
+         familyi={C\bibinitperiod},
+         given={Brantly},
+         giveni={B\bibinitperiod},
+      }}%
+      {{hash=SPHC}{%
+         family={Sant'Anna},
+         familyi={S\bibinitperiod},
+         given={Pedro H.\bibnamedelima C.},
+         giveni={P\bibinitperiod\bibinitdelim H\bibinitperiod\bibinitdelim C\bibinitperiod},
+      }}%
+    }
+    \strng{namehash}{CBSPHC1}
+    \strng{fullhash}{CBSPHC1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{labelyear}{2021}
+    \field{labeldatesource}{}
+    \field{sortinit}{C}
+    \field{sortinithash}{C}
+    \field{issue}{2}
+    \field{pages}{200\bibrangedash 230}
+    \field{title}{Difference-in-differences with multiple time periods}
+    \field{volume}{225}
+    \field{journaltitle}{Journal of Econometrics}
+    \field{year}{2021}
+  \endentry
+
+  \entry{cattaneo:trees}{article}{}
+    \name{author}{3}{}{%
+      {{hash=CMD}{%
+         family={Cattaneo},
+         familyi={C\bibinitperiod},
+         given={Matias\bibnamedelima D.},
+         giveni={M\bibinitperiod\bibinitdelim D\bibinitperiod},
+      }}%
+      {{hash=KJM}{%
+         family={Klusowski},
+         familyi={K\bibinitperiod},
+         given={Jason\bibnamedelima M.},
+         giveni={J\bibinitperiod\bibinitdelim M\bibinitperiod},
+      }}%
+      {{hash=YRR}{%
+         family={Yu},
+         familyi={Y\bibinitperiod},
+         given={Ruiqi\bibnamedelima Rae},
+         giveni={R\bibinitperiod\bibinitdelim R\bibinitperiod},
+      }}%
+    }
+    \strng{namehash}{CMDKJMYRR1}
+    \strng{fullhash}{CMDKJMYRR1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{labelyear}{2025}
+    \field{labeldatesource}{}
+    \field{sortinit}{C}
+    \field{sortinithash}{C}
+    \field{title}{The Honest Truth About Causal Trees: Accuracy Limits for Heterogeneous Treatment Effect Estimation}
+    \field{journaltitle}{arXiv:2509.11381}
+    \field{year}{2025}
+  \endentry
+
+  \entry{de2020two}{article}{}
+    \name{author}{2}{}{%
+      {{hash=dC}{%
+         family={{de Chaisemartin}},
+         familyi={d\bibinitperiod},
+         given={Cl{\'e}ment},
+         giveni={C\bibinitperiod},
+      }}%
+      {{hash=dX}{%
+         family={d’Haultfoeuille},
+         familyi={d\bibinitperiod},
+         given={Xavier},
+         giveni={X\bibinitperiod},
+      }}%
+    }
+    \list{publisher}{1}{%
+      {{American Economic Association 2014 Broadway, Suite 305, Nashville, TN 37203}}%
+    }
+    \strng{namehash}{dCdX1}
+    \strng{fullhash}{dCdX1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{labelyear}{2020}
+    \field{labeldatesource}{}
+    \field{sortinit}{C}
+    \field{sortinithash}{C}
+    \field{number}{9}
+    \field{pages}{2964\bibrangedash 2996}
+    \field{title}{Two-way fixed effects estimators with heterogeneous treatment effects}
+    \field{volume}{110}
+    \field{journaltitle}{American Economic Review}
+    \field{year}{2020}
+  \endentry
+
+  \entry{Chaisemartin:review}{article}{}
+    \name{author}{2}{}{%
+      {{hash=dC}{%
+         family={{de Chaisemartin}},
+         familyi={d\bibinitperiod},
+         given={Cl{\'e}ment},
+         giveni={C\bibinitperiod},
+      }}%
+      {{hash=dX}{%
+         family={d’Haultfoeuille},
+         familyi={d\bibinitperiod},
+         given={Xavier},
+         giveni={X\bibinitperiod},
+      }}%
+    }
+    \strng{namehash}{dCdX1}
+    \strng{fullhash}{dCdX1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{labelyear}{2023}
+    \field{labeldatesource}{}
+    \field{sortinit}{C}
+    \field{sortinithash}{C}
+    \verb{doi}
+    \verb 10.1093/ectj/utac017
+    \endverb
+    \verb{eprint}
+    \verb https://academic.oup.com/ectj/advance-article-pdf/doi/10.1093/ectj/ut
+    \verb ac017/45512378/utac017.pdf
+    \endverb
+    \field{number}{3}
+    \field{pages}{C1\bibrangedash C30}
+    \field{title}{Two-way fixed effects and differences-in-differences with heterogeneous treatment effects: a survey}
+    \verb{url}
+    \verb https://doi.org/10.1093/ectj/utac017
+    \endverb
+    \field{volume}{26}
+    \field{journaltitle}{Econometrics Journal}
+    \field{year}{2023}
+  \endentry
+
+  \entry{chang2020double}{article}{}
+    \name{author}{1}{}{%
+      {{hash=CNC}{%
+         family={Chang},
+         familyi={C\bibinitperiod},
+         given={Neng-Chieh},
+         giveni={N\bibinithyphendelim C\bibinitperiod},
+      }}%
+    }
+    \list{publisher}{1}{%
+      {Oxford University Press}%
+    }
+    \strng{namehash}{CNC1}
+    \strng{fullhash}{CNC1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{labelyear}{2020}
+    \field{labeldatesource}{}
+    \field{sortinit}{C}
+    \field{sortinithash}{C}
+    \field{number}{2}
+    \field{pages}{177\bibrangedash 191}
+    \field{title}{Double/debiased machine learning for difference-in-differences models}
+    \field{volume}{23}
+    \field{journaltitle}{Econometrics Journal}
+    \field{year}{2020}
+  \endentry
+
+  \entry{NeweyEtAl-JIVE}{article}{}
+    \name{author}{5}{}{%
+      {{hash=CJC}{%
+         family={Chao},
+         familyi={C\bibinitperiod},
+         given={John\bibnamedelima C.},
+         giveni={J\bibinitperiod\bibinitdelim C\bibinitperiod},
+      }}%
+      {{hash=SNR}{%
+         family={Swanson},
+         familyi={S\bibinitperiod},
+         given={Norman\bibnamedelima R.},
+         giveni={N\bibinitperiod\bibinitdelim R\bibinitperiod},
+      }}%
+      {{hash=HJA}{%
+         family={Hausman},
+         familyi={H\bibinitperiod},
+         given={Jerry\bibnamedelima A.},
+         giveni={J\bibinitperiod\bibinitdelim A\bibinitperiod},
+      }}%
+      {{hash=NWK}{%
+         family={Newey},
+         familyi={N\bibinitperiod},
+         given={Whitney\bibnamedelima K.},
+         giveni={W\bibinitperiod\bibinitdelim K\bibinitperiod},
+      }}%
+      {{hash=WT}{%
+         family={Woutersen},
+         familyi={W\bibinitperiod},
+         given={Tiemen},
+         giveni={T\bibinitperiod},
+      }}%
+    }
+    \strng{namehash}{CJC+1}
+    \strng{fullhash}{CJCSNRHJANWKWT1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{labelyear}{2012}
+    \field{labeldatesource}{}
+    \field{sortinit}{C}
+    \field{sortinithash}{C}
+    \field{number}{1}
+    \field{pages}{42\bibrangedash 86}
+    \field{title}{Asymptotic Distribution of JIVE in a Heteroskedastic IV Regression with Many Instruments}
+    \field{volume}{28}
+    \field{journaltitle}{Econometric Theory}
+    \field{year}{2012}
+    \warn{\item Invalid format of field 'month'}
+  \endentry
+
+  \entry{xgboost}{inproceedings}{}
+    \name{author}{2}{}{%
+      {{hash=CT}{%
+         family={Chen},
+         familyi={C\bibinitperiod},
+         given={Tianqi},
+         giveni={T\bibinitperiod},
+      }}%
+      {{hash=GC}{%
+         family={Guestrin},
+         familyi={G\bibinitperiod},
+         given={Carlos},
+         giveni={C\bibinitperiod},
+      }}%
+    }
+    \list{publisher}{1}{%
+      {ACM}%
+    }
+    \keyw{large-scale machine learning}
+    \strng{namehash}{CTGC1}
+    \strng{fullhash}{CTGC1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{labelyear}{2016}
+    \field{labeldatesource}{}
+    \field{sortinit}{C}
+    \field{sortinithash}{C}
+    \field{booktitle}{Proceedings of the 22nd ACM SIGKDD International Conference on Knowledge Discovery and Data Mining}
+    \verb{doi}
+    \verb 10.1145/2939672.2939785
+    \endverb
+    \field{isbn}{978-1-4503-4232-2}
+    \field{pages}{785\bibrangedash 794}
+    \field{series}{KDD '16}
+    \field{title}{{XGBoost}: A Scalable Tree Boosting System}
+    \list{location}{1}{%
+      {San Francisco, USA}%
+    }
+    \field{year}{2016}
+    \warn{\item Can't use 'location' + 'address'}
+  \endentry
+
+  \entry{chen:handbook76}{incollection}{}
+    \name{author}{1}{}{%
+      {{hash=CX}{%
+         family={Chen},
+         familyi={C\bibinitperiod},
+         given={Xiaohong},
+         giveni={X\bibinitperiod},
+      }}%
+    }
+    \name{editor}{2}{}{%
+      {{hash=HJJ}{%
+         family={Heckman},
+         familyi={H\bibinitperiod},
+         given={James\bibnamedelima J.},
+         giveni={J\bibinitperiod\bibinitdelim J\bibinitperiod},
+      }}%
+      {{hash=LEE}{%
+         family={Leamer},
+         familyi={L\bibinitperiod},
+         given={Edward\bibnamedelima E.},
+         giveni={E\bibinitperiod\bibinitdelim E\bibinitperiod},
+      }}%
+    }
+    \list{publisher}{1}{%
+      {Elsevier}%
+    }
+    \strng{namehash}{CX1}
+    \strng{fullhash}{CX1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{labelyear}{2007}
+    \field{labeldatesource}{}
+    \field{sortinit}{C}
+    \field{sortinithash}{C}
+    \field{booktitle}{Handbook of Econometrics}
+    \field{chapter}{76}
+    \verb{doi}
+    \verb https://doi.org/10.1016/S1573-4412(07)06076-X
+    \endverb
+    \field{issn}{1573-4412}
+    \field{pages}{5549\bibrangedash 5632}
+    \field{title}{Large Sample Sieve Estimation of Semi-Nonparametric Models}
+    \field{volume}{6}
+    \field{year}{2007}
+  \endentry
+
+  \entry{chernozhukov2018}{article}{}
+    \name{author}{7}{}{%
+      {{hash=CV}{%
+         family={Chernozhukov},
+         familyi={C\bibinitperiod},
+         given={Victor},
+         giveni={V\bibinitperiod},
+      }}%
+      {{hash=CD}{%
+         family={Chetverikov},
+         familyi={C\bibinitperiod},
+         given={Denis},
+         giveni={D\bibinitperiod},
+      }}%
+      {{hash=DM}{%
+         family={Demirer},
+         familyi={D\bibinitperiod},
+         given={Mert},
+         giveni={M\bibinitperiod},
+      }}%
+      {{hash=DE}{%
+         family={Duflo},
+         familyi={D\bibinitperiod},
+         given={Esther},
+         giveni={E\bibinitperiod},
+      }}%
+      {{hash=HC}{%
+         family={Hansen},
+         familyi={H\bibinitperiod},
+         given={Christian},
+         giveni={C\bibinitperiod},
+      }}%
+      {{hash=NW}{%
+         family={Newey},
+         familyi={N\bibinitperiod},
+         given={Whitney},
+         giveni={W\bibinitperiod},
+      }}%
+      {{hash=RJ}{%
+         family={Robins},
+         familyi={R\bibinitperiod},
+         given={James},
+         giveni={J\bibinitperiod},
+      }}%
+    }
+    \strng{namehash}{CV+1}
+    \strng{fullhash}{CVCDDMDEHCNWRJ1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{labelyear}{2018}
+    \field{labeldatesource}{}
+    \field{sortinit}{C}
+    \field{sortinithash}{C}
+    \field{abstract}{%
+    Summary We revisit the classic semi-parametric problem of inference on a low-dimensional parameter θ0 in the presence of high-dimensional nuisance parameters η0. We depart from the classical setting by allowing for η0 to be so high-dimensional that the traditional assumptions (e.g. Donsker properties) that limit complexity of the parameter space for this object break down. To estimate η0, we consider the use of statistical or machine learning (ML) methods, which are particularly well suited to estimation in modern, very high-dimensional cases. ML methods perform well by employing regularization to reduce variance and trading off regularization bias with overfitting in practice. However, both regularization bias and overfitting in estimating η0 cause a heavy bias in estimators of θ0 that are obtained by naively plugging ML estimators of η0 into estimating equations for θ0. This bias results in the naive estimator failing to be consistent, where N is the sample size. We show that the impact of
+  regularization bias and overfitting on estimation of the parameter of interest θ0 can be removed by using two simple, yet critical, ingredients: (1) using Neyman-orthogonal moments/scores that have reduced sensitivity with respect to nuisance parameters to estimate θ0; (2) making use of cross-fitting, which provides an efficient form of data-splitting. We call the resulting set of methods double or debiased ML (DML). We verify that DML delivers point estimators that concentrate in an -neighbourhood of the true parameter values and are approximately unbiased and normally distributed, which allows construction of valid confidence statements. The generic statistical theory of DML is elementary and simultaneously relies on only weak theoretical requirements, which will admit the use of a broad array of modern ML methods for estimating the nuisance parameters, such as random forests, lasso, ridge, deep neural nets, boosted trees, and various hybrids and ensembles of these methods. We illustrate the general
+  theory by applying it to provide theoretical properties of the following: DML applied to learn the main regression parameter in a partially linear regression model; DML applied to learn the coefficient on an endogenous variable in a partially linear instrumental variables model; DML applied to learn the average treatment effect and the average treatment effect on the treated under unconfoundedness; DML applied to learn the local average treatment effect in an instrumental variables setting. In addition to these theoretical applications, we also illustrate the use of DML in three empirical examples.%
+    }
+    \verb{doi}
+    \verb 10.1111/ectj.12097
+    \endverb
+    \field{note}{tex.ids= Chernozhukov2018a publisher: John Wiley \& Sons, Ltd (10.1111)}
+    \field{number}{1}
+    \field{pages}{C1\bibrangedash C68}
+    \field{title}{Double/debiased machine learning for treatment and structural parameters}
+    \verb{url}
+    \verb https://onlinelibrary.wiley.com/doi/abs/10.1111/ectj.12097
+    \endverb
+    \field{volume}{21}
+    \verb{file}
+    \verb Chernozhukov et al. - 2018 - Doubledebiased machine learning for trea
+    \verb tment and structural parameters.pdf:/Users/kahrens/Zotero/storage/WQ6
+    \verb WAY6J/Chernozhukov et al. - 2018 - Doubledebiased machine learning fo
+    \verb r treatment and structural parameters.pdf:application/pdf;Chernozhuko
+    \verb v et al. - 2018 - Doubledebiased machine learning for treatment and.p
+    \verb df:/Users/kahrens/Zotero/storage/WWETQQAZ/Chernozhukov et al. - 2018
+    \verb - Doubledebiased machine learning for treatment and.pdf:application/p
+    \verb df;Volltext:/Users/kahrens/Zotero/storage/4CBFCLUU/Chernozhukov et al
+    \verb . - 2018 - Doubledebiased machine learning for treatment and.pdf:appl
+    \verb ication/pdf
+    \endverb
+    \field{journaltitle}{Econometrics Journal}
+    \field{annotation}{%
+    doi: 10.1111/ectj.12097%
+    }
+    \field{year}{2018}
+  \endentry
+
+  \entry{longstory}{article}{}
+    \name{author}{5}{}{%
+      {{hash=CV}{%
+         family={Chernozhukov},
+         familyi={C\bibinitperiod},
+         given={Victor},
+         giveni={V\bibinitperiod},
+      }}%
+      {{hash=CC}{%
+         family={Cinelli},
+         familyi={C\bibinitperiod},
+         given={Carlos},
+         giveni={C\bibinitperiod},
+      }}%
+      {{hash=NW}{%
+         family={Newey},
+         familyi={N\bibinitperiod},
+         given={Whitney},
+         giveni={W\bibinitperiod},
+      }}%
+      {{hash=SA}{%
+         family={Sharma},
+         familyi={S\bibinitperiod},
+         given={Amit},
+         giveni={A\bibinitperiod},
+      }}%
+      {{hash=SV}{%
+         family={Syrgkanis},
+         familyi={S\bibinitperiod},
+         given={Vasilis},
+         giveni={V\bibinitperiod},
+      }}%
+    }
+    \strng{namehash}{CV+1}
+    \strng{fullhash}{CVCCNWSASV1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{labelyear}{2024}
+    \field{labeldatesource}{}
+    \field{sortinit}{C}
+    \field{sortinithash}{C}
+    \field{title}{Long Story Short: Omitted Variable Bias in Causal Machine Learning}
+    \field{journaltitle}{arXiv:2112.13398}
+    \field{year}{2024}
+  \endentry
+
+  \entry{chernozhukov2022locally}{article}{}
+    \name{author}{5}{}{%
+      {{hash=CV}{%
+         family={Chernozhukov},
+         familyi={C\bibinitperiod},
+         given={Victor},
+         giveni={V\bibinitperiod},
+      }}%
+      {{hash=EJC}{%
+         family={Escanciano},
+         familyi={E\bibinitperiod},
+         given={Juan\bibnamedelima Carlos},
+         giveni={J\bibinitperiod\bibinitdelim C\bibinitperiod},
+      }}%
+      {{hash=IH}{%
+         family={Ichimura},
+         familyi={I\bibinitperiod},
+         given={Hidehiko},
+         giveni={H\bibinitperiod},
+      }}%
+      {{hash=NWK}{%
+         family={Newey},
+         familyi={N\bibinitperiod},
+         given={Whitney\bibnamedelima K},
+         giveni={W\bibinitperiod\bibinitdelim K\bibinitperiod},
+      }}%
+      {{hash=RJM}{%
+         family={Robins},
+         familyi={R\bibinitperiod},
+         given={James\bibnamedelima M},
+         giveni={J\bibinitperiod\bibinitdelim M\bibinitperiod},
+      }}%
+    }
+    \list{publisher}{1}{%
+      {Wiley Online Library}%
+    }
+    \strng{namehash}{CV+1}
+    \strng{fullhash}{CVEJCIHNWKRJM1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{labelyear}{2022}
+    \field{labeldatesource}{}
+    \field{sortinit}{C}
+    \field{sortinithash}{C}
+    \field{number}{4}
+    \field{pages}{1501\bibrangedash 1535}
+    \field{title}{Locally robust semiparametric estimation}
+    \field{volume}{90}
+    \field{journaltitle}{Econometrica}
+    \field{year}{2022}
+  \endentry
+
+  \entry{chernozhukov2015}{article}{}
+    \name{author}{3}{}{%
+      {{hash=CV}{%
+         family={Chernozhukov},
+         familyi={C\bibinitperiod},
+         given={Victor},
+         giveni={V\bibinitperiod},
+      }}%
+      {{hash=HC}{%
+         family={Hansen},
+         familyi={H\bibinitperiod},
+         given={Christian},
+         giveni={C\bibinitperiod},
+      }}%
+      {{hash=SM}{%
+         family={Spindler},
+         familyi={S\bibinitperiod},
+         given={Martin},
+         giveni={M\bibinitperiod},
+      }}%
+    }
+    \strng{namehash}{CVHCSM1}
+    \strng{fullhash}{CVHCSM1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{labelyear}{2015}
+    \field{labeldatesource}{}
+    \field{sortinit}{C}
+    \field{sortinithash}{C}
+    \field{abstract}{%
+    We present an expository, general analysis of valid post-selection or post-regularization inference about a low-dimensional target parameter in the presence of a very high-dimensional nuisance parameter that is estimated using selection or regularization methods. Our analysis provides a set of high-level conditions under which inference for the low-dimensional parameter based on testing or point estimation methods will be regular despite selection or regularization biases occurring in the estimation of the high-dimensional nuisance parameter. A key element is the use of so-called immunized or orthogonal estimating equations that are locally insensitive to small mistakes in the estimation of the high-dimensional nuisance parameter. As an illustration, we analyze affine-quadratic models and specialize these results to a linear instrumental variables model with many regressors and many instruments. We conclude with a review of other developments in post-selection inference and note that many can be viewed
+  as...%
+    }
+    \verb{doi}
+    \verb 10.1146/annurev-economics-012315-015826
+    \endverb
+    \field{issn}{1941-1383}
+    \field{number}{1}
+    \field{title}{Valid {Post}-{Selection} and {Post}-{Regularization} {Inference}: {An} {Elementary}, {General} {Approach}}
+    \field{volume}{7}
+    \field{journaltitle}{Annual Review of Economics}
+    \field{year}{2015}
+  \endentry
+
+  \entry{chernozhukov2021automatic}{article}{}
+    \name{author}{4}{}{%
+      {{hash=CV}{%
+         family={Chernozhukov},
+         familyi={C\bibinitperiod},
+         given={Victor},
+         giveni={V\bibinitperiod},
+      }}%
+      {{hash=NWK}{%
+         family={Newey},
+         familyi={N\bibinitperiod},
+         given={Whitney\bibnamedelima K},
+         giveni={W\bibinitperiod\bibinitdelim K\bibinitperiod},
+      }}%
+      {{hash=QMV}{%
+         family={Quintas-Martinez},
+         familyi={Q\bibinithyphendelim M\bibinitperiod},
+         given={Victor},
+         giveni={V\bibinitperiod},
+      }}%
+      {{hash=SV}{%
+         family={Syrgkanis},
+         familyi={S\bibinitperiod},
+         given={Vasilis},
+         giveni={V\bibinitperiod},
+      }}%
+    }
+    \strng{namehash}{CV+1}
+    \strng{fullhash}{CVNWKQMVSV1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{labelyear}{2021}
+    \field{labeldatesource}{}
+    \field{sortinit}{C}
+    \field{sortinithash}{C}
+    \field{title}{Automatic debiased machine learning via neural nets for generalized linear regression}
+    \field{journaltitle}{arXiv:2104.14737}
+    \field{year}{2021}
+  \endentry
+
+  \entry{chernozhukov2022automaticECMA}{article}{}
+    \name{author}{3}{}{%
+      {{hash=CV}{%
+         family={Chernozhukov},
+         familyi={C\bibinitperiod},
+         given={Victor},
+         giveni={V\bibinitperiod},
+      }}%
+      {{hash=NWK}{%
+         family={Newey},
+         familyi={N\bibinitperiod},
+         given={Whitney\bibnamedelima K},
+         giveni={W\bibinitperiod\bibinitdelim K\bibinitperiod},
+      }}%
+      {{hash=SR}{%
+         family={Singh},
+         familyi={S\bibinitperiod},
+         given={Rahul},
+         giveni={R\bibinitperiod},
+      }}%
+    }
+    \list{publisher}{1}{%
+      {Wiley Online Library}%
+    }
+    \strng{namehash}{CVNWKSR1}
+    \strng{fullhash}{CVNWKSR1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{labelyear}{2022}
+    \field{extradate}{1}
+    \field{labeldatesource}{}
+    \field{sortinit}{C}
+    \field{sortinithash}{C}
+    \field{number}{3}
+    \field{pages}{967\bibrangedash 1027}
+    \field{title}{Automatic debiased machine learning of causal and structural effects}
+    \field{volume}{90}
+    \field{journaltitle}{Econometrica}
+    \field{year}{2022}
+  \endentry
+
+  \entry{CNS:globalandlocal}{article}{}
+    \name{author}{3}{}{%
+      {{hash=CV}{%
+         family={Chernozhukov},
+         familyi={C\bibinitperiod},
+         given={Victor},
+         giveni={V\bibinitperiod},
+      }}%
+      {{hash=NWK}{%
+         family={Newey},
+         familyi={N\bibinitperiod},
+         given={Whitney\bibnamedelima K},
+         giveni={W\bibinitperiod\bibinitdelim K\bibinitperiod},
+      }}%
+      {{hash=SR}{%
+         family={Singh},
+         familyi={S\bibinitperiod},
+         given={Rahul},
+         giveni={R\bibinitperiod},
+      }}%
+    }
+    \strng{namehash}{CVNWKSR1}
+    \strng{fullhash}{CVNWKSR1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{labelyear}{2022}
+    \field{extradate}{2}
+    \field{labeldatesource}{}
+    \field{sortinit}{C}
+    \field{sortinithash}{C}
+    \field{number}{3}
+    \field{pages}{576\bibrangedash 601}
+    \field{title}{Debiased machine learning of global and local parameters using regularized Riesz representers}
+    \field{volume}{25}
+    \field{journaltitle}{Econometrics Journal}
+    \field{month}{04}
+    \field{year}{2022}
+  \endentry
+
+  \entry{CVFL:hdrandomforests}{article}{}
+    \name{author}{4}{}{%
+      {{hash=CCM}{%
+         family={Chi},
+         familyi={C\bibinitperiod},
+         given={Chien-Ming},
+         giveni={C\bibinithyphendelim M\bibinitperiod},
+      }}%
+      {{hash=VP}{%
+         family={Vossler},
+         familyi={V\bibinitperiod},
+         given={Patrick},
+         giveni={P\bibinitperiod},
+      }}%
+      {{hash=FY}{%
+         family={Fan},
+         familyi={F\bibinitperiod},
+         given={Yingying},
+         giveni={Y\bibinitperiod},
+      }}%
+      {{hash=LJ}{%
+         family={Lv},
+         familyi={L\bibinitperiod},
+         given={Jinchi},
+         giveni={J\bibinitperiod},
+      }}%
+    }
+    \strng{namehash}{CCM+1}
+    \strng{fullhash}{CCMVPFYLJ1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{labelyear}{2022}
+    \field{labeldatesource}{}
+    \field{sortinit}{C}
+    \field{sortinithash}{C}
+    \field{number}{6}
+    \field{pages}{3415\bibrangedash 3438}
+    \field{title}{{Asymptotic properties of high-dimensional random forests}}
+    \field{volume}{50}
+    \field{journaltitle}{Annals of Statistics}
+    \field{year}{2022}
+  \endentry
+
+  \entry{chiang2022multiway}{article}{}
+    \name{author}{4}{}{%
+      {{hash=CHD}{%
+         family={Chiang},
+         familyi={C\bibinitperiod},
+         given={Harold\bibnamedelima D},
+         giveni={H\bibinitperiod\bibinitdelim D\bibinitperiod},
+      }}%
+      {{hash=KK}{%
+         family={Kato},
+         familyi={K\bibinitperiod},
+         given={Kengo},
+         giveni={K\bibinitperiod},
+      }}%
+      {{hash=MY}{%
+         family={Ma},
+         familyi={M\bibinitperiod},
+         given={Yukun},
+         giveni={Y\bibinitperiod},
+      }}%
+      {{hash=SY}{%
+         family={Sasaki},
+         familyi={S\bibinitperiod},
+         given={Yuya},
+         giveni={Y\bibinitperiod},
+      }}%
+    }
+    \list{publisher}{1}{%
+      {Taylor \& Francis}%
+    }
+    \strng{namehash}{CHD+1}
+    \strng{fullhash}{CHDKKMYSY1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{labelyear}{2022}
+    \field{labeldatesource}{}
+    \field{sortinit}{C}
+    \field{sortinithash}{C}
+    \field{number}{3}
+    \field{pages}{1046\bibrangedash 1056}
+    \field{title}{Multiway cluster robust double/debiased machine learning}
+    \field{volume}{40}
+    \field{journaltitle}{Journal of Business \& Economic Statistics}
+    \field{year}{2022}
+  \endentry
+
+  \entry{chiang2025double}{article}{}
+    \name{author}{4}{}{%
+      {{hash=CHD}{%
+         family={Chiang},
+         familyi={C\bibinitperiod},
+         given={Harold\bibnamedelima D},
+         giveni={H\bibinitperiod\bibinitdelim D\bibinitperiod},
+      }}%
+      {{hash=MY}{%
+         family={Ma},
+         familyi={M\bibinitperiod},
+         given={Yukun},
+         giveni={Y\bibinitperiod},
+      }}%
+      {{hash=RJB}{%
+         family={Rodrigue},
+         familyi={R\bibinitperiod},
+         given={Joel\bibnamedelima B},
+         giveni={J\bibinitperiod\bibinitdelim B\bibinitperiod},
+      }}%
+      {{hash=SY}{%
+         family={Sasaki},
+         familyi={S\bibinitperiod},
+         given={Yuya},
+         giveni={Y\bibinitperiod},
+      }}%
+    }
+    \list{publisher}{1}{%
+      {Cambridge University Press}%
+    }
+    \strng{namehash}{CHD+1}
+    \strng{fullhash}{CHDMYRJBSY1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{labelyear}{2026}
+    \field{labeldatesource}{}
+    \field{sortinit}{C}
+    \field{sortinithash}{C}
+    \field{pages}{forthcoming}
+    \field{title}{Double/Debiased Machine Learning for Dyadic Data}
+    \field{journaltitle}{Econometric Theory}
+    \field{year}{2026}
+  \endentry
+
+  \entry{chyn2024examiner}{article}{}
+    \name{author}{3}{}{%
+      {{hash=CE}{%
+         family={Chyn},
+         familyi={C\bibinitperiod},
+         given={Eric},
+         giveni={E\bibinitperiod},
+      }}%
+      {{hash=FB}{%
+         family={Frandsen},
+         familyi={F\bibinitperiod},
+         given={Brigham},
+         giveni={B\bibinitperiod},
+      }}%
+      {{hash=LEC}{%
+         family={Leslie},
+         familyi={L\bibinitperiod},
+         given={Emily\bibnamedelima C},
+         giveni={E\bibinitperiod\bibinitdelim C\bibinitperiod},
+      }}%
+    }
+    \strng{namehash}{CEFBLEC1}
+    \strng{fullhash}{CEFBLEC1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{labelyear}{2024}
+    \field{labeldatesource}{}
+    \field{sortinit}{C}
+    \field{sortinithash}{C}
+    \field{title}{Examiner and Judge Designs in Economics: A Practitioner's Guide}
+    \field{volume}{forthcoming}
+    \field{journaltitle}{Journal of Economic Literature}
+    \field{year}{2024}
+  \endentry
+
+  \entry{clarkeDoubleMachineLearning2024}{misc}{}
+    \name{author}{2}{}{%
+      {{hash=CPS}{%
+         family={Clarke},
+         familyi={C\bibinitperiod},
+         given={Paul\bibnamedelima S.},
+         giveni={P\bibinitperiod\bibinitdelim S\bibinitperiod},
+      }}%
+      {{hash=PA}{%
+         family={Polselli},
+         familyi={P\bibinitperiod},
+         given={Annalivia},
+         giveni={A\bibinitperiod},
+      }}%
+    }
+    \list{publisher}{1}{%
+      {arXiv}%
+    }
+    \keyw{Computer Science - Machine Learning,Economics - Econometrics,Statistics - Machine Learning}
+    \strng{namehash}{CPSPA1}
+    \strng{fullhash}{CPSPA1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{labelyear}{2024}
+    \field{labeldatesource}{}
+    \field{sortinit}{C}
+    \field{sortinithash}{C}
+    \field{abstract}{%
+    Recent advances in causal inference have seen the development of methods which make use of the predictive power of machine learning algorithms. In this paper, we develop novel double machine learning (DML) procedures for panel data in which these algorithms are used to approximate high-dimensional and nonlinear nuisance functions of the covariates. Our new procedures are extensions of the well-known correlated random effects, within-group and first-difference estimators from linear to nonlinear panel models, specifically, Robinson (1988)'s partially linear regression model with fixed effects and unspecified nonlinear confounding. Our simulation study assesses the performance of these procedures using different machine learning algorithms. We use our procedures to re-estimate the impact of minimum wage on voting behaviour in the UK. From our results, we recommend the use of first-differencing because it imposes the fewest constraints on the distribution of the fixed effects, and an ensemble learning
+  strategy to ensure optimum estimator accuracy.%
+    }
+    \verb{doi}
+    \verb 10.48550/arXiv.2312.08174
+    \endverb
+    \verb{eprint}
+    \verb 2312.08174
+    \endverb
+    \field{number}{arXiv:2312.08174}
+    \field{title}{Double {{Machine Learning}} for {{Static Panel Models}} with {{Fixed Effects}}}
+    \field{langid}{english}
+    \verb{file}
+    \verb /Users/aahr1/Zotero/storage/UPJZXL9A/Clarke and Polselli - 2024 - Dou
+    \verb ble Machine Learning for Static Panel Models with Fixed Effects.pdf
+    \endverb
+    \field{eprinttype}{arXiv}
+    \field{eprintclass}{econ}
+    \field{month}{12}
+    \field{year}{2024}
+    \field{urlday}{07}
+    \field{urlmonth}{09}
+    \field{urlyear}{2025}
+  \endentry
+
+  \entry{DL:DMLnp}{article}{}
+    \name{author}{2}{}{%
+      {{hash=CK}{%
+         family={Colangelo},
+         familyi={C\bibinitperiod},
+         given={Kyle},
+         giveni={K\bibinitperiod},
+      }}%
+      {{hash=LYY}{%
+         family={Lee},
+         familyi={L\bibinitperiod},
+         given={Ying-Ying},
+         giveni={Y\bibinithyphendelim Y\bibinitperiod},
+      }}%
+    }
+    \strng{namehash}{CKLYY1}
+    \strng{fullhash}{CKLYY1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{labelyear}{2023}
+    \field{labeldatesource}{}
+    \field{sortinit}{C}
+    \field{sortinithash}{C}
+    \field{title}{Double debiased machine learning nonparametric inference with continuous treatments}
+    \field{journaltitle}{arXiv:2004.03036}
+    \field{year}{2023}
+  \endentry
+
+  \entry{deaner2021proxy}{article}{}
+    \name{author}{1}{}{%
+      {{hash=DB}{%
+         family={Deaner},
+         familyi={D\bibinitperiod},
+         given={Ben},
+         giveni={B\bibinitperiod},
+      }}%
+    }
+    \strng{namehash}{DB1}
+    \strng{fullhash}{DB1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{labelyear}{2023}
+    \field{labeldatesource}{}
+    \field{sortinit}{D}
+    \field{sortinithash}{D}
+    \field{title}{Many Proxy Controls}
+    \field{journaltitle}{arXiv:2110.03973}
+    \field{year}{2023}
+  \endentry
+
+  \entry{dell2024deep}{article}{}
+    \name{author}{1}{}{%
+      {{hash=DM}{%
+         family={Dell},
+         familyi={D\bibinitperiod},
+         given={Melissa},
+         giveni={M\bibinitperiod},
+      }}%
+    }
+    \strng{namehash}{DM1}
+    \strng{fullhash}{DM1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{labelyear}{2024}
+    \field{labeldatesource}{}
+    \field{sortinit}{D}
+    \field{sortinithash}{D}
+    \field{title}{Deep Learning for Economists}
+    \field{volume}{forthcoming}
+    \field{journaltitle}{Journal of Economic Literature}
+    \field{year}{2024}
+  \endentry
+
+  \entry{diaz2020machine}{article}{}
+    \name{author}{1}{}{%
+      {{hash=DI}{%
+         family={D{\'\i}az},
+         familyi={D\bibinitperiod},
+         given={Iv{\'a}n},
+         giveni={I\bibinitperiod},
+      }}%
+    }
+    \list{publisher}{1}{%
+      {Oxford University Press}%
+    }
+    \strng{namehash}{DI1}
+    \strng{fullhash}{DI1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{labelyear}{2020}
+    \field{labeldatesource}{}
+    \field{sortinit}{D}
+    \field{sortinithash}{D}
+    \field{number}{2}
+    \field{pages}{353\bibrangedash 358}
+    \field{title}{Machine learning in the estimation of causal effects: targeted minimum loss-based estimation and double/debiased machine learning}
+    \field{volume}{21}
+    \field{journaltitle}{Biostatistics}
+    \field{year}{2020}
+  \endentry
+
+  \entry{dobkin2018economic}{article}{}
+    \name{author}{4}{}{%
+      {{hash=DC}{%
+         family={Dobkin},
+         familyi={D\bibinitperiod},
+         given={Carlos},
+         giveni={C\bibinitperiod},
+      }}%
+      {{hash=FA}{%
+         family={Finkelstein},
+         familyi={F\bibinitperiod},
+         given={Amy},
+         giveni={A\bibinitperiod},
+      }}%
+      {{hash=KR}{%
+         family={Kluender},
+         familyi={K\bibinitperiod},
+         given={Raymond},
+         giveni={R\bibinitperiod},
+      }}%
+      {{hash=NMJ}{%
+         family={Notowidigdo},
+         familyi={N\bibinitperiod},
+         given={Matthew\bibnamedelima J},
+         giveni={M\bibinitperiod\bibinitdelim J\bibinitperiod},
+      }}%
+    }
+    \strng{namehash}{DC+1}
+    \strng{fullhash}{DCFAKRNMJ1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{labelyear}{2018}
+    \field{labeldatesource}{}
+    \field{sortinit}{D}
+    \field{sortinithash}{D}
+    \field{number}{2}
+    \field{pages}{308\bibrangedash 352}
+    \field{title}{The economic consequences of hospital admissions}
+    \field{volume}{108}
+    \field{journaltitle}{American Economic Review}
+    \field{year}{2018}
+  \endentry
+
+  \entry{dube2020}{article}{}
+    \name{author}{4}{}{%
+      {{hash=DA}{%
+         family={Dube},
+         familyi={D\bibinitperiod},
+         given={Arindrajit},
+         giveni={A\bibinitperiod},
+      }}%
+      {{hash=JJ}{%
+         family={Jacobs},
+         familyi={J\bibinitperiod},
+         given={Jeff},
+         giveni={J\bibinitperiod},
+      }}%
+      {{hash=NS}{%
+         family={Naidu},
+         familyi={N\bibinitperiod},
+         given={Suresh},
+         giveni={S\bibinitperiod},
+      }}%
+      {{hash=SS}{%
+         family={Suri},
+         familyi={S\bibinitperiod},
+         given={Siddharth},
+         giveni={S\bibinitperiod},
+      }}%
+    }
+    \list{language}{1}{%
+      {en}%
+    }
+    \strng{namehash}{DA+1}
+    \strng{fullhash}{DAJJNSSS1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{labelyear}{2020}
+    \field{labeldatesource}{}
+    \field{sortinit}{D}
+    \field{sortinithash}{D}
+    \field{abstract}{%
+    Despite the seemingly low switching and search costs of on-demand labor markets like Amazon Mechanical Turk, we find substantial monopsony power, as measured by the elasticity of labor supply facing the requester (employer). We isolate plausibly exogenous variation in rewards using a double machine learning estimator applied to a large dataset of scraped MTurk tasks. We also reanalyze data from five MTurk experiments that randomized payments to obtain corresponding experimental estimates. Both approaches yield uniformly low labor supply elasticities, around 0.1, with little heterogeneity. Our results suggest monopsony might also be present even in putatively “thick” labor markets. (JEL C44, J22, J23, J42)%
+    }
+    \verb{doi}
+    \verb 10.1257/aeri.20180150
+    \endverb
+    \field{issn}{2640-205X, 2640-2068}
+    \field{number}{1}
+    \field{pages}{33\bibrangedash 46}
+    \field{title}{Monopsony in {Online} {Labor} {Markets}}
+    \verb{url}
+    \verb https://pubs.aeaweb.org/doi/10.1257/aeri.20180150
+    \endverb
+    \field{volume}{2}
+    \verb{file}
+    \verb Dube et al. - 2020 - Monopsony in Online Labor Markets.pdf:/Users/kah
+    \verb rens/Zotero/storage/8H2UHPWM/Dube et al. - 2020 - Monopsony in Online
+    \verb  Labor Markets.pdf:application/pdf
+    \endverb
+    \field{journaltitle}{American Economic Review: Insights}
+    \field{month}{03}
+    \field{year}{2020}
+    \field{urlday}{09}
+    \field{urlmonth}{04}
+    \field{urlyear}{2024}
+  \endentry
+
+  \entry{dustmann2017}{article}{}
+    \name{author}{3}{}{%
+      {{hash=DC}{%
+         family={Dustmann},
+         familyi={D\bibinitperiod},
+         given={Christian},
+         giveni={C\bibinitperiod},
+      }}%
+      {{hash=FF}{%
+         family={Fasani},
+         familyi={F\bibinitperiod},
+         given={Francesco},
+         giveni={F\bibinitperiod},
+      }}%
+      {{hash=SB}{%
+         family={Speciale},
+         familyi={S\bibinitperiod},
+         given={Biagio},
+         giveni={B\bibinitperiod},
+      }}%
+    }
+    \strng{namehash}{DCFFSB1}
+    \strng{fullhash}{DCFFSB1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{labelyear}{2017}
+    \field{labeldatesource}{}
+    \field{sortinit}{D}
+    \field{sortinithash}{D}
+    \field{abstract}{%
+    We analyze the effect of immigrants’ legal status on their consumption behavior using unique survey data that samples both documented and undocumented immigrants. To address the problem of sorting into legal status, we propose two alternative identification strategies as exogenous source of variation for current legal status: First, transitory income shocks in the home country, measured as rainfall shocks at the time of emigration. Second, amnesty quotas that grant legal residence status to undocumented immigrants. Both sources of variation create a strong first stage, and—although very different in nature—lead to similar estimates of the effects of illegal status on consumption, with undocumented immigrants consuming about 40\% less than documented immigrants, conditional on background characteristics. Roughly one quarter of this decrease is explained by undocumented immigrants having lower incomes than documented immigrants. Our findings imply that legalization programs may have a potentially
+  important effect on immigrants’ consumption behavior, with consequences for both the source and host countries. (JEL classification: F22, D12, K42).%
+    }
+    \verb{doi}
+    \verb 10.1093/jeea/jvw017
+    \endverb
+    \field{issn}{1542-4766}
+    \field{number}{3}
+    \field{pages}{654\bibrangedash 691}
+    \field{title}{Illegal {Migration} and {Consumption} {Behavior} of {Immigrant} {Households}}
+    \verb{url}
+    \verb https://doi.org/10.1093/jeea/jvw017
+    \endverb
+    \field{volume}{15}
+    \verb{file}
+    \verb Full Text PDF:/Users/kahrens/Zotero/storage/Q88KPBQZ/Dustmann et al.
+    \verb - 2017 - Illegal Migration and Consumption Behavior of Immigrant Hous
+    \verb eholds.pdf:application/pdf;Snapshot:/Users/kahrens/Zotero/storage/D6Z
+    \verb CNZCK/jvw017.html:text/html
+    \endverb
+    \field{journaltitle}{Journal of the European Economic Association}
+    \field{month}{07}
+    \field{year}{2017}
+    \field{urlday}{31}
+    \field{urlmonth}{07}
+    \field{urlyear}{2025}
+  \endentry
+
+  \entry{escanciano:LRgenerated}{article}{}
+    \name{author}{2}{}{%
+      {{hash=EJC}{%
+         family={Escanciano},
+         familyi={E\bibinitperiod},
+         given={Juan\bibnamedelima Carlos},
+         giveni={J\bibinitperiod\bibinitdelim C\bibinitperiod},
+      }}%
+      {{hash=PIT}{%
+         family={Pérez-Izquierdo},
+         familyi={P\bibinithyphendelim I\bibinitperiod},
+         given={Telmo},
+         giveni={T\bibinitperiod},
+      }}%
+    }
+    \strng{namehash}{EJCPIT1}
+    \strng{fullhash}{EJCPIT1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{labelyear}{2023}
+    \field{labeldatesource}{}
+    \field{sortinit}{E}
+    \field{sortinithash}{E}
+    \field{title}{Automatic Locally Robust Estimation with Generated Regressors}
+    \field{journaltitle}{arXiv:2301.10643}
+    \field{year}{2023}
+  \endentry
+
+  \entry{fan2012variance}{article}{}
+    \name{author}{3}{}{%
+      {{hash=FJ}{%
+         family={Fan},
+         familyi={F\bibinitperiod},
+         given={Jianqing},
+         giveni={J\bibinitperiod},
+      }}%
+      {{hash=GS}{%
+         family={Guo},
+         familyi={G\bibinitperiod},
+         given={Shaojun},
+         giveni={S\bibinitperiod},
+      }}%
+      {{hash=HN}{%
+         family={Hao},
+         familyi={H\bibinitperiod},
+         given={Ning},
+         giveni={N\bibinitperiod},
+      }}%
+    }
+    \list{publisher}{1}{%
+      {Oxford University Press}%
+    }
+    \strng{namehash}{FJGSHN1}
+    \strng{fullhash}{FJGSHN1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{labelyear}{2012}
+    \field{labeldatesource}{}
+    \field{sortinit}{F}
+    \field{sortinithash}{F}
+    \field{number}{1}
+    \field{pages}{37\bibrangedash 65}
+    \field{title}{Variance estimation using refitted cross-validation in ultrahigh dimensional regression}
+    \field{volume}{74}
+    \field{journaltitle}{Journal of the Royal Statistical Society Series B: Statistical Methodology}
+    \field{year}{2012}
+  \endentry
+
+  \entry{FLM:het}{article}{}
+    \name{author}{3}{}{%
+      {{hash=FMH}{%
+         family={Farrell},
+         familyi={F\bibinitperiod},
+         given={Max\bibnamedelima H.},
+         giveni={M\bibinitperiod\bibinitdelim H\bibinitperiod},
+      }}%
+      {{hash=LT}{%
+         family={Liang},
+         familyi={L\bibinitperiod},
+         given={Tengyuan},
+         giveni={T\bibinitperiod},
+      }}%
+      {{hash=MS}{%
+         family={Misra},
+         familyi={M\bibinitperiod},
+         given={Sanjog},
+         giveni={S\bibinitperiod},
+      }}%
+    }
+    \strng{namehash}{FMHLTMS1}
+    \strng{fullhash}{FMHLTMS1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{labelyear}{2021}
+    \field{extradate}{1}
+    \field{labeldatesource}{}
+    \field{sortinit}{F}
+    \field{sortinithash}{F}
+    \field{title}{Deep Learning for Individual Heterogeneity: An Automatic Inference Framework}
+    \field{journaltitle}{arXiv:2010.14694}
+    \field{year}{2021}
+  \endentry
+
+  \entry{farrell2021}{article}{}
+    \name{author}{3}{}{%
+      {{hash=FMH}{%
+         family={Farrell},
+         familyi={F\bibinitperiod},
+         given={Max\bibnamedelima H.},
+         giveni={M\bibinitperiod\bibinitdelim H\bibinitperiod},
+      }}%
+      {{hash=LT}{%
+         family={Liang},
+         familyi={L\bibinitperiod},
+         given={Tengyuan},
+         giveni={T\bibinitperiod},
+      }}%
+      {{hash=MS}{%
+         family={Misra},
+         familyi={M\bibinitperiod},
+         given={Sanjog},
+         giveni={S\bibinitperiod},
+      }}%
+    }
+    \strng{namehash}{FMHLTMS1}
+    \strng{fullhash}{FMHLTMS1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{labelyear}{2021}
+    \field{extradate}{2}
+    \field{labeldatesource}{}
+    \field{sortinit}{F}
+    \field{sortinithash}{F}
+    \field{number}{1}
+    \field{pages}{181\bibrangedash 213}
+    \field{title}{Deep Neural Networks for Estimation and Inference}
+    \verb{url}
+    \verb https://onlinelibrary.wiley.com/doi/abs/10.3982/ECTA16901
+    \endverb
+    \field{volume}{89}
+    \field{journaltitle}{Econometrica}
+    \field{year}{2021}
+  \endentry
+
+  \entry{FS:orthogonallearning}{article}{}
+    \name{author}{2}{}{%
+      {{hash=FDJ}{%
+         family={Foster},
+         familyi={F\bibinitperiod},
+         given={Dylan\bibnamedelima J.},
+         giveni={D\bibinitperiod\bibinitdelim J\bibinitperiod},
+      }}%
+      {{hash=SV}{%
+         family={Syrgkanis},
+         familyi={S\bibinitperiod},
+         given={Vasilis},
+         giveni={V\bibinitperiod},
+      }}%
+    }
+    \strng{namehash}{FDJSV1}
+    \strng{fullhash}{FDJSV1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{labelyear}{2023}
+    \field{labeldatesource}{}
+    \field{sortinit}{F}
+    \field{sortinithash}{F}
+    \field{number}{3}
+    \field{pages}{879\bibrangedash 908}
+    \field{title}{Orthogonal statistical learning}
+    \field{volume}{51}
+    \field{journaltitle}{Annals of Statistics}
+    \field{year}{2023}
+  \endentry
+
+  \entry{glmnet}{article}{}
+    \name{author}{3}{}{%
+      {{hash=FJ}{%
+         family={Friedman},
+         familyi={F\bibinitperiod},
+         given={Jerome},
+         giveni={J\bibinitperiod},
+      }}%
+      {{hash=HT}{%
+         family={Hastie},
+         familyi={H\bibinitperiod},
+         given={Trevor},
+         giveni={T\bibinitperiod},
+      }}%
+      {{hash=TR}{%
+         family={Tibshirani},
+         familyi={T\bibinitperiod},
+         given={Robert},
+         giveni={R\bibinitperiod},
+      }}%
+    }
+    \strng{namehash}{FJHTTR1}
+    \strng{fullhash}{FJHTTR1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{labelyear}{2010}
+    \field{labeldatesource}{}
+    \field{sortinit}{F}
+    \field{sortinithash}{F}
+    \field{number}{1}
+    \field{pages}{1\bibrangedash 22}
+    \field{title}{Regularization Paths for Generalized Linear Models via Coordinate Descent}
+    \verb{url}
+    \verb http://www.jstatsoft.org/v33/i01/
+    \endverb
+    \field{volume}{33}
+    \field{journaltitle}{Journal of Statistical Software}
+    \field{year}{2010}
+  \endentry
+
+  \entry{VdG}{article}{}
+    \name{author}{4}{}{%
+      {{hash=vS}{%
+         family={{van de Geer}},
+         familyi={v\bibinitperiod},
+         given={Sara},
+         giveni={S\bibinitperiod},
+      }}%
+      {{hash=BP}{%
+         family={B{\"u}hlmann},
+         familyi={B\bibinitperiod},
+         given={Peter},
+         giveni={P\bibinitperiod},
+      }}%
+      {{hash=RY}{%
+         family={Ritov},
+         familyi={R\bibinitperiod},
+         given={Ya'acov},
+         giveni={Y\bibinitperiod},
+      }}%
+      {{hash=DR}{%
+         family={Dezeure},
+         familyi={D\bibinitperiod},
+         given={Ruben},
+         giveni={R\bibinitperiod},
+      }}%
+    }
+    \list{publisher}{1}{%
+      {Institute of Mathematical Statistics}%
+    }
+    \strng{namehash}{vS+1}
+    \strng{fullhash}{vSBPRYDR1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{labelyear}{2014}
+    \field{labeldatesource}{}
+    \field{sortinit}{G}
+    \field{sortinithash}{G}
+    \field{number}{3}
+    \field{pages}{1166\bibrangedash 1202}
+    \field{title}{On asymptotically optimal confidence regions and tests for high-dimensional models}
+    \field{volume}{42}
+    \field{journaltitle}{Annals of Statistics}
+    \field{year}{2014}
+  \endentry
+
+  \entry{gentzkow2019b}{article}{}
+    \name{author}{3}{}{%
+      {{hash=GM}{%
+         family={Gentzkow},
+         familyi={G\bibinitperiod},
+         given={Matthew},
+         giveni={M\bibinitperiod},
+      }}%
+      {{hash=KB}{%
+         family={Kelly},
+         familyi={K\bibinitperiod},
+         given={Bryan},
+         giveni={B\bibinitperiod},
+      }}%
+      {{hash=TM}{%
+         family={Taddy},
+         familyi={T\bibinitperiod},
+         given={Matt},
+         giveni={M\bibinitperiod},
+      }}%
+    }
+    \list{language}{1}{%
+      {en}%
+    }
+    \keyw{Cluster Analysis, Economic Anthropology, Economic Sociology; Economic Anthropology; Language; Social and Economic Stratification, Entertainment; Media, Factor Models, Large Data Sets: Modeling and Analysis, Entertainment, Language, Large Data Sets: Modeling and Analysis, Media, Economic Sociology, Multiple or Simultaneous Equation Models: Classification Methods, Multiple or Simultaneous Equation Models: Classification Methods; Cluster Analysis; Principal Components; Factor Models, Principal Components, Social and Economic Stratification}
+    \strng{namehash}{GMKBTM1}
+    \strng{fullhash}{GMKBTM1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{labelyear}{2019}
+    \field{labeldatesource}{}
+    \field{sortinit}{G}
+    \field{sortinithash}{G}
+    \field{abstract}{%
+    An ever-increasing share of human interaction, communication, and culture is recorded as digital text. We provide an introduction to the use of text as an input to economic research. We discuss the features that make text different from other forms of data, offer a practical overview of relevant statistical methods, and survey a variety of applications.%
+    }
+    \verb{doi}
+    \verb 10.1257/jel.20181020
+    \endverb
+    \field{issn}{0022-0515}
+    \field{number}{3}
+    \field{pages}{535\bibrangedash 574}
+    \field{title}{Text as {Data}}
+    \verb{url}
+    \verb https://www.aeaweb.org/articles?id=10.1257/jel.20181020
+    \endverb
+    \field{volume}{57}
+    \verb{file}
+    \verb Full Text PDF:/Users/kahrens/Zotero/storage/S7B6NLUJ/Gentzkow et al.
+    \verb - 2019 - Text as Data.pdf:application/pdf
+    \endverb
+    \field{journaltitle}{Journal of Economic Literature}
+    \field{month}{09}
+    \field{year}{2019}
+    \field{urlday}{25}
+    \field{urlmonth}{08}
+    \field{urlyear}{2025}
+  \endentry
+
+  \entry{giannone2021economic}{article}{}
+    \name{author}{3}{}{%
+      {{hash=GD}{%
+         family={Giannone},
+         familyi={G\bibinitperiod},
+         given={Domenico},
+         giveni={D\bibinitperiod},
+      }}%
+      {{hash=LM}{%
+         family={Lenza},
+         familyi={L\bibinitperiod},
+         given={Michele},
+         giveni={M\bibinitperiod},
+      }}%
+      {{hash=PGE}{%
+         family={Primiceri},
+         familyi={P\bibinitperiod},
+         given={Giorgio\bibnamedelima E},
+         giveni={G\bibinitperiod\bibinitdelim E\bibinitperiod},
+      }}%
+    }
+    \strng{namehash}{GDLMPGE1}
+    \strng{fullhash}{GDLMPGE1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{labelyear}{2021}
+    \field{labeldatesource}{}
+    \field{sortinit}{G}
+    \field{sortinithash}{G}
+    \field{number}{5}
+    \field{pages}{2409\bibrangedash 2437}
+    \field{title}{Economic predictions with big data: {The} illusion of sparsity}
+    \field{volume}{89}
+    \verb{file}
+    \verb Giannone et al_2021_Economic predictions with big data.pdf:/Users/kah
+    \verb rens/Zotero/storage/HUZ3F8NA/Giannone et al_2021_Economic predictions
+    \verb  with big data.pdf:application/pdf
+    \endverb
+    \field{journaltitle}{Econometrica}
+    \field{year}{2021}
+  \endentry
+
+  \entry{gilchrist2016something}{article}{}
+    \name{author}{2}{}{%
+      {{hash=GDS}{%
+         family={Gilchrist},
+         familyi={G\bibinitperiod},
+         given={Duncan\bibnamedelima Sheppard},
+         giveni={D\bibinitperiod\bibinitdelim S\bibinitperiod},
+      }}%
+      {{hash=SEG}{%
+         family={Sands},
+         familyi={S\bibinitperiod},
+         given={Emily\bibnamedelima Glassberg},
+         giveni={E\bibinitperiod\bibinitdelim G\bibinitperiod},
+      }}%
+    }
+    \list{publisher}{1}{%
+      {University of Chicago Press Chicago, IL}%
+    }
+    \strng{namehash}{GDSSEG1}
+    \strng{fullhash}{GDSSEG1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{labelyear}{2016}
+    \field{labeldatesource}{}
+    \field{sortinit}{G}
+    \field{sortinithash}{G}
+    \field{number}{5}
+    \field{pages}{1339\bibrangedash 1382}
+    \field{title}{Something to talk about: Social spillovers in movie consumption}
+    \field{volume}{124}
+    \field{journaltitle}{Journal of Political Economy}
+    \field{year}{2016}
+  \endentry
+
+  \entry{goldsmith-pinkham2022}{article}{}
+    \name{author}{3}{}{%
+      {{hash=GPP}{%
+         family={Goldsmith-Pinkham},
+         familyi={G\bibinithyphendelim P\bibinitperiod},
+         given={Paul},
+         giveni={P\bibinitperiod},
+      }}%
+      {{hash=HP}{%
+         family={Hull},
+         familyi={H\bibinitperiod},
+         given={Peter},
+         giveni={P\bibinitperiod},
+      }}%
+      {{hash=KM}{%
+         family={Koles{\'a}r},
+         familyi={K\bibinitperiod},
+         given={Michal},
+         giveni={M\bibinitperiod},
+      }}%
+    }
+    \list{publisher}{1}{%
+      {American Economic Association 2014 Broadway, Nashville}%
+    }
+    \strng{namehash}{GPPHPKM1}
+    \strng{fullhash}{GPPHPKM1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{labelyear}{2024}
+    \field{labeldatesource}{}
+    \field{sortinit}{G}
+    \field{sortinithash}{G}
+    \field{number}{12}
+    \field{pages}{4015\bibrangedash 4051}
+    \field{title}{Contamination bias in linear regressions}
+    \field{volume}{114}
+    \field{journaltitle}{American Economic Review}
+    \field{year}{2024}
+  \endentry
+
+  \entry{goodman2021difference}{article}{}
+    \name{author}{1}{}{%
+      {{hash=GBA}{%
+         family={Goodman-Bacon},
+         familyi={G\bibinithyphendelim B\bibinitperiod},
+         given={Andrew},
+         giveni={A\bibinitperiod},
+      }}%
+    }
+    \list{publisher}{1}{%
+      {Elsevier}%
+    }
+    \strng{namehash}{GBA1}
+    \strng{fullhash}{GBA1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{labelyear}{2021}
+    \field{labeldatesource}{}
+    \field{sortinit}{G}
+    \field{sortinithash}{G}
+    \field{number}{2}
+    \field{pages}{254\bibrangedash 277}
+    \field{title}{Difference-in-differences with variation in treatment timing}
+    \field{volume}{225}
+    \field{journaltitle}{Journal of Econometrics}
+    \field{year}{2021}
+  \endentry
+
+  \entry{HHZ:DMLcontDID}{article}{}
+    \name{author}{3}{}{%
+      {{hash=HMFC}{%
+         family={Haddad},
+         familyi={H\bibinitperiod},
+         given={Michel F.\bibnamedelima C.},
+         giveni={M\bibinitperiod\bibinitdelim F\bibinitperiod\bibinitdelim C\bibinitperiod},
+      }}%
+      {{hash=HM}{%
+         family={Huber},
+         familyi={H\bibinitperiod},
+         given={Martin},
+         giveni={M\bibinitperiod},
+      }}%
+      {{hash=ZLZ}{%
+         family={Zhang},
+         familyi={Z\bibinitperiod},
+         given={Lucas\bibnamedelima Z.},
+         giveni={L\bibinitperiod\bibinitdelim Z\bibinitperiod},
+      }}%
+    }
+    \strng{namehash}{HMFCHMZLZ1}
+    \strng{fullhash}{HMFCHMZLZ1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{labelyear}{2024}
+    \field{labeldatesource}{}
+    \field{sortinit}{H}
+    \field{sortinithash}{H}
+    \field{title}{Difference-in-Differences with Time-varying Continuous Treatments using Double/Debiased Machine Learning}
+    \field{journaltitle}{arXiv:2410.21105}
+    \field{year}{2024}
+  \endentry
+
+  \entry{hahn-pp}{article}{}
+    \name{author}{1}{}{%
+      {{hash=HJ}{%
+         family={Hahn},
+         familyi={H\bibinitperiod},
+         given={Jinyong},
+         giveni={J\bibinitperiod},
+      }}%
+    }
+    \list{publisher}{1}{%
+      {JSTOR}%
+    }
+    \strng{namehash}{HJ1}
+    \strng{fullhash}{HJ1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{labelyear}{1998}
+    \field{labeldatesource}{}
+    \field{sortinit}{H}
+    \field{sortinithash}{H}
+    \field{pages}{315\bibrangedash 331}
+    \field{title}{On the role of the propensity score in efficient semiparametric estimation of average treatment effects}
+    \field{journaltitle}{Econometrica}
+    \field{year}{1998}
+  \endentry
+
+  \entry{hansen:kobzur}{article}{}
+    \name{author}{2}{}{%
+      {{hash=HC}{%
+         family={Hansen},
+         familyi={H\bibinitperiod},
+         given={Christian},
+         giveni={C\bibinitperiod},
+      }}%
+      {{hash=KD}{%
+         family={Kozbur},
+         familyi={K\bibinitperiod},
+         given={Damian},
+         giveni={D\bibinitperiod},
+      }}%
+    }
+    \strng{namehash}{HCKD1}
+    \strng{fullhash}{HCKD1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{labelyear}{2014}
+    \field{labeldatesource}{}
+    \field{sortinit}{H}
+    \field{sortinithash}{H}
+    \field{number}{2}
+    \field{pages}{290\bibrangedash 308}
+    \field{title}{Instrumental variables estimation with many weak instruments using regularized JIVE}
+    \field{volume}{182}
+    \field{journaltitle}{Journal of Econometrics}
+    \field{year}{2014}
+  \endentry
+
+  \entry{hasminskii1978}{inproceedings}{}
+    \name{author}{2}{}{%
+      {{hash=HRZ}{%
+         family={Hasminskii},
+         familyi={H\bibinitperiod},
+         given={Rafail\bibnamedelima Z.},
+         giveni={R\bibinitperiod\bibinitdelim Z\bibinitperiod},
+      }}%
+      {{hash=IIA}{%
+         family={Ibragimov},
+         familyi={I\bibinitperiod},
+         given={Ildar\bibnamedelima A.},
+         giveni={I\bibinitperiod\bibinitdelim A\bibinitperiod},
+      }}%
+    }
+    \strng{namehash}{HRZIIA1}
+    \strng{fullhash}{HRZIIA1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{labelyear}{1978}
+    \field{labeldatesource}{}
+    \field{sortinit}{H}
+    \field{sortinithash}{H}
+    \field{booktitle}{Proceedings 2nd Prague Symposium on Asymptotic Statistics}
+    \field{pages}{41\bibrangedash 51}
+    \field{title}{On the nonparametric estimation of functionals}
+    \list{location}{1}{%
+      {North-Holland}%
+    }
+    \field{year}{1978}
+  \endentry
+
+  \entry{Hastie2009}{book}{}
+    \name{author}{3}{}{%
+      {{hash=HT}{%
+         family={Hastie},
+         familyi={H\bibinitperiod},
+         given={Trevor},
+         giveni={T\bibinitperiod},
+      }}%
+      {{hash=TR}{%
+         family={Tibshirani},
+         familyi={T\bibinitperiod},
+         given={Robert},
+         giveni={R\bibinitperiod},
+      }}%
+      {{hash=FJ}{%
+         family={Friedman},
+         familyi={F\bibinitperiod},
+         given={Jerome},
+         giveni={J\bibinitperiod},
+      }}%
+    }
+    \list{publisher}{1}{%
+      {Springer-Verlag}%
+    }
+    \strng{namehash}{HTTRFJ1}
+    \strng{fullhash}{HTTRFJ1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{labelyear}{2009}
+    \field{labeldatesource}{}
+    \field{sortinit}{H}
+    \field{sortinithash}{H}
+    \field{edition}{2}
+    \field{title}{The {Elements} of {Statistical} {Learning}}
+    \list{location}{1}{%
+      {New York}%
+    }
+    \verb{file}
+    \verb Hastie et al. - 2009 - The Elements of Statistical Learning.pdf:/User
+    \verb s/kahrens/Zotero/storage/L8DVYSS2/Hastie et al. - 2009 - The Elements
+    \verb  of Statistical Learning.pdf:application/pdf
+    \endverb
+    \field{year}{2009}
+  \endentry
+
+  \entry{heckman2007econometric}{incollection}{}
+    \name{author}{2}{}{%
+      {{hash=HJJ}{%
+         family={Heckman},
+         familyi={H\bibinitperiod},
+         given={James\bibnamedelima J},
+         giveni={J\bibinitperiod\bibinitdelim J\bibinitperiod},
+      }}%
+      {{hash=VEJ}{%
+         family={Vytlacil},
+         familyi={V\bibinitperiod},
+         given={Edward\bibnamedelima J},
+         giveni={E\bibinitperiod\bibinitdelim J\bibinitperiod},
+      }}%
+    }
+    \name{editor}{2}{}{%
+      {{hash=HJJ}{%
+         family={Heckman},
+         familyi={H\bibinitperiod},
+         given={James\bibnamedelima J},
+         giveni={J\bibinitperiod\bibinitdelim J\bibinitperiod},
+      }}%
+      {{hash=LE}{%
+         family={Leamer},
+         familyi={L\bibinitperiod},
+         given={E},
+         giveni={E},
+      }}%
+    }
+    \list{publisher}{1}{%
+      {Elsevier}%
+    }
+    \strng{namehash}{HJJVEJ1}
+    \strng{fullhash}{HJJVEJ1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{labelyear}{2007}
+    \field{labeldatesource}{}
+    \field{sortinit}{H}
+    \field{sortinithash}{H}
+    \field{booktitle}{Handbook of Econometrics}
+    \field{chapter}{70}
+    \field{pages}{4779\bibrangedash 4874}
+    \field{title}{Econometric evaluation of social programs, part {I}: Causal models, structural models and econometric policy evaluation}
+    \field{volume}{6}
+    \list{location}{1}{%
+      {Amsterdam}%
+    }
+    \field{year}{2007}
+  \endentry
+
+  \entry{hidalgo2010a}{article}{}
+    \name{author}{4}{}{%
+      {{hash=HFD}{%
+         family={Hidalgo},
+         familyi={H\bibinitperiod},
+         given={F.\bibnamedelima Daniel},
+         giveni={F\bibinitperiod\bibinitdelim D\bibinitperiod},
+      }}%
+      {{hash=NS}{%
+         family={Naidu},
+         familyi={N\bibinitperiod},
+         given={Suresh},
+         giveni={S\bibinitperiod},
+      }}%
+      {{hash=NS}{%
+         family={Nichter},
+         familyi={N\bibinitperiod},
+         given={Simeon},
+         giveni={S\bibinitperiod},
+      }}%
+      {{hash=RN}{%
+         family={Richardson},
+         familyi={R\bibinitperiod},
+         given={Neal},
+         giveni={N\bibinitperiod},
+      }}%
+    }
+    \list{language}{1}{%
+      {en}%
+    }
+    \strng{namehash}{HFD+1}
+    \strng{fullhash}{HFDNSNSRN1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{labelyear}{2010}
+    \field{labeldatesource}{}
+    \field{sortinit}{H}
+    \field{sortinithash}{H}
+    \field{abstract}{%
+    gi%
+    }
+    \verb{doi}
+    \verb 10.1162/REST_a_00007
+    \endverb
+    \field{issn}{0034-6535, 1530-9142}
+    \field{number}{3}
+    \field{pages}{505\bibrangedash 523}
+    \field{title}{Economic {Determinants} of {Land} {Invasions}}
+    \verb{url}
+    \verb https://direct.mit.edu/rest/article/92/3/505-523/57828
+    \endverb
+    \field{volume}{92}
+    \verb{file}
+    \verb Hidalgo et al. - 2010 - Economic Determinants of Land Invasions.pdf:/
+    \verb Users/kahrens/Zotero/storage/BSE9JFN8/Hidalgo et al. - 2010 - Economi
+    \verb c Determinants of Land Invasions.pdf:application/pdf
+    \endverb
+    \field{journaltitle}{Review of Economics and Statistics}
+    \field{month}{08}
+    \field{year}{2010}
+    \field{urlday}{26}
+    \field{urlmonth}{09}
+    \field{urlyear}{2024}
+  \endentry
+
+  \entry{hines2022demystifying}{article}{}
+    \name{author}{4}{}{%
+      {{hash=HO}{%
+         family={Hines},
+         familyi={H\bibinitperiod},
+         given={Oliver},
+         giveni={O\bibinitperiod},
+      }}%
+      {{hash=DO}{%
+         family={Dukes},
+         familyi={D\bibinitperiod},
+         given={Oliver},
+         giveni={O\bibinitperiod},
+      }}%
+      {{hash=DOK}{%
+         family={Diaz-Ordaz},
+         familyi={D\bibinithyphendelim O\bibinitperiod},
+         given={Karla},
+         giveni={K\bibinitperiod},
+      }}%
+      {{hash=VS}{%
+         family={Vansteelandt},
+         familyi={V\bibinitperiod},
+         given={Stijn},
+         giveni={S\bibinitperiod},
+      }}%
+    }
+    \list{publisher}{1}{%
+      {Taylor \& Francis}%
+    }
+    \strng{namehash}{HO+1}
+    \strng{fullhash}{HODODOKVS1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{labelyear}{2022}
+    \field{labeldatesource}{}
+    \field{sortinit}{H}
+    \field{sortinithash}{H}
+    \field{number}{3}
+    \field{pages}{292\bibrangedash 304}
+    \field{title}{Demystifying statistical learning based on efficient influence functions}
+    \field{volume}{76}
+    \field{journaltitle}{The American Statistician}
+    \field{year}{2022}
+  \endentry
+
+  \entry{hirschberg:wager}{article}{}
+    \name{author}{2}{}{%
+      {{hash=HDA}{%
+         family={Hirshberg},
+         familyi={H\bibinitperiod},
+         given={David\bibnamedelima A.},
+         giveni={D\bibinitperiod\bibinitdelim A\bibinitperiod},
+      }}%
+      {{hash=WS}{%
+         family={Wager},
+         familyi={W\bibinitperiod},
+         given={Stefan},
+         giveni={S\bibinitperiod},
+      }}%
+    }
+    \list{publisher}{1}{%
+      {Institute of Mathematical Statistics}%
+    }
+    \keyw{Causal inference, Convex optimization, Semiparametric efficiency}
+    \strng{namehash}{HDAWS1}
+    \strng{fullhash}{HDAWS1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{labelyear}{2021}
+    \field{labeldatesource}{}
+    \field{sortinit}{H}
+    \field{sortinithash}{H}
+    \verb{doi}
+    \verb 10.1214/21-AOS2080
+    \endverb
+    \field{number}{6}
+    \field{pages}{3206 \bibrangedash  3227}
+    \field{title}{{Augmented minimax linear estimation}}
+    \verb{url}
+    \verb https://doi.org/10.1214/21-AOS2080
+    \endverb
+    \field{volume}{49}
+    \field{journaltitle}{Annals of Statistics}
+    \field{year}{2021}
+  \endentry
+
+  \entry{hu2021loralowrankadaptationlarge}{misc}{}
+    \name{author}{8}{}{%
+      {{hash=HEJ}{%
+         family={Hu},
+         familyi={H\bibinitperiod},
+         given={Edward\bibnamedelima J.},
+         giveni={E\bibinitperiod\bibinitdelim J\bibinitperiod},
+      }}%
+      {{hash=SY}{%
+         family={Shen},
+         familyi={S\bibinitperiod},
+         given={Yelong},
+         giveni={Y\bibinitperiod},
+      }}%
+      {{hash=WP}{%
+         family={Wallis},
+         familyi={W\bibinitperiod},
+         given={Phillip},
+         giveni={P\bibinitperiod},
+      }}%
+      {{hash=AZZ}{%
+         family={Allen-Zhu},
+         familyi={A\bibinithyphendelim Z\bibinitperiod},
+         given={Zeyuan},
+         giveni={Z\bibinitperiod},
+      }}%
+      {{hash=LY}{%
+         family={Li},
+         familyi={L\bibinitperiod},
+         given={Yuanzhi},
+         giveni={Y\bibinitperiod},
+      }}%
+      {{hash=WS}{%
+         family={Wang},
+         familyi={W\bibinitperiod},
+         given={Shean},
+         giveni={S\bibinitperiod},
+      }}%
+      {{hash=WL}{%
+         family={Wang},
+         familyi={W\bibinitperiod},
+         given={Lu},
+         giveni={L\bibinitperiod},
+      }}%
+      {{hash=CW}{%
+         family={Chen},
+         familyi={C\bibinitperiod},
+         given={Weizhu},
+         giveni={W\bibinitperiod},
+      }}%
+    }
+    \strng{namehash}{HEJ+1}
+    \strng{fullhash}{HEJSYWPAZZLYWSWLCW1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{labelyear}{2021}
+    \field{labeldatesource}{}
+    \field{sortinit}{H}
+    \field{sortinithash}{H}
+    \verb{eprint}
+    \verb 2106.09685
+    \endverb
+    \field{title}{LoRA: Low-Rank Adaptation of Large Language Models}
+    \field{eprinttype}{arXiv}
+    \field{eprintclass}{cs.CL}
+    \field{year}{2021}
+  \endentry
+
+  \entry{vdl:AdaptiveTarget}{article}{}
+    \name{author}{3}{}{%
+      {{hash=HAE}{%
+         family={Hubbard},
+         familyi={H\bibinitperiod},
+         given={Alan\bibnamedelima E.},
+         giveni={A\bibinitperiod\bibinitdelim E\bibinitperiod},
+      }}%
+      {{hash=KPS}{%
+         family={Kherad-Pajouh},
+         familyi={K\bibinithyphendelim P\bibinitperiod},
+         given={Sara},
+         giveni={S\bibinitperiod},
+      }}%
+      {{hash=vMJ}{%
+         family={{van der Laan}},
+         familyi={v\bibinitperiod},
+         given={Mark\bibnamedelima J.},
+         giveni={M\bibinitperiod\bibinitdelim J\bibinitperiod},
+      }}%
+    }
+    \strng{namehash}{HAEKPSvMJ1}
+    \strng{fullhash}{HAEKPSvMJ1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{labelyear}{2016}
+    \field{labeldatesource}{}
+    \field{sortinit}{H}
+    \field{sortinithash}{H}
+    \field{number}{1}
+    \field{pages}{3\bibrangedash 19}
+    \field{title}{Statistical Inference for Data Adaptive Target Parameters}
+    \field{volume}{12}
+    \field{journaltitle}{International Journal of Biostatistics}
+    \field{year}{2016}
+  \endentry
+
+  \entry{ichtodd:handbook74}{incollection}{}
+    \name{author}{2}{}{%
+      {{hash=IH}{%
+         family={Ichimura},
+         familyi={I\bibinitperiod},
+         given={Hidehiko},
+         giveni={H\bibinitperiod},
+      }}%
+      {{hash=TPE}{%
+         family={Todd},
+         familyi={T\bibinitperiod},
+         given={Petra\bibnamedelima E.},
+         giveni={P\bibinitperiod\bibinitdelim E\bibinitperiod},
+      }}%
+    }
+    \name{editor}{2}{}{%
+      {{hash=HJJ}{%
+         family={Heckman},
+         familyi={H\bibinitperiod},
+         given={James\bibnamedelima J.},
+         giveni={J\bibinitperiod\bibinitdelim J\bibinitperiod},
+      }}%
+      {{hash=LEE}{%
+         family={Leamer},
+         familyi={L\bibinitperiod},
+         given={Edward\bibnamedelima E.},
+         giveni={E\bibinitperiod\bibinitdelim E\bibinitperiod},
+      }}%
+    }
+    \list{publisher}{1}{%
+      {Elsevier}%
+    }
+    \strng{namehash}{IHTPE1}
+    \strng{fullhash}{IHTPE1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{labelyear}{2007}
+    \field{labeldatesource}{}
+    \field{sortinit}{I}
+    \field{sortinithash}{I}
+    \field{booktitle}{Handbook of Econometrics}
+    \field{chapter}{74}
+    \verb{doi}
+    \verb https://doi.org/10.1016/S1573-4412(07)06074-6
+    \endverb
+    \field{issn}{1573-4412}
+    \field{pages}{5369\bibrangedash 5468}
+    \field{title}{Implementing Nonparametric and Semiparametric Estimators}
+    \field{volume}{6}
+    \field{year}{2007}
+  \endentry
+
+  \entry{ImbensRubin2015}{book}{}
+    \name{author}{2}{}{%
+      {{hash=IGW}{%
+         family={Imbens},
+         familyi={I\bibinitperiod},
+         given={Guido\bibnamedelima W.},
+         giveni={G\bibinitperiod\bibinitdelim W\bibinitperiod},
+      }}%
+      {{hash=RDB}{%
+         family={Rubin},
+         familyi={R\bibinitperiod},
+         given={Donald\bibnamedelima B.},
+         giveni={D\bibinitperiod\bibinitdelim B\bibinitperiod},
+      }}%
+    }
+    \list{publisher}{1}{%
+      {Cambridge University Press}%
+    }
+    \strng{namehash}{IGWRDB1}
+    \strng{fullhash}{IGWRDB1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{labelyear}{2015}
+    \field{labeldatesource}{}
+    \field{sortinit}{I}
+    \field{sortinithash}{I}
+    \field{title}{Causal inference in statistics, social, and biomedical sciences}
+    \field{year}{2015}
+  \endentry
+
+  \entry{ipeirotis2010analyzing}{article}{}
+    \name{author}{1}{}{%
+      {{hash=IPG}{%
+         family={Ipeirotis},
+         familyi={I\bibinitperiod},
+         given={Panagiotis\bibnamedelima G},
+         giveni={P\bibinitperiod\bibinitdelim G\bibinitperiod},
+      }}%
+    }
+    \list{publisher}{1}{%
+      {ACM New York, NY, USA}%
+    }
+    \strng{namehash}{IPG1}
+    \strng{fullhash}{IPG1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{labelyear}{2010}
+    \field{labeldatesource}{}
+    \field{sortinit}{I}
+    \field{sortinithash}{I}
+    \field{number}{2}
+    \field{pages}{16\bibrangedash 21}
+    \field{title}{Analyzing the amazon mechanical turk marketplace}
+    \field{volume}{17}
+    \field{journaltitle}{XRDS: Crossroads, The ACM magazine for students}
+    \field{year}{2010}
+  \endentry
+
+  \entry{islp}{book}{}
+    \name{author}{5}{}{%
+      {{hash=JG}{%
+         family={James},
+         familyi={J\bibinitperiod},
+         given={G},
+         giveni={G},
+      }}%
+      {{hash=WD}{%
+         family={Witten},
+         familyi={W\bibinitperiod},
+         given={D},
+         giveni={D},
+      }}%
+      {{hash=HT}{%
+         family={Hastie},
+         familyi={H\bibinitperiod},
+         given={Trevor},
+         giveni={T\bibinitperiod},
+      }}%
+      {{hash=TR}{%
+         family={Tibshirani},
+         familyi={T\bibinitperiod},
+         given={Robert},
+         giveni={R\bibinitperiod},
+      }}%
+      {{hash=TJ}{%
+         family={Taylor},
+         familyi={T\bibinitperiod},
+         given={Jonathan},
+         giveni={J\bibinitperiod},
+      }}%
+    }
+    \list{publisher}{1}{%
+      {Springer Cham}%
+    }
+    \strng{namehash}{JG+1}
+    \strng{fullhash}{JGWDHTTRTJ1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{labelyear}{2023}
+    \field{labeldatesource}{}
+    \field{sortinit}{J}
+    \field{sortinithash}{J}
+    \field{isbn}{978-3-031-38746-3}
+    \field{note}{Series Title: Springer Texts in Statistics}
+    \field{title}{An {Introduction} to {Statistical} {Learning}: with {Applications} in {Python}}
+    \field{year}{2023}
+  \endentry
+
+  \entry{Montanari}{article}{}
+    \name{author}{2}{}{%
+      {{hash=JA}{%
+         family={Javanmard},
+         familyi={J\bibinitperiod},
+         given={Adel},
+         giveni={A\bibinitperiod},
+      }}%
+      {{hash=MA}{%
+         family={Montanari},
+         familyi={M\bibinitperiod},
+         given={Andrea},
+         giveni={A\bibinitperiod},
+      }}%
+    }
+    \list{publisher}{1}{%
+      {JMLR. org}%
+    }
+    \strng{namehash}{JAMA1}
+    \strng{fullhash}{JAMA1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{labelyear}{2014}
+    \field{labeldatesource}{}
+    \field{sortinit}{J}
+    \field{sortinithash}{J}
+    \field{number}{1}
+    \field{pages}{2869\bibrangedash 2909}
+    \field{title}{Confidence intervals and hypothesis testing for high-dimensional regression}
+    \field{volume}{15}
+    \field{journaltitle}{Journal of Machine Learning Research}
+    \field{year}{2014}
+  \endentry
+
+  \entry{DMLDensity}{inproceedings}{}
+    \name{author}{3}{}{%
+      {{hash=JY}{%
+         family={Jung},
+         familyi={J\bibinitperiod},
+         given={Yonghan},
+         giveni={Y\bibinitperiod},
+      }}%
+      {{hash=TJ}{%
+         family={Tian},
+         familyi={T\bibinitperiod},
+         given={Jin},
+         giveni={J\bibinitperiod},
+      }}%
+      {{hash=BE}{%
+         family={Bareinboim},
+         familyi={B\bibinitperiod},
+         given={Elias},
+         giveni={E\bibinitperiod},
+      }}%
+    }
+    \name{editor}{5}{}{%
+      {{hash=RM}{%
+         family={Ranzato},
+         familyi={R\bibinitperiod},
+         given={M.},
+         giveni={M\bibinitperiod},
+      }}%
+      {{hash=BA}{%
+         family={Beygelzimer},
+         familyi={B\bibinitperiod},
+         given={A.},
+         giveni={A\bibinitperiod},
+      }}%
+      {{hash=DY}{%
+         family={Dauphin},
+         familyi={D\bibinitperiod},
+         given={Y.},
+         giveni={Y\bibinitperiod},
+      }}%
+      {{hash=LP}{%
+         family={Liang},
+         familyi={L\bibinitperiod},
+         given={P.S.},
+         giveni={P\bibinitperiod},
+      }}%
+      {{hash=VJW}{%
+         family={Vaughan},
+         familyi={V\bibinitperiod},
+         given={J.\bibnamedelima Wortman},
+         giveni={J\bibinitperiod\bibinitdelim W\bibinitperiod},
+      }}%
+    }
+    \list{publisher}{1}{%
+      {Curran Associates, Inc.}%
+    }
+    \strng{namehash}{JYTJBE1}
+    \strng{fullhash}{JYTJBE1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{labelyear}{2021}
+    \field{labeldatesource}{}
+    \field{sortinit}{J}
+    \field{sortinithash}{J}
+    \field{booktitle}{Advances in Neural Information Processing Systems}
+    \field{pages}{21821\bibrangedash 21833}
+    \field{title}{Double Machine Learning Density Estimation for Local Treatment Effects with Instruments}
+    \field{volume}{34}
+    \field{year}{2021}
+  \endentry
+
+  \entry{keras3R}{misc}{}
+    \name{author}{3}{}{%
+      {{hash=KT}{%
+         family={Kalinowski},
+         familyi={K\bibinitperiod},
+         given={Tomasz},
+         giveni={T\bibinitperiod},
+      }}%
+      {{hash=AJ}{%
+         family={Allaire},
+         familyi={A\bibinitperiod},
+         given={JJ},
+         giveni={J\bibinitperiod},
+      }}%
+      {{hash=CF}{%
+         family={Chollet},
+         familyi={C\bibinitperiod},
+         given={François},
+         giveni={F\bibinitperiod},
+      }}%
+    }
+    \strng{namehash}{KTAJCF1}
+    \strng{fullhash}{KTAJCF1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{labelyear}{2025}
+    \field{labeldatesource}{}
+    \field{sortinit}{K}
+    \field{sortinithash}{K}
+    \verb{doi}
+    \verb 10.32614/CRAN.package.keras3
+    \endverb
+    \field{note}{R package version 1.4.0}
+    \field{title}{keras3: R Interface to 'Keras'}
+    \field{year}{2025}
+  \endentry
+
+  \entry{kallus2024localized}{article}{}
+    \name{author}{3}{}{%
+      {{hash=KN}{%
+         family={Kallus},
+         familyi={K\bibinitperiod},
+         given={Nathan},
+         giveni={N\bibinitperiod},
+      }}%
+      {{hash=MX}{%
+         family={Mao},
+         familyi={M\bibinitperiod},
+         given={Xiaojie},
+         giveni={X\bibinitperiod},
+      }}%
+      {{hash=UM}{%
+         family={Uehara},
+         familyi={U\bibinitperiod},
+         given={Masatoshi},
+         giveni={M\bibinitperiod},
+      }}%
+    }
+    \strng{namehash}{KNMXUM1}
+    \strng{fullhash}{KNMXUM1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{labelyear}{2024}
+    \field{labeldatesource}{}
+    \field{sortinit}{K}
+    \field{sortinithash}{K}
+    \field{number}{16}
+    \field{pages}{1\bibrangedash 59}
+    \field{title}{Localized Debiased Machine Learning: Efficient Inference on Quantile Treatment Effects and Beyond}
+    \field{volume}{25}
+    \field{journaltitle}{Journal of Machine Learning Research}
+    \field{year}{2024}
+  \endentry
+
+  \entry{kennedy:review}{article}{}
+    \name{author}{1}{}{%
+      {{hash=KEH}{%
+         family={Kennedy},
+         familyi={K\bibinitperiod},
+         given={Edward\bibnamedelima H.},
+         giveni={E\bibinitperiod\bibinitdelim H\bibinitperiod},
+      }}%
+    }
+    \strng{namehash}{KEH1}
+    \strng{fullhash}{KEH1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{labelyear}{2023}
+    \field{extradate}{1}
+    \field{labeldatesource}{}
+    \field{sortinit}{K}
+    \field{sortinithash}{K}
+    \field{title}{Semiparametric doubly robust targeted double machine learning: a review}
+    \field{journaltitle}{arXiv:2203.06469}
+    \field{year}{2023}
+  \endentry
+
+  \entry{kennedy2023}{article}{}
+    \name{author}{1}{}{%
+      {{hash=KEH}{%
+         family={Kennedy},
+         familyi={K\bibinitperiod},
+         given={Edward\bibnamedelima H.},
+         giveni={E\bibinitperiod\bibinitdelim H\bibinitperiod},
+      }}%
+    }
+    \keyw{62G08, 62H12, 62N01, Conditional effects, influence function, Minimax rate, Nonparametric regression}
+    \strng{namehash}{KEH1}
+    \strng{fullhash}{KEH1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{labelyear}{2023}
+    \field{extradate}{2}
+    \field{labeldatesource}{}
+    \field{sortinit}{K}
+    \field{sortinithash}{K}
+    \field{abstract}{%
+    Heterogeneous effect estimation is crucial in causal inference, with applications across medicine and social science. Many methods for estimating conditional average treatment effects (CATEs) have been proposed, but there are gaps in understanding if and when such methods are optimal. This is especially true when the CATE has nontrivial structure (e.g., smoothness or sparsity). Our work contributes in several ways. First, we study a two-stage doubly robust CATE estimator and give a generic error bound, which yields rates faster than much of the literature. We apply the bound to derive error rates in smooth nonparametric models, and give sufficient conditions for oracle efficiency. Along the way we give a general error bound for regression with estimated outcomes; this is the second main contribution. The third contribution is aimed at understanding the fundamental statistical limits of CATE estimation. To that end, we propose and study a local polynomial adaptation of double-residual regression. We show
+  that this estimator can be oracle efficient under even weaker conditions, and we conjecture that they are minimal in a minimax sense. We go on to give error bounds in the non-trivial regime where oracle rates cannot be achieved. Some finite-sample properties are explored with simulations.%
+    }
+    \verb{doi}
+    \verb 10.1214/23-EJS2157
+    \endverb
+    \field{issn}{1935-7524, 1935-7524}
+    \field{note}{Publisher: Institute of Mathematical Statistics and Bernoulli Society}
+    \field{number}{2}
+    \field{pages}{3008\bibrangedash 3049}
+    \field{title}{Towards optimal doubly robust estimation of heterogeneous causal effects}
+    \verb{url}
+    \verb https://projecteuclid.org/journals/electronic-journal-of-statistics/v
+    \verb olume-17/issue-2/Towards-optimal-doubly-robust-estimation-of-heteroge
+    \verb neous-causal-effects/10.1214/23-EJS2157.full
+    \endverb
+    \field{volume}{17}
+    \verb{file}
+    \verb Full Text PDF:/Users/kahrens/Zotero/storage/DA855R8Z/Kennedy - 2023 -
+    \verb  Towards optimal doubly robust estimation of hetero.pdf:application/p
+    \verb df
+    \endverb
+    \field{journaltitle}{Electronic Journal of Statistics}
+    \field{month}{01}
+    \field{year}{2023}
+    \field{urlday}{10}
+    \field{urlmonth}{05}
+    \field{urlyear}{2024}
+  \endentry
+
+  \entry{klosin:admlcont}{article}{}
+    \name{author}{1}{}{%
+      {{hash=KS}{%
+         family={Klosin},
+         familyi={K\bibinitperiod},
+         given={Sylvia},
+         giveni={S\bibinitperiod},
+      }}%
+    }
+    \strng{namehash}{KS1}
+    \strng{fullhash}{KS1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{labelyear}{2021}
+    \field{labeldatesource}{}
+    \field{sortinit}{K}
+    \field{sortinithash}{K}
+    \field{title}{Automatic Double Machine Learning for Continuous Treatment Effects}
+    \field{journaltitle}{arXiv:2104.10334}
+    \field{year}{2021}
+  \endentry
+
+  \entry{klosin:2023cont}{article}{}
+    \name{author}{2}{}{%
+      {{hash=KS}{%
+         family={Klosin},
+         familyi={K\bibinitperiod},
+         given={Sylvia},
+         giveni={S\bibinitperiod},
+      }}%
+      {{hash=VM}{%
+         family={Vilgalys},
+         familyi={V\bibinitperiod},
+         given={Max},
+         giveni={M\bibinitperiod},
+      }}%
+    }
+    \strng{namehash}{KSVM1}
+    \strng{fullhash}{KSVM1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{labelyear}{2023}
+    \field{labeldatesource}{}
+    \field{sortinit}{K}
+    \field{sortinithash}{K}
+    \field{title}{Estimating Continuous Treatment Effects in Panel Data using Machine Learning with a Climate Application}
+    \field{journaltitle}{arXiv:2207.08789}
+    \field{year}{2023}
+  \endentry
+
+  \entry{laanDoublyRobustInference2025}{article}{}
+    \name{author}{3}{}{%
+      {{hash=vL}{%
+         family={{van der Laan}},
+         familyi={v\bibinitperiod},
+         given={Lars},
+         giveni={L\bibinitperiod},
+      }}%
+      {{hash=LA}{%
+         family={Luedtke},
+         familyi={L\bibinitperiod},
+         given={Alex},
+         giveni={A\bibinitperiod},
+      }}%
+      {{hash=CM}{%
+         family={Carone},
+         familyi={C\bibinitperiod},
+         given={Marco},
+         giveni={M\bibinitperiod},
+      }}%
+    }
+    \strng{namehash}{vLLACM1}
+    \strng{fullhash}{vLLACM1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{labelyear}{2025}
+    \field{labeldatesource}{}
+    \field{sortinit}{L}
+    \field{sortinithash}{L}
+    \field{title}{Doubly Robust Inference via Calibration}
+    \field{journaltitle}{arXiv:2411.02771}
+    \field{year}{2025}
+  \endentry
+
+  \entry{van2024doubly}{article}{}
+    \name{author}{3}{}{%
+      {{hash=vdLL}{%
+         prefix={van\bibnamedelima der},
+         prefixi={v\bibinitperiod\bibinitdelim d\bibinitperiod},
+         family={Laan},
+         familyi={L\bibinitperiod},
+         given={Lars},
+         giveni={L\bibinitperiod},
+      }}%
+      {{hash=LA}{%
+         family={Luedtke},
+         familyi={L\bibinitperiod},
+         given={Alex},
+         giveni={A\bibinitperiod},
+      }}%
+      {{hash=CM}{%
+         family={Carone},
+         familyi={C\bibinitperiod},
+         given={Marco},
+         giveni={M\bibinitperiod},
+      }}%
+    }
+    \strng{namehash}{LLvdLACM1}
+    \strng{fullhash}{LLvdLACM1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{labelyear}{2025}
+    \field{labeldatesource}{}
+    \field{sortinit}{L}
+    \field{sortinithash}{L}
+    \field{title}{Doubly robust inference via calibration}
+    \field{journaltitle}{arXiv:2411.02771}
+    \field{year}{2025}
+  \endentry
+
+  \entry{vanderlaan:super}{article}{}
+    \name{author}{3}{}{%
+      {{hash=vMJ}{%
+         family={{van der Laan}},
+         familyi={v\bibinitperiod},
+         given={Mark\bibnamedelima J.},
+         giveni={M\bibinitperiod\bibinitdelim J\bibinitperiod},
+      }}%
+      {{hash=PEC}{%
+         family={Polley},
+         familyi={P\bibinitperiod},
+         given={Eric\bibnamedelima C.},
+         giveni={E\bibinitperiod\bibinitdelim C\bibinitperiod},
+      }}%
+      {{hash=HAE}{%
+         family={Hubbard},
+         familyi={H\bibinitperiod},
+         given={Alan\bibnamedelima E.},
+         giveni={A\bibinitperiod\bibinitdelim E\bibinitperiod},
+      }}%
+    }
+    \strng{namehash}{vMJPECHAE1}
+    \strng{fullhash}{vMJPECHAE1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{labelyear}{2007}
+    \field{labeldatesource}{}
+    \field{sortinit}{L}
+    \field{sortinithash}{L}
+    \field{note}{Retrieved 24 Feb. 2017, from doi:10.2202/1544-6115.1309}
+    \field{title}{Super Learner}
+    \field{volume}{6}
+    \field{journaltitle}{Statistical Applications in Genetics and Molecular Biology}
+    \field{year}{2007}
+  \endentry
+
+  \entry{vanderlaan:book}{book}{}
+    \name{author}{2}{}{%
+      {{hash=vMJ}{%
+         family={{van der Laan}},
+         familyi={v\bibinitperiod},
+         given={Mark\bibnamedelima J.},
+         giveni={M\bibinitperiod\bibinitdelim J\bibinitperiod},
+      }}%
+      {{hash=RS}{%
+         family={Rose},
+         familyi={R\bibinitperiod},
+         given={Sherri},
+         giveni={S\bibinitperiod},
+      }}%
+    }
+    \list{publisher}{1}{%
+      {Springer Science \& Business Media}%
+    }
+    \strng{namehash}{vMJRS1}
+    \strng{fullhash}{vMJRS1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{labelyear}{2011}
+    \field{labeldatesource}{}
+    \field{sortinit}{L}
+    \field{sortinithash}{L}
+    \field{title}{Targeted learning: causal inference for observational and experimental data}
+    \field{year}{2011}
+  \endentry
+
+  \entry{van2006targeted}{article}{}
+    \name{author}{2}{}{%
+      {{hash=vMJ}{%
+         family={{van der Laan}},
+         familyi={v\bibinitperiod},
+         given={Mark\bibnamedelima J.},
+         giveni={M\bibinitperiod\bibinitdelim J\bibinitperiod},
+      }}%
+      {{hash=RD}{%
+         family={Rubin},
+         familyi={R\bibinitperiod},
+         given={Donald},
+         giveni={D\bibinitperiod},
+      }}%
+    }
+    \strng{namehash}{vMJRD1}
+    \strng{fullhash}{vMJRD1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{labelyear}{2006}
+    \field{labeldatesource}{}
+    \field{sortinit}{L}
+    \field{sortinithash}{L}
+    \field{pages}{Working Paper 213, UC Berkeley Division of Biostatistics Working Paper Series}
+    \field{title}{Targeted maximum likelihood learning}
+    \field{year}{2006}
+  \endentry
+
+  \entry{langella2021}{article}{}
+    \name{author}{2}{}{%
+      {{hash=LM}{%
+         family={Langella},
+         familyi={L\bibinitperiod},
+         given={Monica},
+         giveni={M\bibinitperiod},
+      }}%
+      {{hash=MA}{%
+         family={Manning},
+         familyi={M\bibinitperiod},
+         given={Alan},
+         giveni={A\bibinitperiod},
+      }}%
+    }
+    \strng{namehash}{LMMA1}
+    \strng{fullhash}{LMMA1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{labelyear}{2021}
+    \field{labeldatesource}{}
+    \field{sortinit}{L}
+    \field{sortinithash}{L}
+    \field{abstract}{%
+    There has been increasing interest in recent years in monopsony in the labour market. This paper discusses how we can measure monopsony power by combining insights from models based on both frictions and idiosyncrasies. It presents some evidence from the United Kingdom and the United States about how monopsony power varies across the wage distribution within markets, over the business cycle and over time.%
+    }
+    \verb{doi}
+    \verb 10.1093/jeea/jvab039
+    \endverb
+    \field{issn}{1542-4766}
+    \field{note}{\_eprint: https://academic.oup.com/jeea/article-pdf/19/6/2929/41987089/jvab039.pdf}
+    \field{number}{6}
+    \field{pages}{2929\bibrangedash 2957}
+    \field{title}{Marshall {Lecture} 2020: {The} {Measure} of {Monopsony}}
+    \verb{url}
+    \verb https://doi.org/10.1093/jeea/jvab039
+    \endverb
+    \field{volume}{19}
+    \verb{file}
+    \verb Langella and Manning - 2021 - Marshall Lecture 2020 The Measure of Mo
+    \verb nopsony.pdf:/Users/kahrens/Zotero/storage/YKSXZ29K/Langella and Manni
+    \verb ng - 2021 - Marshall Lecture 2020 The Measure of Monopsony.pdf:applic
+    \verb ation/pdf
+    \endverb
+    \field{journaltitle}{Journal of the European Economic Association}
+    \field{month}{09}
+    \field{year}{2021}
+  \endentry
+
+  \entry{lei2020}{article}{}
+    \name{author}{1}{}{%
+      {{hash=LJ}{%
+         family={Lei},
+         familyi={L\bibinitperiod},
+         given={Jing},
+         giveni={J\bibinitperiod},
+      }}%
+    }
+    \list{language}{1}{%
+      {en}%
+    }
+    \strng{namehash}{LJ1}
+    \strng{fullhash}{LJ1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{labelyear}{2020}
+    \field{labeldatesource}{}
+    \field{sortinit}{L}
+    \field{sortinithash}{L}
+    \field{abstract}{%
+    Cross-validation is one of the most popular model and tuning parameter selection methods in statistics and machine learning. Despite its wide applicability, traditional cross-validation methods tend to overfit, due to the ignorance of the uncertainty in the testing sample. We develop a novel statistically principled inference tool based on cross-validation that takes into account the uncertainty in the testing sample. This method outputs a set of highly competitive candidate models containing the optimal one with guaranteed probability. As a consequence, our method can achieve consistent variable selection in a classical linear regression setting, for which existing cross-validation methods require unconventional split ratios. When used for tuning parameter selection, the method can provide an alternative trade-off between prediction accuracy and model interpretability than existing variants of cross-validation. We demonstrate the performance of the proposed method in several simulated and real data
+  examples. Supplemental materials for this article can be found online.%
+    }
+    \verb{doi}
+    \verb 10.1080/01621459.2019.1672556
+    \endverb
+    \field{issn}{0162-1459, 1537-274X}
+    \field{number}{532}
+    \field{pages}{1978\bibrangedash 1997}
+    \field{title}{Cross-{Validation} {With} {Confidence}}
+    \verb{url}
+    \verb https://www.tandfonline.com/doi/full/10.1080/01621459.2019.1672556
+    \endverb
+    \field{volume}{115}
+    \verb{file}
+    \verb Lei - 2020 - Cross-Validation With Confidence.pdf:/Users/kahrens/Zote
+    \verb ro/storage/22JC9GCQ/Lei - 2020 - Cross-Validation With Confidence.pdf
+    \verb :application/pdf
+    \endverb
+    \field{journaltitle}{Journal of the American Statistical Association}
+    \field{month}{10}
+    \field{year}{2020}
+    \field{urlday}{14}
+    \field{urlmonth}{09}
+    \field{urlyear}{2022}
+  \endentry
+
+  \entry{Syrgkanis:DTE}{inproceedings}{}
+    \name{author}{2}{}{%
+      {{hash=LG}{%
+         family={Lewis},
+         familyi={L\bibinitperiod},
+         given={Greg},
+         giveni={G\bibinitperiod},
+      }}%
+      {{hash=SV}{%
+         family={Syrgkanis},
+         familyi={S\bibinitperiod},
+         given={Vasilis},
+         giveni={V\bibinitperiod},
+      }}%
+    }
+    \name{editor}{5}{}{%
+      {{hash=RM}{%
+         family={Ranzato},
+         familyi={R\bibinitperiod},
+         given={M.},
+         giveni={M\bibinitperiod},
+      }}%
+      {{hash=BA}{%
+         family={Beygelzimer},
+         familyi={B\bibinitperiod},
+         given={A.},
+         giveni={A\bibinitperiod},
+      }}%
+      {{hash=DY}{%
+         family={Dauphin},
+         familyi={D\bibinitperiod},
+         given={Y.},
+         giveni={Y\bibinitperiod},
+      }}%
+      {{hash=LP}{%
+         family={Liang},
+         familyi={L\bibinitperiod},
+         given={P.S.},
+         giveni={P\bibinitperiod},
+      }}%
+      {{hash=VJW}{%
+         family={Vaughan},
+         familyi={V\bibinitperiod},
+         given={J.\bibnamedelima Wortman},
+         giveni={J\bibinitperiod\bibinitdelim W\bibinitperiod},
+      }}%
+    }
+    \list{publisher}{1}{%
+      {Curran Associates, Inc.}%
+    }
+    \strng{namehash}{LGSV1}
+    \strng{fullhash}{LGSV1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{labelyear}{2021}
+    \field{labeldatesource}{}
+    \field{sortinit}{L}
+    \field{sortinithash}{L}
+    \field{booktitle}{Advances in Neural Information Processing Systems}
+    \field{pages}{22695\bibrangedash 22707}
+    \field{title}{Double/Debiased Machine Learning for Dynamic Treatment Effects}
+    \field{volume}{34}
+    \field{year}{2021}
+  \endentry
+
+  \entry{li:racine:book}{book}{}
+    \name{author}{2}{}{%
+      {{hash=LQ}{%
+         family={Li},
+         familyi={L\bibinitperiod},
+         given={Qi},
+         giveni={Q\bibinitperiod},
+      }}%
+      {{hash=RJS}{%
+         family={Racine},
+         familyi={R\bibinitperiod},
+         given={Jeffrey\bibnamedelima Scott},
+         giveni={J\bibinitperiod\bibinitdelim S\bibinitperiod},
+      }}%
+    }
+    \list{publisher}{1}{%
+      {Princeton University Press: Princeton, NJ}%
+    }
+    \strng{namehash}{LQRJS1}
+    \strng{fullhash}{LQRJS1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{labelyear}{2006}
+    \field{labeldatesource}{}
+    \field{sortinit}{L}
+    \field{sortinithash}{L}
+    \field{title}{Nonparametric Econometrics: Theory and Practice}
+    \field{year}{2006}
+  \endentry
+
+  \entry{ma:hdwiv}{article}{}
+    \name{author}{1}{}{%
+      {{hash=MY}{%
+         family={Ma},
+         familyi={M\bibinitperiod},
+         given={Yukun},
+         giveni={Y\bibinitperiod},
+      }}%
+    }
+    \strng{namehash}{MY1}
+    \strng{fullhash}{MY1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{labelyear}{2023}
+    \field{labeldatesource}{}
+    \field{sortinit}{M}
+    \field{sortinithash}{M}
+    \field{title}{Identification-robust inference for the LATE with high-dimensional covariates}
+    \field{journaltitle}{arXiv:2302.09756}
+    \field{year}{2023}
+  \endentry
+
+  \entry{Sendhil:MLAppliedMetrics}{article}{}
+    \name{author}{2}{}{%
+      {{hash=MS}{%
+         family={Mullainathan},
+         familyi={M\bibinitperiod},
+         given={Sendhil},
+         giveni={S\bibinitperiod},
+      }}%
+      {{hash=SJ}{%
+         family={Spiess},
+         familyi={S\bibinitperiod},
+         given={Jann},
+         giveni={J\bibinitperiod},
+      }}%
+    }
+    \strng{namehash}{MSSJ1}
+    \strng{fullhash}{MSSJ1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{labelyear}{2017}
+    \field{labeldatesource}{}
+    \field{sortinit}{M}
+    \field{sortinithash}{M}
+    \field{number}{2}
+    \field{pages}{87\bibrangedash 106}
+    \field{title}{Machine Learning: An Applied Econometric Approach}
+    \field{volume}{31}
+    \field{journaltitle}{Journal of Economic Perspectives}
+    \field{year}{2017}
+  \endentry
+
+  \entry{newey94}{article}{}
+    \name{author}{1}{}{%
+      {{hash=NWK}{%
+         family={Newey},
+         familyi={N\bibinitperiod},
+         given={Whitney\bibnamedelima K.},
+         giveni={W\bibinitperiod\bibinitdelim K\bibinitperiod},
+      }}%
+    }
+    \strng{namehash}{NWK1}
+    \strng{fullhash}{NWK1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{labelyear}{1994}
+    \field{labeldatesource}{}
+    \field{sortinit}{N}
+    \field{sortinithash}{N}
+    \verb{doi}
+    \verb 10.2307/2951752
+    \endverb
+    \field{issn}{0012-9682}
+    \field{number}{6}
+    \field{pages}{1349\bibrangedash 1382}
+    \field{title}{The asymptotic variance of semiparametric estimators}
+    \verb{url}
+    \verb http://dx.doi.org/10.2307/2951752
+    \endverb
+    \field{volume}{62}
+    \field{journaltitle}{Econometrica}
+    \field{year}{1994}
+  \endentry
+
+  \entry{newey:handbook}{incollection}{}
+    \name{author}{2}{}{%
+      {{hash=NWK}{%
+         family={Newey},
+         familyi={N\bibinitperiod},
+         given={Whitney\bibnamedelima K.},
+         giveni={W\bibinitperiod\bibinitdelim K\bibinitperiod},
+      }}%
+      {{hash=MD}{%
+         family={McFadden},
+         familyi={M\bibinitperiod},
+         given={Daniel},
+         giveni={D\bibinitperiod},
+      }}%
+    }
+    \name{editor}{2}{}{%
+      {{hash=ERF}{%
+         family={Engle},
+         familyi={E\bibinitperiod},
+         given={R.\bibnamedelima F.},
+         giveni={R\bibinitperiod\bibinitdelim F\bibinitperiod},
+      }}%
+      {{hash=MDL}{%
+         family={McFadden},
+         familyi={M\bibinitperiod},
+         given={D.\bibnamedelima L.},
+         giveni={D\bibinitperiod\bibinitdelim L\bibinitperiod},
+      }}%
+    }
+    \list{publisher}{1}{%
+      {Elsevier: North-Holland}%
+    }
+    \strng{namehash}{NWKMD1}
+    \strng{fullhash}{NWKMD1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{labelyear}{1994}
+    \field{labeldatesource}{}
+    \field{sortinit}{N}
+    \field{sortinithash}{N}
+    \field{booktitle}{Handbook of Econometrics. Volume 4}
+    \field{title}{Large Sample Estimation and Hypothesis Testing}
+    \field{year}{1994}
+  \endentry
+
+  \entry{NeymanCalpha}{article}{}
+    \name{author}{1}{}{%
+      {{hash=NJ}{%
+         family={Neyman},
+         familyi={N\bibinitperiod},
+         given={Jerzy},
+         giveni={J\bibinitperiod},
+      }}%
+    }
+    \list{publisher}{1}{%
+      {Wiley}%
+    }
+    \strng{namehash}{NJ1}
+    \strng{fullhash}{NJ1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{labelyear}{1959}
+    \field{labeldatesource}{}
+    \field{sortinit}{N}
+    \field{sortinithash}{N}
+    \field{pages}{213\bibrangedash 234}
+    \field{title}{Optimal asymptotic tests of composite hypotheses}
+    \field{journaltitle}{Probability and statsitics}
+    \field{year}{1959}
+  \endentry
+
+  \entry{Neyman1979}{article}{}
+    \name{author}{1}{}{%
+      {{hash=NJ}{%
+         family={Neyman},
+         familyi={N\bibinitperiod},
+         given={Jerzy},
+         giveni={J\bibinitperiod},
+      }}%
+    }
+    \strng{namehash}{NJ1}
+    \strng{fullhash}{NJ1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{labelyear}{1979}
+    \field{labeldatesource}{}
+    \field{sortinit}{N}
+    \field{sortinithash}{N}
+    \field{pages}{1\bibrangedash 21}
+    \field{title}{$C(\alpha)$ tests and their use}
+    \field{volume}{41}
+    \field{journaltitle}{Sankhya}
+    \field{year}{1979}
+  \endentry
+
+  \entry{nie2021quasi}{article}{}
+    \name{author}{2}{}{%
+      {{hash=NX}{%
+         family={Nie},
+         familyi={N\bibinitperiod},
+         given={Xinkun},
+         giveni={X\bibinitperiod},
+      }}%
+      {{hash=WS}{%
+         family={Wager},
+         familyi={W\bibinitperiod},
+         given={Stefan},
+         giveni={S\bibinitperiod},
+      }}%
+    }
+    \list{publisher}{1}{%
+      {Oxford University Press}%
+    }
+    \strng{namehash}{NXWS1}
+    \strng{fullhash}{NXWS1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{labelyear}{2021}
+    \field{labeldatesource}{}
+    \field{sortinit}{N}
+    \field{sortinithash}{N}
+    \field{number}{2}
+    \field{pages}{299\bibrangedash 319}
+    \field{title}{Quasi-oracle estimation of heterogeneous treatment effects}
+    \field{volume}{108}
+    \field{journaltitle}{Biometrika}
+    \field{year}{2021}
+  \endentry
+
+  \entry{pfanzagl82book}{book}{}
+    \name{author}{1}{}{%
+      {{hash=PJ}{%
+         family={Pfanzagl},
+         familyi={P\bibinitperiod},
+         given={J.},
+         giveni={J\bibinitperiod},
+      }}%
+    }
+    \list{publisher}{1}{%
+      {New York: Springer}%
+    }
+    \strng{namehash}{PJ1}
+    \strng{fullhash}{PJ1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{labelyear}{1982}
+    \field{labeldatesource}{}
+    \field{sortinit}{P}
+    \field{sortinithash}{P}
+    \field{title}{Contributions to a general asymptotic statistical theory}
+    \field{year}{1982}
+  \endentry
+
+  \entry{poterba1995}{article}{}
+    \name{author}{3}{}{%
+      {{hash=PJM}{%
+         family={Poterba},
+         familyi={P\bibinitperiod},
+         given={James\bibnamedelima M},
+         giveni={J\bibinitperiod\bibinitdelim M\bibinitperiod},
+      }}%
+      {{hash=VSF}{%
+         family={Venti},
+         familyi={V\bibinitperiod},
+         given={Steven\bibnamedelima F},
+         giveni={S\bibinitperiod\bibinitdelim F\bibinitperiod},
+      }}%
+      {{hash=WDA}{%
+         family={Wise},
+         familyi={W\bibinitperiod},
+         given={David\bibnamedelima A},
+         giveni={D\bibinitperiod\bibinitdelim A\bibinitperiod},
+      }}%
+    }
+    \list{publisher}{1}{%
+      {Elsevier}%
+    }
+    \strng{namehash}{PJMVSFWDA1}
+    \strng{fullhash}{PJMVSFWDA1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{labelyear}{1995}
+    \field{labeldatesource}{}
+    \field{sortinit}{P}
+    \field{sortinithash}{P}
+    \field{number}{1}
+    \field{pages}{1\bibrangedash 32}
+    \field{title}{Do 401(k) contributions crowd out other personal saving?}
+    \field{volume}{58}
+    \field{journaltitle}{Journal of Public Economics}
+    \field{year}{1995}
+  \endentry
+
+  \entry{robins2017minimax}{article}{}
+    \name{author}{5}{}{%
+      {{hash=RJM}{%
+         family={Robins},
+         familyi={R\bibinitperiod},
+         given={James\bibnamedelima M},
+         giveni={J\bibinitperiod\bibinitdelim M\bibinitperiod},
+      }}%
+      {{hash=LL}{%
+         family={Li},
+         familyi={L\bibinitperiod},
+         given={Lingling},
+         giveni={L\bibinitperiod},
+      }}%
+      {{hash=MR}{%
+         family={Mukherjee},
+         familyi={M\bibinitperiod},
+         given={Rajarshi},
+         giveni={R\bibinitperiod},
+      }}%
+      {{hash=TET}{%
+         family={Tchetgen},
+         familyi={T\bibinitperiod},
+         given={Eric\bibnamedelima Tchetgen},
+         giveni={E\bibinitperiod\bibinitdelim T\bibinitperiod},
+      }}%
+      {{hash=vdVA}{%
+         prefix={van\bibnamedelima der},
+         prefixi={v\bibinitperiod\bibinitdelim d\bibinitperiod},
+         family={Vaart},
+         familyi={V\bibinitperiod},
+         given={Aad},
+         giveni={A\bibinitperiod},
+      }}%
+    }
+    \strng{namehash}{RJM+1}
+    \strng{fullhash}{RJMLLMRTETVAvd1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{labelyear}{2017}
+    \field{labeldatesource}{}
+    \field{sortinit}{R}
+    \field{sortinithash}{R}
+    \field{number}{5}
+    \field{pages}{1951\bibrangedash 1987}
+    \field{title}{Minimax estimation of a functional on a structured high-dimensional model}
+    \field{volume}{45}
+    \field{journaltitle}{Annals of Statistics}
+    \field{year}{2017}
+  \endentry
+
+  \entry{rrz}{article}{}
+    \name{author}{3}{}{%
+      {{hash=RJM}{%
+         family={Robins},
+         familyi={R\bibinitperiod},
+         given={James\bibnamedelima M.},
+         giveni={J\bibinitperiod\bibinitdelim M\bibinitperiod},
+      }}%
+      {{hash=RA}{%
+         family={Rotnitzky},
+         familyi={R\bibinitperiod},
+         given={Andrea},
+         giveni={A\bibinitperiod},
+      }}%
+      {{hash=ZLP}{%
+         family={Zhao},
+         familyi={Z\bibinitperiod},
+         given={Lue\bibnamedelima Ping},
+         giveni={L\bibinitperiod\bibinitdelim P\bibinitperiod},
+      }}%
+    }
+    \strng{namehash}{RJMRAZLP1}
+    \strng{fullhash}{RJMRAZLP1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{labelyear}{1994}
+    \field{labeldatesource}{}
+    \field{sortinit}{R}
+    \field{sortinithash}{R}
+    \field{number}{427}
+    \field{pages}{846\bibrangedash 866}
+    \field{title}{Estimation of regression coefficients when some regressors are not always observed}
+    \field{volume}{89}
+    \field{journaltitle}{Journal of the American Statistical Association}
+    \field{year}{1994}
+  \endentry
+
+  \entry{robins2013new}{article}{}
+    \name{author}{9}{}{%
+      {{hash=RJM}{%
+         family={Robins},
+         familyi={R\bibinitperiod},
+         given={James\bibnamedelima M},
+         giveni={J\bibinitperiod\bibinitdelim M\bibinitperiod},
+      }}%
+      {{hash=ZP}{%
+         family={Zhang},
+         familyi={Z\bibinitperiod},
+         given={Peng},
+         giveni={P\bibinitperiod},
+      }}%
+      {{hash=AR}{%
+         family={Ayyagari},
+         familyi={A\bibinitperiod},
+         given={Rajeev},
+         giveni={R\bibinitperiod},
+      }}%
+      {{hash=LR}{%
+         family={Logan},
+         familyi={L\bibinitperiod},
+         given={Roger},
+         giveni={R\bibinitperiod},
+      }}%
+      {{hash=TET}{%
+         family={Tchetgen},
+         familyi={T\bibinitperiod},
+         given={Eric\bibnamedelima Tchetgen},
+         giveni={E\bibinitperiod\bibinitdelim T\bibinitperiod},
+      }}%
+      {{hash=LL}{%
+         family={Li},
+         familyi={L\bibinitperiod},
+         given={Lingling},
+         giveni={L\bibinitperiod},
+      }}%
+      {{hash=LT}{%
+         family={Lumley},
+         familyi={L\bibinitperiod},
+         given={Thomas},
+         giveni={T\bibinitperiod},
+      }}%
+      {{hash=vdVA}{%
+         prefix={van\bibnamedelima der},
+         prefixi={v\bibinitperiod\bibinitdelim d\bibinitperiod},
+         family={Vaart},
+         familyi={V\bibinitperiod},
+         given={Aad},
+         giveni={A\bibinitperiod},
+      }}%
+      {{hash=CHHR}{%
+         family={Committee},
+         familyi={C\bibinitperiod},
+         given={HEI Health\bibnamedelima Review},
+         giveni={H\bibinitperiod\bibinitdelim H\bibinitperiod\bibinitdelim R\bibinitperiod},
+      }}%
+    }
+    \strng{namehash}{RJM+1}
+    \strng{fullhash}{RJMZPARLRTETLLLTVAvdCHHR1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{labelyear}{2013}
+    \field{labeldatesource}{}
+    \field{sortinit}{R}
+    \field{sortinithash}{R}
+    \field{number}{175}
+    \field{pages}{3\bibrangedash 129}
+    \field{title}{New statistical approaches to semiparametric regression with application to air pollution research}
+    \field{journaltitle}{Research report (Health Effects Institute)}
+    \field{year}{2013}
+  \endentry
+
+  \entry{robins2008higher}{incollection}{}
+    \name{author}{4}{}{%
+      {{hash=RJ}{%
+         family={Robins},
+         familyi={R\bibinitperiod},
+         given={James},
+         giveni={J\bibinitperiod},
+      }}%
+      {{hash=LL}{%
+         family={Li},
+         familyi={L\bibinitperiod},
+         given={Lingling},
+         giveni={L\bibinitperiod},
+      }}%
+      {{hash=TE}{%
+         family={Tchetgen},
+         familyi={T\bibinitperiod},
+         given={Eric},
+         giveni={E\bibinitperiod},
+      }}%
+      {{hash=vdVA}{%
+         prefix={van\bibnamedelima der},
+         prefixi={v\bibinitperiod\bibinitdelim d\bibinitperiod},
+         family={Vaart},
+         familyi={V\bibinitperiod},
+         given={Aad},
+         giveni={A\bibinitperiod},
+      }}%
+    }
+    \list{publisher}{1}{%
+      {Institute of Mathematical Statistics}%
+    }
+    \strng{namehash}{RJ+1}
+    \strng{fullhash}{RJLLTEVAvd1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{labelyear}{2008}
+    \field{labeldatesource}{}
+    \field{sortinit}{R}
+    \field{sortinithash}{R}
+    \field{booktitle}{Probability and statistics: essays in honor of David A. Freedman}
+    \field{pages}{335\bibrangedash 422}
+    \field{title}{Higher order influence functions and minimax estimation of nonlinear functionals}
+    \field{volume}{2}
+    \field{year}{2008}
+  \endentry
+
+  \entry{robinson}{article}{}
+    \name{author}{1}{}{%
+      {{hash=RPM}{%
+         family={Robinson},
+         familyi={R\bibinitperiod},
+         given={Peter\bibnamedelima M.},
+         giveni={P\bibinitperiod\bibinitdelim M\bibinitperiod},
+      }}%
+    }
+    \strng{namehash}{RPM1}
+    \strng{fullhash}{RPM1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{labelyear}{1988}
+    \field{labeldatesource}{}
+    \field{sortinit}{R}
+    \field{sortinithash}{R}
+    \verb{doi}
+    \verb 10.2307/1912705
+    \endverb
+    \field{issn}{0012-9682}
+    \field{number}{4}
+    \field{pages}{931\bibrangedash 954}
+    \field{title}{Root-{$N$}-consistent semiparametric regression}
+    \verb{url}
+    \verb http://dx.doi.org/10.2307/1912705
+    \endverb
+    \field{volume}{56}
+    \field{journaltitle}{Econometrica}
+    \field{year}{1988}
+  \endentry
+
+  \entry{roth2023s}{article}{}
+    \name{author}{4}{}{%
+      {{hash=RJ}{%
+         family={Roth},
+         familyi={R\bibinitperiod},
+         given={Jonathan},
+         giveni={J\bibinitperiod},
+      }}%
+      {{hash=SPH}{%
+         family={Sant'Anna},
+         familyi={S\bibinitperiod},
+         given={Pedro\bibnamedelima HC},
+         giveni={P\bibinitperiod\bibinitdelim H\bibinitperiod},
+      }}%
+      {{hash=BA}{%
+         family={Bilinski},
+         familyi={B\bibinitperiod},
+         given={Alyssa},
+         giveni={A\bibinitperiod},
+      }}%
+      {{hash=PJ}{%
+         family={Poe},
+         familyi={P\bibinitperiod},
+         given={John},
+         giveni={J\bibinitperiod},
+      }}%
+    }
+    \list{publisher}{1}{%
+      {Elsevier}%
+    }
+    \strng{namehash}{RJ+2}
+    \strng{fullhash}{RJSPHBAPJ1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{labelyear}{2023}
+    \field{labeldatesource}{}
+    \field{sortinit}{R}
+    \field{sortinithash}{R}
+    \field{number}{2}
+    \field{pages}{2218\bibrangedash 2244}
+    \field{title}{What's trending in difference-in-differences? A synthesis of the recent econometrics literature}
+    \field{volume}{235}
+    \field{journaltitle}{Journal of Econometrics}
+    \field{year}{2023}
+  \endentry
+
+  \entry{santanna2020}{article}{}
+    \name{author}{2}{}{%
+      {{hash=SPHC}{%
+         family={Sant’Anna},
+         familyi={S\bibinitperiod},
+         given={Pedro H.\bibnamedelima C.},
+         giveni={P\bibinitperiod\bibinitdelim H\bibinitperiod\bibinitdelim C\bibinitperiod},
+      }}%
+      {{hash=ZJ}{%
+         family={Zhao},
+         familyi={Z\bibinitperiod},
+         given={Jun},
+         giveni={J\bibinitperiod},
+      }}%
+    }
+    \keyw{Causal inference, Difference-in-differences, Natural experiments, Panel data, Repeated cross-section data, Semiparametric efficiency}
+    \strng{namehash}{SPHCZJ1}
+    \strng{fullhash}{SPHCZJ1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{labelyear}{2020}
+    \field{labeldatesource}{}
+    \field{sortinit}{S}
+    \field{sortinithash}{S}
+    \field{abstract}{%
+    This article proposes doubly robust estimators for the average treatment effect on the treated (ATT) in difference-in-differences (DID) research designs. In contrast to alternative DID estimators, the proposed estimators are consistent if either (but not necessarily both) a propensity score or outcome regression working models are correctly specified. We also derive the semiparametric efficiency bound for the ATT in DID designs when either panel or repeated cross-section data are available, and show that our proposed estimators attain the semiparametric efficiency bound when the working models are correctly specified. Furthermore, we quantify the potential efficiency gains of having access to panel data instead of repeated cross-section data. Finally, by paying particular attention to the estimation method used to estimate the nuisance parameters, we show that one can sometimes construct doubly robust DID estimators for the ATT that are also doubly robust for inference. Simulation studies and an empirical
+  application illustrate the desirable finite-sample performance of the proposed estimators. Open-source software for implementing the proposed policy evaluation tools is available.%
+    }
+    \verb{doi}
+    \verb 10.1016/j.jeconom.2020.06.003
+    \endverb
+    \field{issn}{0304-4076}
+    \field{number}{1}
+    \field{pages}{101\bibrangedash 122}
+    \field{title}{Doubly robust difference-in-differences estimators}
+    \verb{url}
+    \verb https://www.sciencedirect.com/science/article/pii/S0304407620301901
+    \endverb
+    \field{volume}{219}
+    \verb{file}
+    \verb Submitted Version:/Users/kahrens/Zotero/storage/5GH7WSA3/Sant’Anna
+    \verb and Zhao - 2020 - Doubly robust difference-in-differences estimators.
+    \verb pdf:application/pdf
+    \endverb
+    \field{journaltitle}{Journal of Econometrics}
+    \field{month}{11}
+    \field{year}{2020}
+    \field{urlday}{22}
+    \field{urlmonth}{04}
+    \field{urlyear}{2024}
+  \endentry
+
+  \entry{sasaki:DMLpolicy}{article}{}
+    \name{author}{2}{}{%
+      {{hash=SY}{%
+         family={Sasaki},
+         familyi={S\bibinitperiod},
+         given={Yuya},
+         giveni={Y\bibinitperiod},
+      }}%
+      {{hash=UT}{%
+         family={Ura},
+         familyi={U\bibinitperiod},
+         given={Takuya},
+         giveni={T\bibinitperiod},
+      }}%
+    }
+    \strng{namehash}{SYUT1}
+    \strng{fullhash}{SYUT1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{labelyear}{2023}
+    \field{labeldatesource}{}
+    \field{sortinit}{S}
+    \field{sortinithash}{S}
+    \field{number}{2}
+    \field{pages}{394\bibrangedash 450}
+    \field{title}{Estimation and inference for policy relevant treatment effects}
+    \field{volume}{234}
+    \field{journaltitle}{Journal of Econometrics}
+    \field{year}{2023}
+  \endentry
+
+  \entry{SRR1999-rejoinder}{article}{}
+    \name{author}{3}{}{%
+      {{hash=SDO}{%
+         family={Scharfstein},
+         familyi={S\bibinitperiod},
+         given={Daniel\bibnamedelima O.},
+         giveni={D\bibinitperiod\bibinitdelim O\bibinitperiod},
+      }}%
+      {{hash=RA}{%
+         family={Rotnitzky},
+         familyi={R\bibinitperiod},
+         given={Andrea},
+         giveni={A\bibinitperiod},
+      }}%
+      {{hash=RJM}{%
+         family={Robins},
+         familyi={R\bibinitperiod},
+         given={James\bibnamedelima M.},
+         giveni={J\bibinitperiod\bibinitdelim M\bibinitperiod},
+      }}%
+    }
+    \strng{namehash}{SDORARJM1}
+    \strng{fullhash}{SDORARJM1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{labelyear}{1999}
+    \field{labeldatesource}{}
+    \field{sortinit}{S}
+    \field{sortinithash}{S}
+    \verb{doi}
+    \verb 10.1080/01621459.1999.10473869
+    \endverb
+    \verb{eprint}
+    \verb http://dx.doi.org/10.1080/01621459.1999.10473869
+    \endverb
+    \field{pages}{1135\bibrangedash 1146}
+    \field{title}{Rejoinder to ``Adjusting for non-ignorable drop-out using semiparametric non-response models''}
+    \verb{url}
+    \verb http://dx.doi.org/10.1080/01621459.1999.10473869
+    \endverb
+    \field{volume}{94}
+    \field{journaltitle}{Journal of the American Statistical Association}
+    \field{year}{1999}
+  \endentry
+
+  \entry{schick1986asymptotically}{article}{}
+    \name{author}{1}{}{%
+      {{hash=SA}{%
+         family={Schick},
+         familyi={S\bibinitperiod},
+         given={Anton},
+         giveni={A\bibinitperiod},
+      }}%
+    }
+    \list{publisher}{1}{%
+      {JSTOR}%
+    }
+    \strng{namehash}{SA1}
+    \strng{fullhash}{SA1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{labelyear}{1986}
+    \field{labeldatesource}{}
+    \field{sortinit}{S}
+    \field{sortinithash}{S}
+    \field{number}{3}
+    \field{pages}{1139\bibrangedash 1151}
+    \field{title}{On asymptotically efficient estimation in semiparametric models}
+    \field{volume}{14}
+    \field{journaltitle}{Annals of Statistics}
+    \field{year}{1986}
+  \endentry
+
+  \entry{schmidt2020nonparametric}{article}{}
+    \name{author}{1}{}{%
+      {{hash=SHJ}{%
+         family={Schmidt-Hieber},
+         familyi={S\bibinithyphendelim H\bibinitperiod},
+         given={Johannes},
+         giveni={J\bibinitperiod},
+      }}%
+    }
+    \list{publisher}{1}{%
+      {Institute of Mathematical Statistics}%
+    }
+    \strng{namehash}{SHJ1}
+    \strng{fullhash}{SHJ1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{labelyear}{2020}
+    \field{labeldatesource}{}
+    \field{sortinit}{S}
+    \field{sortinithash}{S}
+    \field{number}{4}
+    \field{pages}{1875\bibrangedash 1897}
+    \field{title}{Nonparametric regression using deep neural networks with ReLU activation function}
+    \field{volume}{48}
+    \field{journaltitle}{Annals of Statistics}
+    \field{year}{2020}
+  \endentry
+
+  \entry{semenova2023debiased}{article}{}
+    \name{author}{1}{}{%
+      {{hash=SV}{%
+         family={Semenova},
+         familyi={S\bibinitperiod},
+         given={Vira},
+         giveni={V\bibinitperiod},
+      }}%
+    }
+    \list{publisher}{1}{%
+      {Elsevier}%
+    }
+    \strng{namehash}{SV1}
+    \strng{fullhash}{SV1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{labelyear}{2023}
+    \field{labeldatesource}{}
+    \field{sortinit}{S}
+    \field{sortinithash}{S}
+    \field{number}{2}
+    \field{pages}{1725\bibrangedash 1746}
+    \field{title}{Debiased machine learning of set-identified linear models}
+    \field{volume}{235}
+    \field{journaltitle}{Journal of Econometrics}
+    \field{year}{2023}
+  \endentry
+
+  \entry{semenova2021debiased}{article}{}
+    \name{author}{2}{}{%
+      {{hash=SV}{%
+         family={Semenova},
+         familyi={S\bibinitperiod},
+         given={Vira},
+         giveni={V\bibinitperiod},
+      }}%
+      {{hash=CV}{%
+         family={Chernozhukov},
+         familyi={C\bibinitperiod},
+         given={Victor},
+         giveni={V\bibinitperiod},
+      }}%
+    }
+    \list{publisher}{1}{%
+      {Oxford University Press}%
+    }
+    \strng{namehash}{SVCV1}
+    \strng{fullhash}{SVCV1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{labelyear}{2021}
+    \field{labeldatesource}{}
+    \field{sortinit}{S}
+    \field{sortinithash}{S}
+    \field{number}{2}
+    \field{pages}{264\bibrangedash 289}
+    \field{title}{Debiased machine learning of conditional average treatment effects and other causal functions}
+    \field{volume}{24}
+    \field{journaltitle}{Econometrics Journal}
+    \field{year}{2021}
+  \endentry
+
+  \entry{semenova2023inference}{article}{}
+    \name{author}{4}{}{%
+      {{hash=SV}{%
+         family={Semenova},
+         familyi={S\bibinitperiod},
+         given={Vira},
+         giveni={V\bibinitperiod},
+      }}%
+      {{hash=GM}{%
+         family={Goldman},
+         familyi={G\bibinitperiod},
+         given={Matt},
+         giveni={M\bibinitperiod},
+      }}%
+      {{hash=CV}{%
+         family={Chernozhukov},
+         familyi={C\bibinitperiod},
+         given={Victor},
+         giveni={V\bibinitperiod},
+      }}%
+      {{hash=TM}{%
+         family={Taddy},
+         familyi={T\bibinitperiod},
+         given={Matt},
+         giveni={M\bibinitperiod},
+      }}%
+    }
+    \list{publisher}{1}{%
+      {Wiley Online Library}%
+    }
+    \strng{namehash}{SV+1}
+    \strng{fullhash}{SVGMCVTM1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{labelyear}{2023}
+    \field{labeldatesource}{}
+    \field{sortinit}{S}
+    \field{sortinithash}{S}
+    \field{number}{2}
+    \field{pages}{471\bibrangedash 510}
+    \field{title}{Inference on heterogeneous treatment effects in high-dimensional dynamic panels under weak dependence}
+    \field{volume}{14}
+    \field{journaltitle}{Quantitative Economics}
+    \field{year}{2023}
+  \endentry
+
+  \entry{singh2024double}{article}{}
+    \name{author}{2}{}{%
+      {{hash=SR}{%
+         family={Singh},
+         familyi={S\bibinitperiod},
+         given={Rahul},
+         giveni={R\bibinitperiod},
+      }}%
+      {{hash=SL}{%
+         family={Sun},
+         familyi={S\bibinitperiod},
+         given={Liyang},
+         giveni={L\bibinitperiod},
+      }}%
+    }
+    \list{publisher}{1}{%
+      {Oxford University Press}%
+    }
+    \strng{namehash}{SRSL1}
+    \strng{fullhash}{SRSL1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{labelyear}{2024}
+    \field{labeldatesource}{}
+    \field{sortinit}{S}
+    \field{sortinithash}{S}
+    \field{number}{1}
+    \field{pages}{1\bibrangedash 20}
+    \field{title}{Double robustness for complier parameters and a semi-parametric test for complier characteristics}
+    \field{volume}{27}
+    \field{journaltitle}{Econometrics Journal}
+    \field{year}{2024}
+  \endentry
+
+  \entry{Sokolova2021}{article}{}
+    \name{author}{2}{}{%
+      {{hash=SA}{%
+         family={Sokolova},
+         familyi={S\bibinitperiod},
+         given={Anna},
+         giveni={A\bibinitperiod},
+      }}%
+      {{hash=ST}{%
+         family={Sorensen},
+         familyi={S\bibinitperiod},
+         given={Todd},
+         giveni={T\bibinitperiod},
+      }}%
+    }
+    \strng{namehash}{SAST1}
+    \strng{fullhash}{SAST1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{labelyear}{2021}
+    \field{labeldatesource}{}
+    \field{sortinit}{S}
+    \field{sortinithash}{S}
+    \field{abstract}{%
+    When jobs offered by different employers are not perfect substitutes, employers gain wage-setting power; the extent of this power can be captured by the elasticity of labor supply to the firm. The authors collect 1,320 estimates of this parameter from 53 studies. Findings show a prominent discrepancy between estimates of direct elasticity of labor supply to changes in wage (smaller) and the estimates converted from inverse elasticities (larger), suggesting that labor market institutions may rein in a substantial amount of firm wage-setting power. This gap remains after they control for 22 additional variables and use Bayesian Model Averaging and LASSO to address model uncertainty; however, it is less pronounced for studies employing an identification strategy. Furthermore, the authors find strong evidence that implies the literature on direct estimates is prone to selective reporting: Negative estimates of the elasticity of labor supply to the firm tend to be discarded, leading to upward bias in the mean
+  reported estimate. Additionally, they point out several socioeconomic factors that seem to affect the degree of monopsony power.%
+    }
+    \verb{doi}
+    \verb 10.1177/0019793920965562
+    \endverb
+    \verb{eprint}
+    \verb https://doi.org/10.1177/0019793920965562
+    \endverb
+    \field{number}{1}
+    \field{pages}{27\bibrangedash 55}
+    \field{title}{Monopsony in Labor Markets: A Meta-Analysis}
+    \verb{url}
+    \verb https://doi.org/10.1177/0019793920965562
+    \endverb
+    \field{volume}{74}
+    \field{journaltitle}{ILR Review}
+    \field{year}{2021}
+  \endentry
+
+  \entry{sun2021estimating}{article}{}
+    \name{author}{2}{}{%
+      {{hash=SL}{%
+         family={Sun},
+         familyi={S\bibinitperiod},
+         given={Liyang},
+         giveni={L\bibinitperiod},
+      }}%
+      {{hash=AS}{%
+         family={Abraham},
+         familyi={A\bibinitperiod},
+         given={Sarah},
+         giveni={S\bibinitperiod},
+      }}%
+    }
+    \list{publisher}{1}{%
+      {Elsevier}%
+    }
+    \strng{namehash}{SLAS1}
+    \strng{fullhash}{SLAS1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{labelyear}{2021}
+    \field{labeldatesource}{}
+    \field{sortinit}{S}
+    \field{sortinithash}{S}
+    \field{number}{2}
+    \field{pages}{175\bibrangedash 199}
+    \field{title}{Estimating dynamic treatment effects in event studies with heterogeneous treatment effects}
+    \field{volume}{225}
+    \field{journaltitle}{Journal of Econometrics}
+    \field{year}{2021}
+  \endentry
+
+  \entry{vaart:1991}{article}{}
+    \name{author}{1}{}{%
+      {{hash=vAW}{%
+         family={{van der Vaart}},
+         familyi={v\bibinitperiod},
+         given={Aad\bibnamedelima W.},
+         giveni={A\bibinitperiod\bibinitdelim W\bibinitperiod},
+      }}%
+    }
+    \strng{namehash}{vAW1}
+    \strng{fullhash}{vAW1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{labelyear}{1991}
+    \field{labeldatesource}{}
+    \field{sortinit}{V}
+    \field{sortinithash}{V}
+    \field{number}{1}
+    \field{pages}{178\bibrangedash 204}
+    \field{title}{On Differentiable Functionals}
+    \field{volume}{19}
+    \field{journaltitle}{Annals of Statistics}
+    \field{year}{1991}
+  \endentry
+
+  \entry{vdV}{book}{}
+    \name{author}{1}{}{%
+      {{hash=vAW}{%
+         family={{van der Vaart}},
+         familyi={v\bibinitperiod},
+         given={Aad\bibnamedelima W.},
+         giveni={A\bibinitperiod\bibinitdelim W\bibinitperiod},
+      }}%
+    }
+    \list{publisher}{1}{%
+      {Cambridge University Press}%
+    }
+    \strng{namehash}{vAW1}
+    \strng{fullhash}{vAW1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{labelyear}{1998}
+    \field{labeldatesource}{}
+    \field{sortinit}{V}
+    \field{sortinithash}{V}
+    \field{title}{Asymptotic Statistics}
+    \field{year}{1998}
+  \endentry
+
+  \entry{varian2014big}{article}{}
+    \name{author}{1}{}{%
+      {{hash=VHR}{%
+         family={Varian},
+         familyi={V\bibinitperiod},
+         given={Hal\bibnamedelima R},
+         giveni={H\bibinitperiod\bibinitdelim R\bibinitperiod},
+      }}%
+    }
+    \list{publisher}{1}{%
+      {{American Economic Association 2014 Broadway, Suite 305, Nashville, TN 37203-2418}}%
+    }
+    \strng{namehash}{VHR1}
+    \strng{fullhash}{VHR1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{labelyear}{2014}
+    \field{labeldatesource}{}
+    \field{sortinit}{V}
+    \field{sortinithash}{V}
+    \field{number}{2}
+    \field{pages}{3\bibrangedash 28}
+    \field{title}{Big data: New tricks for econometrics}
+    \field{volume}{28}
+    \field{journaltitle}{Journal of Economic Perspectives}
+    \field{year}{2014}
+  \endentry
+
+  \entry{velez:DML}{article}{}
+    \name{author}{1}{}{%
+      {{hash=VA}{%
+         family={Velez},
+         familyi={V\bibinitperiod},
+         given={Amilcar},
+         giveni={A\bibinitperiod},
+      }}%
+    }
+    \strng{namehash}{VA1}
+    \strng{fullhash}{VA1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{labelyear}{2024}
+    \field{labeldatesource}{}
+    \field{sortinit}{V}
+    \field{sortinithash}{V}
+    \field{title}{On the Asymptotic Properties of Debiased Machine Learning Estimators}
+    \field{journaltitle}{arXiv:2411.01864}
+    \field{year}{2024}
+  \endentry
+
+  \entry{wager2018}{article}{}
+    \name{author}{2}{}{%
+      {{hash=WS}{%
+         family={Wager},
+         familyi={W\bibinitperiod},
+         given={Stefan},
+         giveni={S\bibinitperiod},
+      }}%
+      {{hash=AS}{%
+         family={Athey},
+         familyi={A\bibinitperiod},
+         given={Susan},
+         giveni={S\bibinitperiod},
+      }}%
+    }
+    \keyw{Potential outcomes, \_tablet, Adaptive nearest neighbors matching, Asymptotic normality, Unconfoundedness}
+    \strng{namehash}{WSAS1}
+    \strng{fullhash}{WSAS1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{labelyear}{2018}
+    \field{labeldatesource}{}
+    \field{sortinit}{W}
+    \field{sortinithash}{W}
+    \field{abstract}{%
+    Many scientific and engineering challenges -- ranging from personalized medicine to customized marketing recommendations -- require an understanding of treatment effect heterogeneity. In this paper, we develop a non-parametric causal forest for estimating heterogeneous treatment effects that extends Breiman's widely used random forest algorithm. In the potential outcomes framework with unconfoundedness, we show that causal forests are pointwise consistent for the true treatment effect, and have an asymptotically Gaussian and centered sampling distribution. We also discuss a practical method for constructing asymptotic confidence intervals for the true treatment effect that are centered at the causal forest estimates. Our theoretical results rely on a generic Gaussian theory for a large family of random forest algorithms. To our knowledge, this is the first set of results that allows any type of random forest, including classification and regression forests, to be used for provably valid statistical
+  inference. In experiments, we find causal forests to be substantially more powerful than classical methods based on nearest-neighbor matching, especially in the presence of irrelevant covariates.%
+    }
+    \verb{doi}
+    \verb 10.1080/01621459.2017.1319839
+    \endverb
+    \field{issn}{1537274X}
+    \field{note}{Publisher: Taylor \& Francis}
+    \field{number}{523}
+    \field{pages}{1228\bibrangedash 1242}
+    \field{title}{Estimation and {Inference} of {Heterogeneous} {Treatment} {Effects} using {Random} {Forests}}
+    \verb{url}
+    \verb https://doi.org/10.1080/01621459.2017.1319839
+    \endverb
+    \field{volume}{113}
+    \verb{file}
+    \verb Wager_Athey_2018_Estimation and Inference of Heterogeneous Treatment
+    \verb Effects using Random Forests.pdf:/Users/kahrens/Zotero/storage/JVBIBE
+    \verb QI/Wager_Athey_2018_Estimation and Inference of Heterogeneous Treatme
+    \verb nt Effects using Random Forests.pdf:application/pdf
+    \endverb
+    \field{journaltitle}{Journal of the American Statistical Association}
+    \field{year}{2018}
+  \endentry
+
+  \entry{wiemann2026optimal}{article}{}
+    \name{author}{1}{}{%
+      {{hash=WT}{%
+         family={Wiemann},
+         familyi={W\bibinitperiod},
+         given={Thomas},
+         giveni={T\bibinitperiod},
+      }}%
+    }
+    \strng{namehash}{WT1}
+    \strng{fullhash}{WT1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{labelyear}{2026}
+    \field{labeldatesource}{}
+    \field{sortinit}{W}
+    \field{sortinithash}{W}
+    \field{title}{Optimal Categorical Instrumental Variables}
+    \field{journaltitle}{arXiv:2311.17021}
+    \field{year}{2026}
+  \endentry
+
+  \entry{ddml_R}{article}{}
+    \name{author}{4}{}{%
+      {{hash=WT}{%
+         family={Wiemann},
+         familyi={W\bibinitperiod},
+         given={Thomas},
+         giveni={T\bibinitperiod},
+      }}%
+      {{hash=AA}{%
+         family={Ahrens},
+         familyi={A\bibinitperiod},
+         given={Achim},
+         giveni={A\bibinitperiod},
+      }}%
+      {{hash=HCB}{%
+         family={Hansen},
+         familyi={H\bibinitperiod},
+         given={Christian\bibnamedelima B},
+         giveni={C\bibinitperiod\bibinitdelim B\bibinitperiod},
+      }}%
+      {{hash=SME}{%
+         family={Schaffer},
+         familyi={S\bibinitperiod},
+         given={Mark\bibnamedelima E},
+         giveni={M\bibinitperiod\bibinitdelim E\bibinitperiod},
+      }}%
+    }
+    \strng{namehash}{WT+1}
+    \strng{fullhash}{WTAAHCBSME1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{labelyear}{2023}
+    \field{labeldatesource}{}
+    \field{sortinit}{W}
+    \field{sortinithash}{W}
+    \field{note}{https://github.com/thomaswiemann/ddml}
+    \field{title}{\texttt{ddml}: Double/Debiased Machine Learning in {\textsf{R}}}
+    \field{year}{2023}
+  \endentry
+
+  \entry{wolpert1996}{article}{}
+    \name{author}{1}{}{%
+      {{hash=WDH}{%
+         family={Wolpert},
+         familyi={W\bibinitperiod},
+         given={David\bibnamedelima H},
+         giveni={D\bibinitperiod\bibinitdelim H\bibinitperiod},
+      }}%
+    }
+    \strng{namehash}{WDH1}
+    \strng{fullhash}{WDH1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{labelyear}{1996}
+    \field{labeldatesource}{}
+    \field{sortinit}{W}
+    \field{sortinithash}{W}
+    \field{number}{7}
+    \field{pages}{1341\bibrangedash 1390}
+    \field{title}{The lack of a priori distinctions between learning algorithms}
+    \field{volume}{8}
+    \field{journaltitle}{Neural computation}
+    \field{year}{1996}
+  \endentry
+
+  \entry{ranger}{article}{}
+    \name{author}{2}{}{%
+      {{hash=WMN}{%
+         family={Wright},
+         familyi={W\bibinitperiod},
+         given={Marvin\bibnamedelima N.},
+         giveni={M\bibinitperiod\bibinitdelim N\bibinitperiod},
+      }}%
+      {{hash=ZA}{%
+         family={Ziegler},
+         familyi={Z\bibinitperiod},
+         given={Andreas},
+         giveni={A\bibinitperiod},
+      }}%
+    }
+    \strng{namehash}{WMNZA1}
+    \strng{fullhash}{WMNZA1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{labelyear}{2017}
+    \field{labeldatesource}{}
+    \field{sortinit}{W}
+    \field{sortinithash}{W}
+    \verb{doi}
+    \verb 10.18637/jss.v077.i01
+    \endverb
+    \field{number}{1}
+    \field{pages}{1\bibrangedash 17}
+    \field{title}{\texttt{ranger}: A Fast Implementation of Random Forests for High Dimensional Data in {C++} and {R}}
+    \field{volume}{77}
+    \field{journaltitle}{Journal of Statistical Software}
+    \field{year}{2017}
+  \endentry
+
+  \entry{wuthrich2021}{article}{}
+    \name{author}{2}{}{%
+      {{hash=WK}{%
+         family={W{\"u}thrich},
+         familyi={W\bibinitperiod},
+         given={Kaspar},
+         giveni={K\bibinitperiod},
+      }}%
+      {{hash=ZY}{%
+         family={Zhu},
+         familyi={Z\bibinitperiod},
+         given={Ying},
+         giveni={Y\bibinitperiod},
+      }}%
+    }
+    \list{publisher}{1}{%
+      {MIT Press, Cambridge, MA}%
+    }
+    \strng{namehash}{WKZY1}
+    \strng{fullhash}{WKZY1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{labelyear}{2023}
+    \field{labeldatesource}{}
+    \field{sortinit}{W}
+    \field{sortinithash}{W}
+    \field{number}{4}
+    \field{pages}{982\bibrangedash 997}
+    \field{title}{Omitted variable bias of Lasso-based inference methods: A finite sample analysis}
+    \field{volume}{105}
+    \field{journaltitle}{Review of Economics and Statistics}
+    \field{year}{2023}
+  \endentry
+
+  \entry{yatchew1998nonparametric}{article}{}
+    \name{author}{1}{}{%
+      {{hash=YA}{%
+         family={Yatchew},
+         familyi={Y\bibinitperiod},
+         given={Adonis},
+         giveni={A\bibinitperiod},
+      }}%
+    }
+    \list{publisher}{1}{%
+      {JSTOR}%
+    }
+    \strng{namehash}{YA1}
+    \strng{fullhash}{YA1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{labelyear}{1998}
+    \field{labeldatesource}{}
+    \field{sortinit}{Y}
+    \field{sortinithash}{Y}
+    \field{number}{2}
+    \field{pages}{669\bibrangedash 721}
+    \field{title}{Nonparametric regression techniques in economics}
+    \field{volume}{36}
+    \field{journaltitle}{Journal of Economic Literature}
+    \field{year}{1998}
+  \endentry
+
+  \entry{ZZ}{article}{}
+    \name{author}{2}{}{%
+      {{hash=ZCH}{%
+         family={Zhang},
+         familyi={Z\bibinitperiod},
+         given={Cun-Hui},
+         giveni={C\bibinithyphendelim H\bibinitperiod},
+      }}%
+      {{hash=ZSS}{%
+         family={Zhang},
+         familyi={Z\bibinitperiod},
+         given={Stephanie\bibnamedelima S.},
+         giveni={S\bibinitperiod\bibinitdelim S\bibinitperiod},
+      }}%
+    }
+    \list{publisher}{1}{%
+      {JSTOR}%
+    }
+    \strng{namehash}{ZCHZSS1}
+    \strng{fullhash}{ZCHZSS1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{labelyear}{2014}
+    \field{labeldatesource}{}
+    \field{sortinit}{Z}
+    \field{sortinithash}{Z}
+    \field{number}{1}
+    \field{pages}{217\bibrangedash 242}
+    \field{title}{Confidence intervals for low dimensional parameters in high dimensional linear models}
+    \field{volume}{76}
+    \field{journaltitle}{Journal of the Royal Statistical Society: Series B: Statistical Methodology}
+    \field{year}{2014}
+  \endentry
+
+  \entry{zheng2025perturbedDML}{article}{}
+    \name{author}{3}{}{%
+      {{hash=ZM}{%
+         family={Zheng},
+         familyi={Z\bibinitperiod},
+         given={Mengchu},
+         giveni={M\bibinitperiod},
+      }}%
+      {{hash=BM}{%
+         family={Bonvini},
+         familyi={B\bibinitperiod},
+         given={Matteo},
+         giveni={M\bibinitperiod},
+      }}%
+      {{hash=GZ}{%
+         family={Guo},
+         familyi={G\bibinitperiod},
+         given={Zijian},
+         giveni={Z\bibinitperiod},
+      }}%
+    }
+    \strng{namehash}{ZMBMGZ1}
+    \strng{fullhash}{ZMBMGZ1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{labelyear}{2025}
+    \field{labeldatesource}{}
+    \field{sortinit}{Z}
+    \field{sortinithash}{Z}
+    \field{title}{Perturbed Double Machine Learning: Nonstandard Inference Beyond the Parametric Length}
+    \field{journaltitle}{arXiv:2511.01222}
+    \field{year}{2025}
+  \endentry
+
+  \entry{zheng2011cross}{incollection}{}
+    \name{author}{2}{}{%
+      {{hash=ZW}{%
+         family={Zheng},
+         familyi={Z\bibinitperiod},
+         given={Wenjing},
+         giveni={W\bibinitperiod},
+      }}%
+      {{hash=vMJ}{%
+         family={{van der Laan}},
+         familyi={v\bibinitperiod},
+         given={Mark\bibnamedelima J.},
+         giveni={M\bibinitperiod\bibinitdelim J\bibinitperiod},
+      }}%
+    }
+    \list{publisher}{1}{%
+      {Springer}%
+    }
+    \strng{namehash}{ZWvMJ1}
+    \strng{fullhash}{ZWvMJ1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{labelyear}{2011}
+    \field{labeldatesource}{}
+    \field{sortinit}{Z}
+    \field{sortinithash}{Z}
+    \field{booktitle}{Targeted Learning}
+    \field{pages}{459\bibrangedash 474}
+    \field{title}{Cross-validated targeted minimum-loss-based estimation}
+    \field{year}{2011}
+  \endentry
+\enddatalist
+\endinput

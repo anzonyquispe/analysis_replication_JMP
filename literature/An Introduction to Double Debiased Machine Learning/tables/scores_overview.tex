@@ -1,0 +1,63 @@
+\begin{table*}[htbp]
+\newcommand{\mybm}[1]{#1}
+\scriptsize
+\begin{tabularx}{\linewidth}{l>{\raggedright}p{.22\linewidth}X} \toprule\toprule
+\multicolumn{2}{l}{Assumptions} & Neyman-orthogonal score \\  \midrule 
+\multicolumn{3}{l}{\bfseries Partially Linear Model} \\ 
+&
+\noindent\parbox[c]{\hsize}{\raggedright%
+A1. Conditional orthogonality $E[Cov(U, D\vert \mybm{X})]= 0$ \newline 
+A2. $E[Var(D\vert \mybm{X})] \neq 0$
+} 
+&
+$\displaystyle\psi(\mybm{W}; \alpha_{\textnormal{PLM}}, m,\ell) = \Big(Y - \ell(\mybm{X}) - \alpha_{\textnormal{PLM}}\big(D - m(\mybm{X})\big)\Big)\big(D - m(\mybm{X})\big)$
+\\ 
+ && \\
+\multicolumn{3}{l}{\bfseries Interactive Model}  \\
+&
+\noindent\parbox[c]{\hsize}{\raggedright%
+A3. Conditional Mean Independence $E[U\vert D, \mybm{X}]=0$  \newline
+A4. Overlap $\Pr(D=1 \vert \mybm{X})\in (0,1)$  % with probability 1.
+}
+&
+$\displaystyle\psi(\mybm{W};\alpha_{\textnormal{ATE}}, g, m) =  \frac{D(Y-g(1, \mybm{X}))}{m(\mybm{X})} {-} \frac{(1-D)(Y - g(0, \mybm{X}))}{1 - m(\mybm{X})} {+} g(1, \mybm{X}) {-} g(0, \mybm{X}) {-} \alpha_{\textnormal{ATE}}$ \newline  $\displaystyle\psi(\mybm{W};\alpha_{\textnormal{ATET}}, g, m, p) =  \frac{D(Y - g(0,\mybm{X}))}{p} - \frac{m(\mybm{X})(1-D)(Y-g(0,\mybm{X}))}{p(1-m(\mybm{X}))} -  \frac{D\alpha_{\textnormal{ATET}}}{p} $
+\\
+&& \\
+\multicolumn{3}{l}{\bfseries Partially Linear IV Model}\\
+&
+\noindent\parbox[c]{\hsize}{\raggedright%
+A5. Conditional IV Orthogonality $E[Cov(U,Z\vert \mybm{X})]= 0$. \newline
+A6. Conditional Linear IV Relevance $E[Cov(D,Z\vert \mybm{X})]\neq 0$.
+}
+&
+$\displaystyle\psi(\mybm{W}; \alpha_{\textnormal{IV}}, \ell,m,r) = \Big(Y-\ell(\mybm{X}) - \alpha_{\textnormal{IV}}(D - m(\mybm{X}))\Big)\Big(Z - r(\mybm{X})\Big)$ 
+\\
+ && \\
+\multicolumn{3}{l}{\bfseries Flexible Partially Linear IV Model} \\
+&
+\noindent\parbox[c]{\hsize}{\raggedright%
+A7. Conditional IV Mean Independence
+$E[U\vert \mybm{Z},\mybm{X}] = 0$. \newline
+A8. Conditional IV Relevance
+$E[Var(E[D\vert \mybm{Z},\mybm{X}]\vert \mybm{X})] \neq 0.$ 
+}
+&
+$  \displaystyle\psi(\mybm{W}; \alpha_{\textnormal{FIV}}, \ell, m, p) = \Big(Y-\ell(\mybm{X}) - \alpha_{\textnormal{FIV}}(D - m(\mybm{X}))\Big)\Big(p(\mybm{Z}, \mybm{X}) - m(\mybm{X})\Big) $ 
+\\
+ && \\
+\multicolumn{3}{l}{\bfseries Interactive IV Model} \\
+&
+\noindent\parbox[c]{\hsize}{\raggedright%
+A7., A8., and \newline
+A9. Monotonicity $p_0(1, \mybm{X})\geq p_0(0, \mybm{X})$ \newline 
+A10. Overlap $\Pr(Z=1\vert \mybm{X})\in(0,1)$ 
+}
+&
+$\displaystyle\psi(\mybm{W};\alpha_{\textnormal{LATE}}, g, m) =  \frac{E\left[\ell_0(1, \mybm{X})-\ell_0(0, \mybm{X})\right]}{E\left[p_0(1, \mybm{X})-p_0(0, \mybm{X})\right]} - \alpha_{\textnormal{LATE}}$
+\\ 
+\bottomrule\bottomrule
+\end{tabularx}\par\medskip
+\parbox{\linewidth}{{\it Notes:} $m_0(\mybm{X})\equiv E[D\vert \mybm{X}] $ and $\ell_0(\mybm{X})\equiv E[Y\vert \mybm{X}]$; $g_0(D,\mybm{X})\equiv E[Y\vert D, \mybm{X}]$, and $p_0 \equiv E[D]$, and $r_0(\mybm{X})\equiv E[Z\vert \mybm{X}]$.}
+\caption{Overview of Neyman-orthogonal score functions}
+\label{tab:overview_scores}
+\end{table*}

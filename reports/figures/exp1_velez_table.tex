@@ -1,0 +1,16 @@
+\begin{table}[H]
+\centering
+\caption{Experiment 1: Velez DML2 Results (n=1000, p=200)}
+\label{tab:exp1_velez}
+\begin{tabular}{lcccccc}
+\toprule
+Method & K & $|\text{Bias}|$ & Std.\ Dev. & MSE & Coverage & Runtime (s) \\
+\midrule
+Oracle IV & NA & 0.0015 & 0.0648 & 0.0042 & 0.95 & NA \\
+DML2 (Velez) & 1 & 0.0583 & 0.0608 & 0.0071 & 0.8 & 0.2254 \\
+DML2 (Velez) & 5 & 2e-04 & 0.0699 & 0.0049 & 0.956 & 0.2449 \\
+DML2 (Velez) & 10 & 3e-04 & 0.0697 & 0.0048 & 0.952 & 0.2661 \\
+DML2 (Velez) & n & 0.001 & 0.0695 & 0.0048 & 0.948 & 4.7394 \\
+\bottomrule
+\end{tabular}
+\end{table}

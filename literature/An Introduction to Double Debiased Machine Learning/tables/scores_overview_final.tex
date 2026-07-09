@@ -1,0 +1,48 @@
+\begin{tabularx}{\linewidth}{l>{\raggedright}p{.22\linewidth}X} \toprule\toprule \\
+\multicolumn{3}{l}{\bfseries Average Treatment Effect}  \\
+$W_i \equiv (Y_i, D_i, X_i)$ \\
+$\eta \equiv (m, g^{(0)}, g^{(1)}) \text{ where } m_0(X_i) \equiv \Ep[D_i\vert X_i], \:g^{(d)}_0(X_i) \equiv \Ep[Y_i\vert D_i=0, X_i], \: d \in \{0,1\} $ \\
+$\psi^*(W_i; \theta, \eta) = \frac{D_i(Y_i-g^{(1)}(X_i))}{m(X_i)} {-} \frac{(1-D_i)(Y_i - g^{(0)}(X_i))}{1 - m(X_i)} {+} g^{(1)}(X_i) {-} g^{(0)}(X_i) - \theta$
+\\ && \\
+
+\multicolumn{3}{l}{\bfseries Average Treatment Effect on the Treated}  \\
+$W_i \equiv (Y_i, D_i, X_i)$ \\
+$\eta \equiv (m, g^{(0)}, p) \text{ where } m_0(X_i) \equiv \Ep[D_i\vert X_i], \:g^{(0)}_0(X_i) \equiv \Ep[Y_i\vert D_i=0, X_i],\: p_0 \equiv \Ep[D_i] $\\
+$\psi^*(W_i; \theta, \eta) \equiv \frac{D_i(Y_i - g^{(0)}(X_i))}{p} - \frac{m(X_i)(1-D_i)(Y_i-g^{(0)}(X_i))}{p(1-m(X_i))}  -\frac{D_i}{p}\theta$
+\\ && \\
+
+\multicolumn{3}{l}{\bfseries Partially Linear IV Regression Coefficient}\\
+$W_i \equiv (Y_i, D_i, X_i, Z_i) $\\ 
+$\eta \equiv (m, \ell, r) \text{ where } m_0(X_i) \equiv \Ep[D_i\vert X_i], \:\ell_0(X_i) \equiv \Ep[Y_i\vert X_i]; \: r_0(X_i) \equiv \Ep[Z_i\vert X_i]$\\
+$\psi^*(W_i; \theta, \eta) \equiv (Y_i - \ell(X_i))(Z_i - r(X_i))-(D_i - m(X_i))(Z_i - r(X_i))\theta$
+
+\\ && \\
+
+\multicolumn{3}{l}{\bfseries Flexible Partially Linear IV Regression Coefficient} \\
+$W_i \equiv (Y_i, D_i, X_i, Z_i)$ \\ 
+$\eta \equiv (m, \ell, p) \text{ where } m_0(X_i) \equiv \Ep[D_i\vert X_i], \:\ell_0(X_i) \equiv \Ep[Y_i\vert X_i]; \: p_0(Z_i, X_i) \equiv \Ep[D_i\vert Z_i, X_i]$\\
+$\psi^*(W_i; \theta, \eta) \equiv   (Y_i - \ell(X_i))(p(Z_i,X_i) - m(X_i)) -(D_i - m(X_i))(p(Z_i,X_i) - m(X_i))\theta$
+\\ && \\
+
+\multicolumn{3}{l}{\bfseries Local Average Treatment Effect} \\
+$W_i \equiv (Y_i, D_i, X_i, Z_i) $\\ 
+$\eta \equiv (r, \ell^{(0)}, \ell^{(1)}, p^{(0)}, p^{(1)}) \text{ where }  \: r_0(X_i) \equiv \Ep[Z_i\vert X_i], \:\ell^{(z)}_0(X_i) \equiv \Ep[Y_i\vert Z_i=z, X_i], \:p^{(z)}_0(X_i) \equiv \Ep[D_i\vert Z_i=z, X_i], \: z \in \{0,1\};$  \\
+$\psi^*(W_i; \theta, \eta) \equiv  \frac{Z_i(Y_i-\ell^{(1)}(X_i))}{r(X_i)} {-} \frac{(1-Z_i)(Y_i - \ell^{(0)}(X_i))}{1 - r(X_i)} {+} \ell^{(1)}(X_i) {-} \ell^{(0)}(X_i)$ \\
+$\qquad \qquad \qquad \qquad -\left(\frac{Z_i(D_i-p^{(1)}(X_i))}{r(X_i)} {-} \frac{(1-Z_i)(D_i - p^{(0)}(X_i))}{1 - r(X_i)} {+} p^{(1)}(X_i) {-} p^{(0)}(X_i)\right)\theta$
+\\ && \\
+
+\multicolumn{3}{l}{\bfseries Fixed Effects Partially Linear Regression Coefficient} \\
+$W_{i}\equiv (Y_{it}, D_{it}, X_{it})_{t=0}^T$ and define $\Delta Y_{it}\equiv Y_{it}-Y_{it-1}, \Delta D_{it}\equiv D_{it}-D_{it-1}$\\
+$\eta \equiv (m_{t}, \ell_t)_{t=1}^T$ where $m_{t0}(X_{it}, X_{it-1}) \equiv \Ep[\Delta D_{it}\vert X_{it}, X_{it-1}];\: \ell_{t0}(X_{it}, X_{it-1})\equiv \Ep[\Delta Y_{it}\vert X_{it}, X_{it-1}]$\ \\
+$\psi^*(W_{i}; \theta, \eta) \equiv \sum_{t=1}^T\left(\Delta D_{it} - \Ep[\Delta D_{it}\vert X_{it},  X_{it-t}]\right)\left((\Delta Y_{it} - \Ep[\Delta Y_{it}\vert X_{it},  X_{it-t}]) - \theta(\Delta D_{it} - \Ep[\Delta D_{it}\vert X_{it},  X_{it-t}])\right)$
+\\ && \\
+
+\multicolumn{3}{l}{\bfseries Fixed Effects Partially Linear IV Regression Coefficient}\\
+$W_{i}\equiv (Y_{it}, D_{it}, Z_{it}, X_{it})_{t=0}^T$ and define $\Delta Y_{it}\equiv Y_{it}-Y_{it-1}, \Delta D_{it}\equiv D_{it}-D_{it-1}, \Delta Z_{it}\equiv Z_{it}-Z_{it-1}$\\
+$\eta \equiv (m_{t}, \ell_t, r_t)_{t=1}^T$ where $m_{t0}(X_{it}, X_{it-1}) \equiv \Ep[D_{it}\vert X_{it}, X_{it-1}];\: \ell_{t0}(X_{it}, X_{it-1})\equiv \Ep[Y_{it}\vert X_{it}, X_{it-1}];$\ \\
+$\qquad  r_{t0}(X_{it}, X_{it-1})\equiv \Ep[\Delta Z_{it}\vert X_{it}, X_{it-1}]$ \\
+$\psi^*(W_{i}; \theta, \eta) \equiv \sum_{t=1}^T\left(\Delta Z_{it} - \Ep[\Delta Z_{it}\vert X_{it},  X_{it-t}]\right)\left(\Delta Y_{it} - \Ep[\Delta Y_{it}\vert X_{it},  X_{it-t}]\right) $\\
+$ \qquad \qquad \qquad \qquad - \sum_{t=1}^T \left(\Delta Z_{it} - \Ep[\Delta Z_{it}\vert X_{it},  X_{it-t}]\right)(\Delta D_{it} - \Ep[\Delta D_{it}\vert X_{it},  X_{it-t}])\theta$
+\\ && \\
+\bottomrule\bottomrule
+\end{tabularx} 

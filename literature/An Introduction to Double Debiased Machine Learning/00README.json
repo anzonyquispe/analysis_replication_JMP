@@ -1,0 +1,485 @@
+{
+   "sources" : [
+      {
+         "usage" : "toplevel",
+         "filename" : "manuscript.tex"
+      },
+      {
+         "usage" : "ignore",
+         "filename" : "application_AE/artificialIV_dgp1.tex"
+      },
+      {
+         "usage" : "ignore",
+         "filename" : "application_AE/artificialIV_dgp1_all.tex"
+      },
+      {
+         "usage" : "ignore",
+         "filename" : "application_AE/artificialIV_dgp1_all_pres.tex"
+      },
+      {
+         "usage" : "ignore",
+         "filename" : "application_AE/artificialIV_dgp1_pres.tex"
+      },
+      {
+         "usage" : "ignore",
+         "filename" : "application_AE/artificialIV_dgp2.tex"
+      },
+      {
+         "usage" : "ignore",
+         "filename" : "application_AE/artificialIV_dgp2_all.tex"
+      },
+      {
+         "usage" : "ignore",
+         "filename" : "application_AE/artificialIV_dgp2_all_pres.tex"
+      },
+      {
+         "usage" : "ignore",
+         "filename" : "application_AE/artificialIV_dgp2_pres.tex"
+      },
+      {
+         "usage" : "ignore",
+         "filename" : "application_AE/artificialIV_dgp3.tex"
+      },
+      {
+         "usage" : "ignore",
+         "filename" : "application_AE/artificialIV_dgp3_all.tex"
+      },
+      {
+         "usage" : "ignore",
+         "filename" : "application_AE/artificialIV_dgp3_all_pres.tex"
+      },
+      {
+         "usage" : "ignore",
+         "filename" : "application_AE/artificialIV_dgp3_pres.tex"
+      },
+      {
+         "usage" : "ignore",
+         "filename" : "application_AE/dgp_linear.tex"
+      },
+      {
+         "usage" : "ignore",
+         "filename" : "application_AE/dgp_linear_pres.tex"
+      },
+      {
+         "usage" : "ignore",
+         "filename" : "application_AE/dgp_linear_vsmall.tex"
+      },
+      {
+         "usage" : "ignore",
+         "filename" : "application_AE/dgp_xgb.tex"
+      },
+      {
+         "usage" : "ignore",
+         "filename" : "application_AE/dgp_xgb_pres.tex"
+      },
+      {
+         "usage" : "ignore",
+         "filename" : "application_AE/dgp_xgb_vsmall.tex"
+      },
+      {
+         "usage" : "ignore",
+         "filename" : "application_AE/pysw.tex"
+      },
+      {
+         "usage" : "ignore",
+         "filename" : "dube_monopsony/ols_noxclust_K2.tex"
+      },
+      {
+         "usage" : "ignore",
+         "filename" : "dube_monopsony/ols_noxclust_K3.tex"
+      },
+      {
+         "usage" : "ignore",
+         "filename" : "dube_monopsony/ols_xclust_K2.tex"
+      },
+      {
+         "usage" : "ignore",
+         "filename" : "dube_monopsony/ols_xclust_K3.tex"
+      },
+      {
+         "usage" : "ignore",
+         "filename" : "dube_monopsony/ols_xclust_K5.tex"
+      },
+      {
+         "usage" : "ignore",
+         "filename" : "dube_monopsony/output_noxclust_cluster-robust_nnls1_K2.tex"
+      },
+      {
+         "usage" : "ignore",
+         "filename" : "dube_monopsony/output_noxclust_cluster-robust_nnls1_K3.tex"
+      },
+      {
+         "usage" : "ignore",
+         "filename" : "dube_monopsony/output_noxclust_cluster-robust_part1_K2.tex"
+      },
+      {
+         "usage" : "ignore",
+         "filename" : "dube_monopsony/output_noxclust_cluster-robust_part1_K3.tex"
+      },
+      {
+         "usage" : "ignore",
+         "filename" : "dube_monopsony/output_noxclust_cluster-robust_part2_K2.tex"
+      },
+      {
+         "usage" : "ignore",
+         "filename" : "dube_monopsony/output_noxclust_cluster-robust_part2_K3.tex"
+      },
+      {
+         "usage" : "ignore",
+         "filename" : "dube_monopsony/output_noxclust_cluster-robust_part3_K2.tex"
+      },
+      {
+         "usage" : "ignore",
+         "filename" : "dube_monopsony/output_noxclust_cluster-robust_part3_K3.tex"
+      },
+      {
+         "usage" : "ignore",
+         "filename" : "dube_monopsony/output_noxclust_het-robust_nnls1_K2.tex"
+      },
+      {
+         "usage" : "ignore",
+         "filename" : "dube_monopsony/output_noxclust_het-robust_nnls1_K3.tex"
+      },
+      {
+         "usage" : "ignore",
+         "filename" : "dube_monopsony/output_noxclust_het-robust_part1_K2.tex"
+      },
+      {
+         "usage" : "ignore",
+         "filename" : "dube_monopsony/output_noxclust_het-robust_part1_K3.tex"
+      },
+      {
+         "usage" : "ignore",
+         "filename" : "dube_monopsony/output_noxclust_het-robust_part2_K2.tex"
+      },
+      {
+         "usage" : "ignore",
+         "filename" : "dube_monopsony/output_noxclust_het-robust_part2_K3.tex"
+      },
+      {
+         "usage" : "ignore",
+         "filename" : "dube_monopsony/output_noxclust_het-robust_part3_K2.tex"
+      },
+      {
+         "usage" : "ignore",
+         "filename" : "dube_monopsony/output_noxclust_het-robust_part3_K3.tex"
+      },
+      {
+         "usage" : "ignore",
+         "filename" : "dube_monopsony/output_xclust_cluster-robust_nnls1_K2.tex"
+      },
+      {
+         "usage" : "ignore",
+         "filename" : "dube_monopsony/output_xclust_cluster-robust_nnls1_K3.tex"
+      },
+      {
+         "usage" : "ignore",
+         "filename" : "dube_monopsony/output_xclust_cluster-robust_nnls1_K5.tex"
+      },
+      {
+         "usage" : "ignore",
+         "filename" : "dube_monopsony/output_xclust_cluster-robust_part1_K2.tex"
+      },
+      {
+         "usage" : "ignore",
+         "filename" : "dube_monopsony/output_xclust_cluster-robust_part1_K3.tex"
+      },
+      {
+         "usage" : "ignore",
+         "filename" : "dube_monopsony/output_xclust_cluster-robust_part1_K5.tex"
+      },
+      {
+         "usage" : "ignore",
+         "filename" : "dube_monopsony/output_xclust_cluster-robust_part2_K2.tex"
+      },
+      {
+         "usage" : "ignore",
+         "filename" : "dube_monopsony/output_xclust_cluster-robust_part2_K3.tex"
+      },
+      {
+         "usage" : "ignore",
+         "filename" : "dube_monopsony/output_xclust_cluster-robust_part2_K5.tex"
+      },
+      {
+         "usage" : "ignore",
+         "filename" : "dube_monopsony/output_xclust_cluster-robust_part3_K2.tex"
+      },
+      {
+         "usage" : "ignore",
+         "filename" : "dube_monopsony/output_xclust_cluster-robust_part3_K3.tex"
+      },
+      {
+         "usage" : "ignore",
+         "filename" : "dube_monopsony/output_xclust_cluster-robust_part3_K5.tex"
+      },
+      {
+         "usage" : "ignore",
+         "filename" : "dube_monopsony/output_xclust_het-robust_nnls1_K2.tex"
+      },
+      {
+         "usage" : "ignore",
+         "filename" : "dube_monopsony/output_xclust_het-robust_nnls1_K3.tex"
+      },
+      {
+         "usage" : "ignore",
+         "filename" : "dube_monopsony/output_xclust_het-robust_nnls1_K5.tex"
+      },
+      {
+         "usage" : "ignore",
+         "filename" : "dube_monopsony/output_xclust_het-robust_part1_K2.tex"
+      },
+      {
+         "usage" : "ignore",
+         "filename" : "dube_monopsony/output_xclust_het-robust_part1_K3.tex"
+      },
+      {
+         "usage" : "ignore",
+         "filename" : "dube_monopsony/output_xclust_het-robust_part1_K5.tex"
+      },
+      {
+         "usage" : "ignore",
+         "filename" : "dube_monopsony/output_xclust_het-robust_part2_K2.tex"
+      },
+      {
+         "usage" : "ignore",
+         "filename" : "dube_monopsony/output_xclust_het-robust_part2_K3.tex"
+      },
+      {
+         "usage" : "ignore",
+         "filename" : "dube_monopsony/output_xclust_het-robust_part2_K5.tex"
+      },
+      {
+         "usage" : "ignore",
+         "filename" : "dube_monopsony/output_xclust_het-robust_part3_K2.tex"
+      },
+      {
+         "usage" : "ignore",
+         "filename" : "dube_monopsony/output_xclust_het-robust_part3_K3.tex"
+      },
+      {
+         "usage" : "ignore",
+         "filename" : "dube_monopsony/output_xclust_het-robust_part3_K5.tex"
+      },
+      {
+         "usage" : "ignore",
+         "filename" : "figures/401k_sim/hist_DR_no_split_bias.pdf"
+      },
+      {
+         "usage" : "ignore",
+         "filename" : "figures/401k_sim/hist_DR_no_split_tstat.pdf"
+      },
+      {
+         "usage" : "ignore",
+         "filename" : "figures/401k_sim/hist_DR_split_bias.pdf"
+      },
+      {
+         "usage" : "ignore",
+         "filename" : "figures/401k_sim/hist_DR_split_tstat.pdf"
+      },
+      {
+         "usage" : "ignore",
+         "filename" : "figures/401k_sim/hist_IPW_no_split_bias.pdf"
+      },
+      {
+         "usage" : "ignore",
+         "filename" : "figures/401k_sim/hist_IPW_no_split_tstat.pdf"
+      },
+      {
+         "usage" : "ignore",
+         "filename" : "figures/401k_sim/hist_IPW_split_bias.pdf"
+      },
+      {
+         "usage" : "ignore",
+         "filename" : "figures/401k_sim/hist_IPW_split_tstat.pdf"
+      },
+      {
+         "usage" : "ignore",
+         "filename" : "figures/401k_sim/hist_REG_no_split_bias.pdf"
+      },
+      {
+         "usage" : "ignore",
+         "filename" : "figures/401k_sim/hist_REG_no_split_tstat.pdf"
+      },
+      {
+         "usage" : "ignore",
+         "filename" : "figures/401k_sim/hist_REG_split_bias.pdf"
+      },
+      {
+         "usage" : "ignore",
+         "filename" : "figures/401k_sim/hist_REG_split_tstat.pdf"
+      },
+      {
+         "usage" : "ignore",
+         "filename" : "figures/GN_residualized_1.pdf"
+      },
+      {
+         "usage" : "ignore",
+         "filename" : "figures/bullseye2.pdf"
+      },
+      {
+         "usage" : "ignore",
+         "filename" : "figures/crossfit_groups.pdf"
+      },
+      {
+         "usage" : "ignore",
+         "filename" : "figures/dml_vs_ncf_gb.png"
+      },
+      {
+         "usage" : "ignore",
+         "filename" : "figures/dml_vs_ncf_nn.png"
+      },
+      {
+         "usage" : "ignore",
+         "filename" : "figures/dube_main_result.png"
+      },
+      {
+         "usage" : "ignore",
+         "filename" : "figures/example_tau_W.pdf"
+      },
+      {
+         "usage" : "ignore",
+         "filename" : "figures/nonorthog_noxfit_gb.png"
+      },
+      {
+         "usage" : "ignore",
+         "filename" : "figures/nonorthog_noxfit_nn.png"
+      },
+      {
+         "usage" : "ignore",
+         "filename" : "figures/short_diagram.pdf"
+      },
+      {
+         "usage" : "ignore",
+         "filename" : "figures/stacking_diagram.pdf"
+      },
+      {
+         "usage" : "ignore",
+         "filename" : "figures/tree1.png"
+      },
+      {
+         "usage" : "ignore",
+         "filename" : "figures/tree2.png"
+      },
+      {
+         "usage" : "ignore",
+         "filename" : "iv_simulation/combined_lin.pdf"
+      },
+      {
+         "usage" : "ignore",
+         "filename" : "iv_simulation/combined_nl.pdf"
+      },
+      {
+         "usage" : "ignore",
+         "filename" : "iv_simulation/jel_combined_lin.pdf"
+      },
+      {
+         "usage" : "ignore",
+         "filename" : "iv_simulation/jel_linear_results.tex"
+      },
+      {
+         "usage" : "ignore",
+         "filename" : "iv_simulation/jel_stacking_weights.tex"
+      },
+      {
+         "usage" : "ignore",
+         "filename" : "iv_simulation/linear_results.tex"
+      },
+      {
+         "usage" : "ignore",
+         "filename" : "iv_simulation/nonlinear_results.tex"
+      },
+      {
+         "usage" : "ignore",
+         "filename" : "iv_simulation/stacking_weights.tex"
+      },
+      {
+         "usage" : "ignore",
+         "filename" : "tables/401k/ate_estimates.tex"
+      },
+      {
+         "usage" : "ignore",
+         "filename" : "tables/401k/combined.tex"
+      },
+      {
+         "usage" : "ignore",
+         "filename" : "tables/401k/results.tex"
+      },
+      {
+         "usage" : "ignore",
+         "filename" : "tables/GN_2021_dml.tex"
+      },
+      {
+         "usage" : "ignore",
+         "filename" : "tables/hrs/attgt_bylearner.tex"
+      },
+      {
+         "usage" : "ignore",
+         "filename" : "tables/hrs/attgt_results.tex"
+      },
+      {
+         "usage" : "ignore",
+         "filename" : "tables/hrs/calibration_factors/calib_lasso.tex"
+      },
+      {
+         "usage" : "ignore",
+         "filename" : "tables/hrs/calibration_factors/calib_linear.tex"
+      },
+      {
+         "usage" : "ignore",
+         "filename" : "tables/hrs/calibration_factors/calib_ranger1.tex"
+      },
+      {
+         "usage" : "ignore",
+         "filename" : "tables/hrs/calibration_factors/calib_ranger2.tex"
+      },
+      {
+         "usage" : "ignore",
+         "filename" : "tables/hrs/calibration_factors/calib_ranger3.tex"
+      },
+      {
+         "usage" : "ignore",
+         "filename" : "tables/hrs/calibration_factors/calib_ridge.tex"
+      },
+      {
+         "usage" : "ignore",
+         "filename" : "tables/hrs/calibration_factors/calib_stack.tex"
+      },
+      {
+         "usage" : "ignore",
+         "filename" : "tables/hrs/dyn_bylearner.tex"
+      },
+      {
+         "usage" : "ignore",
+         "filename" : "tables/hrs/dyn_ranger2.tex"
+      },
+      {
+         "usage" : "ignore",
+         "filename" : "tables/hrs/dyn_results.tex"
+      },
+      {
+         "usage" : "ignore",
+         "filename" : "tables/hrs/groups.tex"
+      },
+      {
+         "usage" : "ignore",
+         "filename" : "tables/hrs/mspe_bylearner.tex"
+      },
+      {
+         "usage" : "ignore",
+         "filename" : "tables/scores_overview.tex"
+      },
+      {
+         "usage" : "ignore",
+         "filename" : "tables/scores_overview_2.tex"
+      },
+      {
+         "usage" : "ignore",
+         "filename" : "tables/scores_overview_final.tex"
+      }
+   ],
+   "spec_version" : 1,
+   "texlive_version" : "2023",
+   "process" : {
+      "compiler" : "pdflatex"
+   }
+}

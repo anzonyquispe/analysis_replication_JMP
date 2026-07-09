@@ -1,0 +1,67 @@
+\usepackage{amsthm}
+\usepackage{thmtools}
+\usepackage[framemethod=TikZ]{mdframed}
+
+
+% Custom theorem style without italics
+\newtheoremstyle{plainbox}
+  {}   % Space above
+  {}   % Space below
+  {\normalfont}    % Body font (normalfont instead of italic)
+  {}          % Indent amount
+  {\bfseries} % Theorem head font
+  {}         % Punctuation after theorem head
+  {\newline}      % Space after theorem head
+  {}          % Theorem head spec
+
+% Apply the new style
+\theoremstyle{plainbox}
+
+% Define the box style
+\mdfdefinestyle{theorembox}{
+    linewidth=1pt,
+    innertopmargin=1pt,
+    innerbottommargin=\topskip,
+    innerrightmargin=10pt,
+    innerleftmargin=10pt,
+}
+
+\mdfdefinestyle{nobox}{
+    linewidth=0pt,
+    innertopmargin=0pt,
+    innerbottommargin=0pt, %\topskip,
+    innerrightmargin=0pt,
+    innerleftmargin=0pt,
+}
+
+% Define the environments with boxes
+\newmdtheoremenv[style=theorembox]{definition}{Definition}
+\newmdtheoremenv[style=theorembox]{theorem}{Theorem}
+\newmdtheoremenv[style=theorembox]{lemma}{Lemma}
+\newmdtheoremenv[style=theorembox]{remark}{Remark}
+\newmdtheoremenv[style=nobox]{example}{Example}
+
+\newmdtheoremenv[style=theorembox]{corollary}{Corollary}
+\newmdtheoremenv[style=theorembox]{proposition}{Proposition}
+\newmdtheoremenv[style=theorembox]{assumption}{Assumption}
+\newmdtheoremenv[style=theorembox]{recommendation}{Recommendation}
+
+
+% Continued Example environment (shares counter with "example")
+\newmdtheoremenv[style=nobox,continued]{examplecont}{Example}
+
+% % environments
+% \newtheorem{definition}{Definition}
+% \newtheorem{theorem}{Theorem}
+% \newtheorem{lemma}{Lemma}
+% \newtheorem{remark}{Remark}
+% \newtheorem{example}{Example}
+% \newtheorem{corollary}{Corollary}
+% \newtheorem{proposition}{Proposition}
+% \newtheorem{assumption}{Assumption}
+% \newtheorem{recommendation}{Recommendation}
+
+% --- Make every example end with □ ---
+\renewcommand{\qedsymbol}{$\square$}   % choose the hollow square
+\AtBeginEnvironment{example}{\pushQED{\qed}}
+\AtEndEnvironment{example}{\popQED}

@@ -1,0 +1,45 @@
+\begin{tabularx}{\linewidth}{l>{\raggedright}p{.22\linewidth}X} \toprule\toprule \\
+\multicolumn{3}{l}{\bfseries Partially Linear Regression Coefficient} \\
+$W \equiv (Y, D, X); $\\ 
+$\eta \equiv (m, \ell) \text{ where } m_0(X) \equiv \Ep[D\vert X], \:\ell_0(X) \equiv \Ep[Y\vert X]; $\\
+$\psi^a(W; \eta) \equiv -(D - m(X))^2; $\\
+$\psi^b(W; \eta) \equiv (Y - \ell(X))(D - m(X));$
+\\ && \\
+
+\multicolumn{3}{l}{\bfseries Average Treatment Effect}  \\
+$W \equiv (Y, D, X);$ \\
+$\eta \equiv (m, g^{(0)}, g^{(1)}) \text{ where } m_0(X) \equiv \Ep[D\vert X], \:g^{(d)}_0(X) \equiv \Ep[Y\vert D=0, X], \: d \in \{0,1\}; $ \\
+$\psi^a(W; \eta) \equiv -1; $\\
+$\psi^b(W; \eta) \equiv \frac{D(Y-g^{(1)}(\mybm{X}))}{m(\mybm{X})} {-} \frac{(1-D)(Y - g^{(0)}(\mybm{X}))}{1 - m(\mybm{X})} {+} g^{(1)}(\mybm{X}) {-} g^{(0)}(\mybm{X});$
+\\ && \\
+
+\multicolumn{3}{l}{\bfseries Average Treatment Effect on the Treated}  \\
+$W \equiv (Y, D, X); $\\
+$\eta \equiv (m, g^{(0)}, p) \text{ where } m_0(X) \equiv \Ep[D\vert X], \:g^{(0)}_0(X) \equiv \Ep[Y\vert D=0, X],\: p_0 \equiv \Ep[D] ;$\\
+$\psi^a(W; \eta) \equiv -\frac{D}{p};$ \\
+$\psi^b(W; \eta) \equiv \frac{D(Y - g^{(0)}(\mybm{X}))}{p} - \frac{m(\mybm{X})(1-D)(Y-g^{(0)}(\mybm{X}))}{p(1-m(\mybm{X}))};$
+\\ && \\
+
+\multicolumn{3}{l}{\bfseries Partially Linear IV Regression Coefficient}\\
+$W \equiv (Y, D, X, Z); $\\ 
+$\eta \equiv (m, \ell, r) \text{ where } m_0(X) \equiv \Ep[D\vert X], \:\ell_0(X) \equiv \Ep[Y\vert X]; \: r_0(X) \equiv \Ep[Z\vert X];$\\
+$\psi^a(W; \eta) \equiv -(D - m(X))(Z - r(X)); $\\
+$\psi^b(W; \eta) \equiv (Y - \ell(X))(Z - r(X));$
+\\ && \\
+
+\multicolumn{3}{l}{\bfseries Flexible Partially Linear IV Regression Coefficient} \\
+$W \equiv (Y, D, X, Z);$ \\ 
+$\eta \equiv (m, \ell, p) \text{ where } m_0(X) \equiv \Ep[D\vert X], \:\ell_0(X) \equiv \Ep[Y\vert X]; \: p_0(Z, X) \equiv \Ep[D\vert Z, X];$\\
+$\psi^a(W; \eta) \equiv -(D - m(X))(p(Z,X) - m(X)); $\\
+$\psi^b(W; \eta) \equiv (Y - \ell(X))(p(Z,X) - m(X));$
+\\ && \\
+
+\multicolumn{3}{l}{\bfseries Local Average Treatment Effect} \\
+$W \equiv (Y, D, X, Z); $\\
+$\eta \equiv (r, \ell^{(0)}, \ell^{(1)}, p^{(0)}, p^{(1)}) \text{ where }  \: r_0(X) \equiv \Ep[Z\vert X], \:\ell^{(z)}_0(X) \equiv \Ep[Y\vert Z=z, X], \:p^{(z)}_0(X) \equiv \Ep[D\vert Z=z, X], \: z \in \{0,1\};$  \\
+$\psi^a(W; \eta) \equiv -\left(\frac{Z(D-p^{(1)}(\mybm{X}))}{r(\mybm{X})} {-} \frac{(1-Z)(D - p^{(0)}(\mybm{X}))}{1 - r(\mybm{X})} {+} p^{(1)}(\mybm{X}) {-} p^{(0)}(\mybm{X})\right);$ \\
+$\psi^b(W; \eta) \equiv \frac{Z(Y-\ell^{(1)}(\mybm{X}))}{r(\mybm{X})} {-} \frac{(1-Z)(Y - \ell^{(0)}(\mybm{X}))}{1 - r(\mybm{X})} {+} \ell^{(1)}(\mybm{X}) {-} \ell^{(0)}(\mybm{X});$
+\\ && \\
+
+\bottomrule\bottomrule
+\end{tabularx} 

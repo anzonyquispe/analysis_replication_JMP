@@ -1,0 +1,25 @@
+\begin{tabular}{lcccccc}
+\toprule
+\midrule
+& \multicolumn{5}{c}{\it Invalid Estimators}  &{\it DML}\\
+\cmidrule(lr){2-6} \cmidrule(lr){7-7}
+& $\check{\theta}_{IPW}$ & $\check{\theta}_{RA}$ & $\check{\theta}_{DR}$ & $\hat{\theta}_{IPW}$ & $\hat{\theta}_{RA}$ & $\hat{\theta}_{DR}$ \\ \midrule
+
+\textit{Panel A: SIPP Estimates}& & & & & &\\
+& 6289.0 & 7877.8 & 7052.4 & 7456.7 & 7741.3 & 6790.8 \\
+& (1222.9) & (183.8) & (587.8) & (1315.5) & (143.3) & (760.2) \\
+& & & & \\
+\textit{Panel B: Simulation Results}& & & & & &\\
+Mean Bias & 747.3 & 644.0 & 142.0 & 756.4 & 594.9 & 47.3 \\
+Median Bias & 745.6 & 647.1 & 154.7 & 755.1 & 597.8 & 60.8 \\
+Median Abs.\ Deviation & 804.6 & 669.7 & 433.3 & 809.2 & 628.6 & 424.3 \\
+Std.\ Deviation & 837.3 & 604.7 & 619.2 & 841.7 & 606.2 & 627.4 \\
+Mean Standard Error & 1159.2 & 136.5 & 555.2 & 1171.4 & 125.3 & 617.9 \\
+Coverage Rate (0.95) & 0.965 & 0.203 & 0.911 & 0.966 & 0.200 & 0.945 \\
+& & & & & & \\
+\textit{Panel C: Essential Components}& & & & & &\\
+Neyman orthogonal & No & No & Yes & No & No & Yes \\
+Cross-fitting & No & No & No & Yes & Yes & Yes \\
+\midrule
+\bottomrule
+\end{tabular}
